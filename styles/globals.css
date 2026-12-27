@@ -76,9 +76,9 @@
   --shape-radius-4xl: 26px;
   --shape-radius-full: 9999px;
 
-  --type-display-family: "Fraunces", Georgia, serif;
-  --type-body-family: "Instrument Sans", var(--font-geist-sans), Arial, sans-serif;
-  --type-mono-family: "IBM Plex Mono", var(--font-geist-mono), ui-monospace, monospace;
+  --type-display-family: var(--font-fraunces), Georgia, serif;
+  --type-body-family: var(--font-instrument-sans), Arial, sans-serif;
+  --type-mono-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
   --type-display-size: 48px;
   --type-heading-1-size: 36px;
   --type-heading-2-size: 28px;
@@ -122,6 +122,8 @@
   --font-mono: var(--type-mono-family);
   /* Figma's spacing values are multiples of its 4px space-1 token. */
   --spacing: var(--space-1);
+  --spacing-page: var(--space-6);
+  --spacing-section: var(--space-12);
   --radius-none: var(--shape-radius-none);
   --radius-xs: var(--shape-radius-xs);
   --radius-sm: var(--shape-radius-sm);
