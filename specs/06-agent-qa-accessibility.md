@@ -92,7 +92,9 @@ Attempt each task without coaching:
 
 For each task, record **complete**, **blocked**, or **unclear**, plus the observable evidence. Note where the interface required guessing, where labels or state feedback did not match the result, whether navigation had an obvious recovery path, and any layout or interaction that became difficult on the narrow viewport. Do not invent numeric usability scores or imply that an owner walkthrough represents broader user research.
 
-The site is not ready to launch while a task is blocked by a defect or a high-impact issue makes the content, interaction, or navigation misleading or unusable. Re-test affected tasks after fixes. The operator must explicitly accept and record any deferred high-impact finding; minor polish findings may be recorded for later without blocking launch.
+A task blocked by a defect is a launch blocker and cannot be waived. The same applies when a defect makes core content or navigation materially misleading or unusable, or prevents keyboard or assistive-technology users from accessing a core task. Fix the issue and re-test the affected tasks before launch.
+
+A high-impact finding may be deferred only when no core task is blocked and a clear, accessible workaround preserves the intended outcome. The operator must record the finding, its impact, the workaround or mitigation, the reason for deferral, an owner, and a follow-up. Minor polish findings may be recorded for later. The operator makes the final launch decision after these non-waivable blockers are cleared.
 
 ## Lighthouse target and performance evidence
 

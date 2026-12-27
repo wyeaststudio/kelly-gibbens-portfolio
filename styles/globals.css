@@ -64,6 +64,7 @@
   --space-20: 80px;
   --space-24: 96px;
   --space-32: 128px;
+  --space-40: 160px;
 
   --shape-radius-none: 0px;
   --shape-radius-xs: 2px;
@@ -79,7 +80,7 @@
   --type-display-family: var(--font-fraunces), Georgia, serif;
   --type-body-family: var(--font-instrument-sans), Arial, sans-serif;
   --type-mono-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
-  --type-display-size: 48px;
+  --type-display-size: clamp(48px, 10vw, 128px);
   --type-heading-1-size: 36px;
   --type-heading-2-size: 28px;
   --type-heading-3-size: 24px;
@@ -122,8 +123,8 @@
   --font-mono: var(--type-mono-family);
   /* Figma's spacing values are multiples of its 4px space-1 token. */
   --spacing: var(--space-1);
-  --spacing-page: var(--space-6);
-  --spacing-section: var(--space-12);
+  --spacing-page: clamp(var(--space-6), 5vw, var(--space-20));
+  --spacing-section: clamp(var(--space-12), 12vw, var(--space-40));
   --radius-none: var(--shape-radius-none);
   --radius-xs: var(--shape-radius-xs);
   --radius-sm: var(--shape-radius-sm);
@@ -144,7 +145,7 @@
   --text-label: var(--type-label-size);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not(.light) {
     color-scheme: dark;
     --background: var(--palette-dark-background);

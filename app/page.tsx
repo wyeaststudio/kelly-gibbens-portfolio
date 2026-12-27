@@ -8,7 +8,7 @@ export default function HomePage() {
         <p className="font-mono text-sm text-ink-muted">Portfolio foundation</p>
         <h1
           id="home-title"
-          className="max-w-4xl text-display font-semibold tracking-tight"
+          className="max-w-4xl font-display text-display font-semibold tracking-tight"
         >
           Kelly Gibbens
         </h1>

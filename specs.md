@@ -566,6 +566,10 @@ with project settings.
       observer/visibility listeners are cleaned up.
 - [ ] Print preview is a readable, single-page black-and-white resume derived
       from the same experience data.
+- [ ] The operator completes the owner-led UX walkthrough in
+      `specs/06-agent-qa-accessibility.md` on the final release candidate,
+      records task outcomes and finding dispositions, and makes the launch
+      decision before go-live.
 - [ ] Sanity webhook rejects invalid/malformed requests, revalidates only
       allowlisted tags, and updates the deployed page after a publish event.
 - [ ] Secret values are absent from source, client bundles, logs, and committed
