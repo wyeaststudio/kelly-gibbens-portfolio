@@ -1,0 +1,93 @@
+# Cost-Aware Agent Orchestration
+
+> **Project Constitution:** Follow the repository [AGENTS.md](../AGENTS.md) for the boutique, zero-AI-slop, documentation-first, and scope mandates.
+
+## Operating principle
+
+Use the least expensive model that can reliably pass the phase gate. Spend deep-reasoning capacity on a bounded hard problem, not on scaffolding, boilerplate, repeated file dumps, or routine checklists. A model tier describes the **role of the model**, not a permanent product name.
+
+Copilot model availability and pricing change. The current examples below were checked against GitHub’s official model list and pricing documentation on **2026-12-26**. Verify Pro+ availability in the VS Code model picker before each phase. Do not assume the model examples, plan access, prices, AI-credit allowance, or API surface remain current.
+
+## Model tiers
+
+| Tier | Model role | Current Copilot Pro+ examples (verify in picker) | Use for |
+| --- | --- | --- | --- |
+| **Tier 1 — Fast / low-cost** | Lightweight model optimized for speed and routine coding | **GPT-6 Luna**, **Claude Haiku 5.5**, **MAI Code 2 Flash** | Scaffolding, Sanity schema field edits, simple TypeScript interfaces, lint fixes, migration checklists, mechanical/repetitive edits, and test/doc updates after the design is settled. |
+| **Tier 2 — Balanced daily driver** | Versatile model with good code quality and moderate reasoning | **GPT-6.1 Terra**, **Claude Sonnet 5.5 or 5.6**, **MAI Code 2** | Standard React components, Tailwind/Figma token mapping, GROQ projections, print CSS, copy/voice editing, and normal integration work. |
+| **Tier 3 — Deep craft / architecture** | Powerful reasoning model for ambiguous, high-consequence interaction or integration problems | **Claude Opus 5.5 or 5.6**, **GPT-6.1 Sol**, **GPT-6.2 Astra** | CMYK parallax/spring behavior, combobox keyboard/state choreography, cross-route View Transitions, and difficult WCAG/focus edge cases. Use only on the narrow problem that needs it. |
+
+These are examples, not a mandate to select a specific provider. GitHub’s model comparison currently classifies GPT-6 Luna as a fast, cost-efficient option, GPT-6.1 Terra as a versatile general coding option, and GPT-6.2 Astra as a long-horizon agentic option. Model availability in the plan, editor, organization policy, and model picker can differ.
+
+### Cost and token guardrails
+
+- Copilot billing is not a fixed “one prompt = one request” cost. Current GitHub documentation describes AI Credits based on model token pricing (input, output, and cached tokens); model/context/reasoning choice changes consumption. Do not hard-code a premium-request multiplier or quote a price from memory.
+- Prefer regular/default context and reasoning. Do not select long-context mode, maximum reasoning, or an expensive tier unless the task’s acceptance gate requires it.
+- Use these as **soft per-task context/output targets**, not Copilot plan quotas:
+
+  | Tier | Target working context | Target generated output | Iteration guardrail |
+  | --- | ---: | ---: | --- |
+  | Tier 1 | ≤ 8k input tokens | ≤ 2k output tokens | One bounded pass; at most two targeted corrections. |
+  | Tier 2 | ≤ 16k input tokens | ≤ 3k output tokens per pass | One implementation pass plus one or two focused verification/fix passes. |
+  | Tier 3 | ≤ 24k input tokens | ≤ 4k output tokens per pass | Plan briefly, solve one hard subproblem, run its gate, then hand off. Do not use the whole context window by default. |
+
+- If the Copilot context meter is available, use it; otherwise treat the targets as rough limits. Count relevant file excerpts, tool output, and conversation history as context. When a task needs more, split by file/behavior or summarize verified facts in a fresh chat.
+- Keep responses and patches proportional to the diff. Ask for a focused diff, not an entire regenerated component or document.
+- Consult GitHub’s current [supported models](https://docs.github.com/en/copilot/reference/ai-models/supported-models), [model comparison](https://docs.github.com/en/copilot/reference/ai-models/model-comparison), and [models and pricing](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) pages. Set a Copilot AI Credits budget and stop-usage policy in account billing settings if the operator wants a hard spend cap.
+
+## Phase-by-phase routing
+
+Every phase uses the mandatory documentation-first and dependency rules in `00-master-architecture.md` and `01-docs-and-standards.md`. Attach only those two files, the one active scope spec listed below, and the exact code/design files being edited. Never attach the entire `/specs/` directory.
+
+| Phase | Agent name & role | Minimal attachments | Recommended tier | Token strategy | Completion gate |
+| --- | --- | --- | --- | --- | --- |
+| **1 — Sanity Backend & ISR** | **CMS/ISR Agent** — schemas, GROQ, server client, signature-verified revalidation | `#specs/00-master-architecture.md`, `#specs/01-docs-and-standards.md`, `#specs/02-agent-sanity-backend.md`; only the assigned `sanity/` files, `app/api/revalidate/route.ts`, `.env.example`, and `package.json`/lockfile if an approved dependency change is needed | **Tier 1** for schema/query scaffolding; **Tier 2** only for cache/freshness ambiguity | Two bounded passes: schema/query contract, then webhook/client. Target ≤8k context; use test payloads and error responses rather than pasting the full CMS docs. | `npm run lint && npm run typecheck && npm run build`; additionally verify one valid signed webhook succeeds and invalid/missing signature, malformed JSON, unsupported type, and invalid slug do not revalidate. |
+| **2 — Figma MCP Tokens & styles** | **Design Systems Agent** — inspect selected Figma variables and map tokens | `#specs/00-master-architecture.md`, `#specs/01-docs-and-standards.md`, `#specs/03-agent-figma-ui-tokens.md`; selected Figma frame/library context and only `styles/globals.css`, `styles/print.css` (layout only if explicitly needed) | **Tier 2** | Iterative MCP inspection and token mapping; attach selected frames/variables, not the whole Figma file. Target ≤12k context; group variables by semantic role and report unresolved mappings instead of guessing. | `npm run lint && npm run typecheck && npm run build`; compare Light/Dark tokens to selected Figma variables and inspect a realistic one-page black-and-white print preview. |
+| **3 — Hero** | **Creative Interaction Agent** — telemetry and CMYK plates | `#specs/00-master-architecture.md`, `#specs/01-docs-and-standards.md`, `#specs/04-agent-hero-components.md`; `app/page.tsx`, `styles/globals.css`, and only `components/hero/*` files | **Tier 2** for the HUD and component shell; escalate only CMYK pointer/spring math to **Tier 3** | Split telemetry and plate interaction into separate bounded tasks. Tier 2 target ≤12k context; Tier 3 escalation includes only the relevant component, token excerpts, and reproduction/measurements. | `npm run lint && npm run typecheck && npm run build`; manually verify P3/DPR/viewport values, hidden/offscreen FPS pause, RAF cleanup, fine/coarse pointer behavior, and reduced motion. |
+| **4 — 2×2 B2B Bento Grid** | **Product UI Agent** — cards, four sandboxes, keyboard behavior | `#specs/00-master-architecture.md`, `#specs/01-docs-and-standards.md`, `#specs/05-agent-bento-sandboxes.md`; the exact `components/patterns/*` files, relevant `app/page.tsx` call site, and relevant token excerpts | **Tier 2** for card/table/observer implementation; **Tier 3** only for combobox and stepper keyboard/focus choreography when subtle state interactions require it | Implement/test one sandbox at a time. Keep each Tier 2 task ≤16k context; isolate any Tier 3 question to the keyboard/state matrix and one component, then return to Tier 2 for straightforward implementation. | `npm run lint && npm run typecheck && npm run build`; keyboard-check combobox, latency states, stepper arrows/focus, and observer fallback; confirm collapsing action bar causes no layout shift and each card has a real route link. |
+| **5 — Copy & Voice Pass** | **Content/Voice Editor** — polish copy without inventing facts | `#specs/00-master-architecture.md`, `#specs/01-docs-and-standards.md`, `#specs/07-voice-and-tone.md`; attach only the exact content/component files being edited | **Tier 2** | Draft/edit by section, not by whole site. Target ≤8k context and ≤2k output; supply verified source facts and ask for missing claims rather than prompting the model to fill them. | `npm run lint && npm run typecheck && npm run build`; run all five checks in `07-voice-and-tone.md` on every changed copy block and confirm career claims against verified source data. |
+| **6 — `/patterns/[slug]` route & View Transitions** | **Route Integration Agent** — teardown page, live stage, content layout, shared-element navigation | `#specs/00-master-architecture.md`, `#specs/01-docs-and-standards.md`; use `#specs/05-agent-bento-sandboxes.md` only for the Bento transition-name contract. Attach the relevant route, Bento card, Sanity query/client, and token files. The route requirements currently live in `specs.md` and `00`; there is no dedicated Phase 6 agent spec. | **Tier 2** for route/data/layout assembly; **Tier 3** for the shared-element morph or browser/React transition integration | Separate server-rendered route/content work from the motion experiment. Target ≤16k for Tier 2; if the transition API is ambiguous, start a fresh Tier 3 chat with only the two endpoint components, exact package versions, verified docs, and a minimal reproduction. | `npm run lint && npm run typecheck && npm run build`; direct-load valid and invalid slugs, use browser Back, confirm standard navigation works without animation, and test transition support plus reduced-motion behavior. |
+| **7 — QA, Accessibility & Lighthouse** | **QA/A11y Auditor** — assess integrated behavior and report issues | `#specs/00-master-architecture.md`, `#specs/01-docs-and-standards.md`, `#specs/06-agent-qa-accessibility.md`; attach test output, relevant route/components, and screenshots/recordings only for findings | **Tier 1** for repetitive checklist execution and report formatting; **Tier 2** for interpreting interaction/a11y findings; escalate a difficult WCAG/focus issue to **Tier 3** | Run checks in small groups and keep evidence concise. Target ≤12k context; pass only the failing route/component and exact browser result to an escalation chat. Do not paste the entire test log when a focused excerpt is sufficient. | `npm run lint && npm run typecheck && npm run build`, then audit `/` and a representative teardown with available browser/Lighthouse tooling. Record actual scores for all four categories, keyboard/screen-reader/motion/print results, and unrun checks. No score is assumed or fabricated. |
+
+`npm run test` is not currently defined in `package.json`. Do not claim it ran or add a test framework without approval. If an agent adds tests using an explicitly approved tool, document the exact command in that phase’s handoff.
+
+## Mandatory token-preservation rules
+
+Every agent must follow these rules, including agents using a high-tier model:
+
+1. **Fresh chat per phase.** Start a new Copilot Chat when switching specs. Carry forward only a short handoff with verified decisions, changed paths, outstanding questions, and the gate result; do not pay to replay stale phase history.
+2. **Minimal context.** Attach `#specs/00-master-architecture.md`, `#specs/01-docs-and-standards.md`, the single active scope spec, and exact files being edited. Add a related contract only when that specific interface is required (as in Phase 6’s transition-name contract).
+3. **Diff-only edits.** Request a targeted patch or specific changed lines when tweaking a component. Never regenerate whole files for a small correction.
+4. **No speculative refactoring.** Do not “clean up,” reformat, rename, or alter files outside assigned phase ownership. Preserve unrelated working-tree changes.
+5. **Stop on unclear state.** Ask one concise question instead of guessing about Figma values, Sanity credentials/content, route contracts, or conflicting edits.
+6. **One acceptance gate at a time.** Use the smallest command/check that proves the current requirement; do not rerun or attach broad logs unless the failure requires it.
+7. **Summarize, then prune.** At phase close, record changed paths, checks, evidence, and blockers in a brief handoff. The next phase starts with that summary, not the previous full transcript.
+
+## Escalation protocol
+
+### Move up to Tier 3 only when
+
+- A Tier 2 agent has made **two focused attempts** on the same component and `tsc`, the required keyboard/a11y behavior, or the relevant acceptance check still fails for a non-trivial reason.
+- A transition or animation causes persistent layout shift, jank, focus loss, or broken fallback after one measured Tier 2 diagnosis.
+- The root cause spans interacting state machines, browser/React transition boundaries, focus management, or a subtle WCAG requirement that cannot be resolved with a local change.
+- The problem needs an architectural trade-off, not simply more code output.
+
+Before escalation, provide the exact failure, expected behavior, minimal reproduction, relevant files, installed versions, and what the prior attempts ruled out. Do not transfer an entire chat history.
+
+### Move back down after the hard part is solved
+
+- Once the API/behavior contract and approach are agreed, use Tier 2 for component implementation and Tier 1 for repetitive test cases, copy updates, documentation, prop plumbing, and small lint fixes.
+- Do not keep Tier 3 selected for routine verification or repetitive edits. If an implementation remains unclear, stop and ask rather than oscillating models without new evidence.
+
+## Parallelization map
+
+Parallel chats are useful only when each owns disjoint files and has stable inputs. Create separate chats and coordinate file ownership before starting.
+
+| Work | Parallel? | Conditions |
+| --- | --- | --- |
+| Phase 1 Sanity backend + Phase 2 Figma tokens + Phase 5 copy drafting | **Yes, conditionally** | Backend owns `sanity/` and the revalidation route; Figma owns `styles/`; copy agent drafts in an isolated source/document or makes no shared component edits. If copy changes the same schema/component file, serialize that change. |
+| Phase 3 Hero + Phase 4 Bento | **Yes, after Phase 2 tokens are stable** | Hero owns `components/hero/`; Bento owns `components/patterns/`. App page composition, shared tokens, route files, and package manifests each have one owner; avoid simultaneous edits to those. |
+| Phase 5 copy pass + Phase 3/4 implementation | **Drafting only** | Voice editor may prepare copy in an isolated handoff. Do not have it edit a component while the UI agent owns that file. Integrate copy after the component interface is stable. |
+| Phase 6 route integration + Phase 1/4 | **No** | The route depends on the Sanity query/tag contract and Bento shared-element names. Wait for both contracts and components, then integrate serially. |
+| Phase 7 QA + implementation phases | **No for final sign-off** | QA can prepare its checklist early, but final verification must run against the integrated build after code changes stop. Any fix returns to its owning phase, then QA reruns the affected checks. |
+
+Do not parallelize work by splitting one shared file across chats. A faster merge is not worth conflicting edits, duplicate transitions, or duplicated model context.

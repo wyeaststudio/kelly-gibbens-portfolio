@@ -1,0 +1,83 @@
+# Agent Spec 06 — QA and Accessibility Audit
+
+> **Project Constitution:** Follow the repository [AGENTS.md](../AGENTS.md) for the boutique, zero-AI-slop, documentation-first, and scope mandates.
+
+## Mission and hard scope
+
+Audit the integrated site against its documented behavior and WCAG 2.1 AA. Produce a concise, reproducible report with routes, environment, evidence, failures, and owner/action for each issue.
+
+**Audit only. Do not silently rewrite components, tokens, route behavior, or schemas.** If a defect needs code changes, report a minimal reproduction and request a scoped fix or explicit authorization.
+
+## Required preflight
+
+1. Read `package.json` and `package-lock.json` for exact installed versions before choosing checks or writing test code. Current snapshot: Next `16.5.3`, React `19.3.1`, Tailwind `4.3.3`, `@sanity/types` `7.1.0`, and TypeScript `5.9.3`.
+2. Verify current official docs for Next.js App Router, Tailwind CSS, Sanity, and the View Transitions API. Also verify current WCAG/ARIA guidance and the documentation for every browser/test API used.
+3. Do not install any third-party dependency not listed in this spec. Playwright, axe, Lighthouse CLI, and other test packages are not currently installed; stop and ask before adding any. Use available project scripts/browser tooling and clearly mark unavailable checks.
+
+## Routes and baseline checks
+
+- Test `/`, at least one valid `/patterns/[slug]`, an unknown pattern slug, and `/api/revalidate`.
+- Record browser/version, viewport, color scheme, reduced-motion setting, and production/development build.
+- Run existing checks: `npm run lint`, `npm run typecheck`, `npm run build`. Do not substitute lint-only success for runtime/accessibility verification.
+- Verify the home page contains exactly one page-level `<h1>`, a skip link that moves to `#main-content`, semantic landmarks, correct headings, descriptive metadata, and no horizontal overflow at narrow widths/zoom.
+
+## WCAG 2.1 AA visual and semantic audit
+
+- Check text and non-text contrast in Light and Dark schemes and focus contrast/visibility. Verify token values rather than assuming the theme is accessible.
+- Check native labels, accessible names, table captions/headers, dialog/listbox states, expanded/selected/disabled/busy states, and meaningful alt text.
+- Check 200% and 400% zoom, keyboard-only use, touch target usability, forced-colors where available, and reflow at mobile width.
+- Verify visible `:focus-visible` rings and that sticky/overlay content does not obscure focused elements or reading content.
+- Confirm error and empty states are understandable without color or animation.
+
+## Keyboard interaction maps
+
+Test and record the expected/actual key behavior for:
+
+- Skip link and normal page navigation: `Tab`, `Shift+Tab`, `Enter`.
+- Combobox: `ArrowUp`/`ArrowDown`, `Enter`/`Space`, `Escape`, `Tab`, clear/remove pill actions.
+- Latency selector/action: native radio/select/button behavior, no duplicate execution while pending.
+- Stepper: `Back`, `Next`, completed-node activation, `ArrowLeft`/`ArrowRight` within component scope, and post-step focus destination.
+- Scrollable mini-table/action overlay: keyboard focus entry and exit, scrolling, contextual controls.
+- Print trigger: keyboard activation of the labeled print/save-to-PDF dialog control.
+- Teardown route: back link, demo controls, shortcut-table content, browser Back and direct URL navigation.
+
+Do not expect custom arrow-key handling to intercept keystrokes while focus is in editable fields.
+
+## Screen-reader and live-region assertions
+
+- Exercise representative flows with VoiceOver/Safari or another available screen reader; record exact environment and limitations.
+- Verify current/selected/expanded/busy states are announced and accessible names make each control’s purpose clear.
+- `aria-live="polite"` should announce meaningful filter-result changes, step changes (if focus does not move), and async pending/success/error—not frame-by-frame telemetry, pointer motion, or CSS animation.
+- Confirm live-region updates are not duplicated, stale, overly verbose, or triggered by every scroll event.
+- Validate logical reading order and table semantics in both compact/comfortable density modes.
+
+## Motion, browser APIs, and View Transitions
+
+- Emulate `prefers-reduced-motion: reduce`; verify parallax is disabled/simplified, CSS motion is removed or nonessential, and all state remains understandable.
+- Test a fine-pointer interaction and coarse-pointer/touch fallback for CMYK plates.
+- Check telemetry pause/cleanup when hidden/offscreen and ensure it does not update React state each frame.
+- Verify `IntersectionObserver` fallback behavior and that overlay collapse does not cause layout shift.
+- Test Bento-to-teardown transition with support enabled and disabled. Ensure the normal link/navigation still works and there are no duplicate shared-element names or motion-dependent content.
+
+## Print verification
+
+- Open print preview for the resume with realistic, verified Sanity experience content.
+- Confirm one black-and-white page at readable text size, correct dates/order, no navigation/telemetry/interactive UI, and no clipped or orphaned role content.
+- Verify the print action opens the browser dialog; do not assert that it directly downloads a PDF.
+- If no experience records exist, report the content blocker rather than inventing data or claiming the resume passed.
+
+## Lighthouse target and performance evidence
+
+- Run Lighthouse against a production build in a documented, stable environment. Target **100/100 separately** for Performance, Accessibility, Best Practices, and SEO; report actual category scores, route, device profile, and any throttling/configuration.
+- Audit `/` and representative `/patterns/[slug]`; do not claim site-wide success from one route.
+- Investigate regressions in client JavaScript, font loading, image dimensions, render-blocking CSS, hydration/console errors, CLS from collapsing UI, long tasks, or missing metadata.
+- Use no heavy animation libraries and verify no pointer/scroll/RAF React render loops.
+- A score is environment-specific evidence, not a guarantee. If a score is below 100 or the tool is unavailable, report the result and next action; never fabricate a pass.
+
+## Report format
+
+1. **Environment and commands** (exact versions, browser, route, viewport, color/motion settings).
+2. **Pass/fail summary** (WCAG, keyboard, screen reader, motion, print, Lighthouse).
+3. **Findings**, ordered by severity, each with reproduction, expected/actual behavior, affected route/component, and evidence.
+4. **Unrun checks and blockers**, including any dependency/tool approval needed.
+5. **No code changes** unless the operator explicitly expands the audit scope.
