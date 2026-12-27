@@ -59,8 +59,10 @@ Every agent must follow these rules, including agents using a high-tier model:
 3. **Diff-only edits.** Request a targeted patch or specific changed lines when tweaking a component. Never regenerate whole files for a small correction.
 4. **No speculative refactoring.** Do not “clean up,” reformat, rename, or alter files outside assigned phase ownership. Preserve unrelated working-tree changes.
 5. **Keep a human in the loop.** If a missing or conflicting choice affects product behavior, design direction, copy claims, architecture, dependencies, or scope, summarize what is known, ask the operator, and wait. You may recommend an option with its trade-offs; do not implement an unresolved guess as if it were approved.
-6. **One acceptance gate at a time.** Use the smallest command/check that proves the current requirement; do not rerun or attach broad logs unless the failure requires it.
-7. **Summarize, then prune.** At phase close, record changed paths, checks, evidence, and blockers in a brief handoff. The next phase starts with that summary, not the previous full transcript.
+6. **Independent review before push.** Before any PR-bound push, a separate agent that did not author the changes reviews the complete candidate diff. The author dispositions findings with that reviewer, applies agreed fixes, reruns relevant checks, and records reviewer confirmation for significant agreed fixes. If a consequential disagreement remains, ask the operator and record the decision; it resolves that disagreement even if the reviewer still dissents. Do not push until any action required by the decision and all other review and check requirements are complete.
+7. **GitHub final check is operator-triggered.** Copilot's GitHub-side final review/check happens only at the operator's request and is separate from, not a substitute for, the independent pre-push review.
+8. **One acceptance gate at a time.** Use the smallest command/check that proves the current requirement; do not rerun or attach broad logs unless the failure requires it.
+9. **Summarize, then prune.** At phase close, record changed paths, checks, evidence, and blockers in a brief handoff. The next phase starts with that summary, not the previous full transcript.
 
 ## Escalation protocol
 

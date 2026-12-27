@@ -80,6 +80,17 @@ with plausible-sounding content.
   is known, offer a recommendation if useful, ask one focused question, and wait
   for the decision. Never turn an unresolved product, design, behavior, content,
   architecture, or scope choice into a silent default.
+- Before pushing any change intended for a pull request, get an independent
+  review from a different agent that did not author the change. The author must
+  disposition actionable findings, incorporate agreed fixes, run the relevant
+  checks, and obtain reviewer confirmation for significant agreed fixes. If the
+  agents cannot resolve a consequential disagreement, pause and ask the
+  operator. Record the operator's decision; it resolves that disagreement even
+  if the reviewer still dissents. The push remains blocked until any action
+  required by the decision and all other review and check requirements are
+  complete.
+- A GitHub-side Copilot review or final check is a separate, operator-triggered
+  step. Do not request or claim that check unless the operator asks for it.
 - Run the smallest relevant checks and report actual results. Never fabricate a
   test, accessibility, or Lighthouse pass.
 

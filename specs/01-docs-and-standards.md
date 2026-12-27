@@ -17,6 +17,13 @@ This reference is mandatory for every coding and QA agent. Read it with [00 — 
 - If a missing or conflicting input changes product behavior, visual direction, user-facing claims, architecture, dependencies, or task scope, pause and ask the operator. State the known facts and the decision needed; do not present an agent guess as an approved requirement.
 - Routine implementation details that do not change the agreed outcome may follow established repository patterns. Escalate when no such pattern exists or the choice has meaningful trade-offs.
 
+## Independent review before push
+
+- Before pushing any change intended for a pull request, have a separate agent who did not author the change review the complete candidate diff against its scope, active specs, and relevant quality requirements.
+- The author owns the change and must disposition every actionable finding. Discuss alternatives with the reviewer, apply agreed fixes, and ask the reviewer to confirm significant agreed fixes against the updated diff. The reviewer may recommend a patch, but does not push on the author's behalf.
+- Do not push while a consequential finding or disagreement remains unresolved. Ask the operator to decide when the agents cannot agree; record that decision and run the relevant checks again. The operator's explicit decision resolves that disagreement even if the reviewer still dissents. Push remains blocked until any action required by the decision and all other review and check requirements are complete.
+- A GitHub-side Copilot review/final check is separate from this pre-push review and runs only when the operator explicitly requests it. It does not replace the independent agent review.
+
 ## Final pre-launch UX gate
 
 - Before go-live, the operator must complete the owner-led, task-based UX walkthrough in [06 — QA & Accessibility Audit](./06-agent-qa-accessibility.md) against the final integrated release candidate.
