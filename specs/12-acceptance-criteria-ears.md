@@ -73,6 +73,11 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 - **ROUTE-04 — WHEN** a pattern slug is unknown, **THE SYSTEM SHALL** return a not-found response and show the designed recovery link rather than a fabricated teardown.
 - **ROUTE-05 — WHEN** a user uses browser Back or directly loads a pattern URL, **THE SYSTEM SHALL** preserve normal routing and page content independent of the transition animation.
 
+## Browser compatibility
+
+- **COMPAT-01 — IF** a target browser lacks or disables an optional CSS/JavaScript capability, **THEN THE SYSTEM SHALL** preserve core content, keyboard operation, navigation, and task completion through the documented fallback without uncaught runtime errors.
+- **COMPAT-02 — WHEN** an optional browser enhancement is enabled, **THE SYSTEM SHALL** apply it only when the capability is supported; the baseline presentation and interaction SHALL remain usable without it.
+
 ## Keyboard, announcements, and print
 
 - **A11Y-01 — WHEN** a keyboard user presses Tab from the top of a page, **THE SYSTEM SHALL** expose a visible skip link before page controls; **WHEN** activated, it SHALL move navigation to `#main-content`.

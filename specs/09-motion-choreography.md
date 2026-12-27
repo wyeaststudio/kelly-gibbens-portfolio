@@ -54,6 +54,7 @@ For `DirectionalStepper`, make spatial motion agree with logical progress:
 - Use the agreed matching `view-transition-name` between one Bento card and its `/patterns/[slug]` stage; names must be unique in each rendered document.
 - Use `340ms` and `--motion-ease-route` for the shared element only. Do not animate the entire page with a generic zoom or parallax.
 - Preserve ordinary link navigation when the API is unsupported or reduced motion is requested. Verify the appropriate current Next/React/browser API before implementation; CSS names, React `<ViewTransition>`, and `document.startViewTransition` are not interchangeable.
+- Treat route morphs and other modern motion APIs as progressive enhancements. The route, content, focus, and browser navigation must work in target browsers without the enhancement; verify both paths against the matrix in `01-docs-and-standards.md`.
 
 ## Reduced-motion degradation matrix
 

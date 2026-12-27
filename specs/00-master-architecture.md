@@ -110,6 +110,12 @@ Do not move the existing `sanity/schemas/` files to `schemaTypes/` just to match
 - Never call React state setters in `pointermove`, `scroll`, or animation-frame loops. Coalesce work with `requestAnimationFrame`, update DOM refs/CSS custom properties directly, throttle diagnostic text, and cancel loops/listeners when hidden or unmounted.
 - No animation is required to understand content or complete an action. Respect `prefers-reduced-motion`.
 
+### Browser compatibility and progressive enhancement
+
+- Use current CSS and JavaScript capabilities when useful; do not avoid a modern feature solely because some browsers lack support. Verify support for the target browser matrix in [01 — Docs and Standards](./01-docs-and-standards.md).
+- A feature with partial support is an enhancement, not a dependency for core content, navigation, accessibility, or task completion. Provide a tested, usable fallback for each target browser that lacks it.
+- Use feature detection and standards-based fallbacks, not user-agent sniffing. Ask before adopting a feature whose fallback would change essential behavior or require an unapproved polyfill.
+
 ### Accessibility and design system
 
 - Meet WCAG 2.1 AA; provide keyboard parity, visible `:focus-visible`, descriptive names, meaningful `aria-live="polite"` messages, and 200%/400% zoom reflow.

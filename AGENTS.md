@@ -47,6 +47,13 @@ with plausible-sounding content.
 - Use pure CSS, GPU-composited `transform`/`opacity`, and the native View
   Transitions API. Do not install Framer Motion or another heavy animation
   runtime.
+- Use current CSS and JavaScript platform capabilities when they improve the
+  experience, but verify support before relying on them. Treat partial support
+  as progressive enhancement: core content, navigation, and actions must remain
+  usable when an optional feature is unavailable.
+- Feature-detect capabilities instead of sniffing user agents. Start with
+  accessible baseline markup/styles, then layer enhancements; ask before a
+  fallback would change essential behavior or require a polyfill.
 - Never update React state from `pointermove`, `scroll`, or per-frame loops.
   Coalesce work with `requestAnimationFrame`, update DOM refs/CSS properties
   directly, and clean up listeners/frames.

@@ -21,6 +21,13 @@ Audit the integrated site against its documented behavior and WCAG 2.1 AA. Produ
 - Run existing checks: `npm run lint`, `npm run typecheck`, `npm run build`. Do not substitute lint-only success for runtime/accessibility verification.
 - Verify the home page contains exactly one page-level `<h1>`, a skip link that moves to `#main-content`, semantic landmarks, correct headings, descriptive metadata, and no horizontal overflow at narrow widths/zoom.
 
+## Browser compatibility and fallback verification
+
+- Unless a feature spec requires a narrower matrix, test the latest stable desktop Chrome, Edge, Firefox, and Safari, plus Safari on iOS and Chrome on Android when those environments are available. Record exact browser/device versions; mark unavailable combinations untested rather than implying universal support.
+- For every optional CSS or JavaScript capability used, verify both its enhanced behavior and the fallback when the capability is unavailable or disabled. Include View Transitions, `IntersectionObserver`, `color-gamut: p3`, and blend-mode enhancements where used.
+- Confirm fallback behavior preserves semantic content, contrast, keyboard operation, and task completion without uncaught errors. A feature-detection check alone does not prove the fallback is usable.
+- Report partial support and browser-specific defects with a reproduction and affected browser/version. Do not add a polyfill or remove a target browser from the matrix without operator approval.
+
 ## WCAG 2.1 AA visual and semantic audit
 
 - Check text and non-text contrast in Light and Dark schemes and focus contrast/visibility. Verify token values rather than assuming the theme is accessible.

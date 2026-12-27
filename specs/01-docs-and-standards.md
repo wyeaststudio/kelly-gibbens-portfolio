@@ -68,6 +68,9 @@ Use the current official page and any version selector/changelog it links to; th
 - [`color-gamut`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/color-gamut)
 - [`mix-blend-mode`](https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode)
 - [`isolation`](https://developer.mozilla.org/en-US/docs/Web/CSS/isolation)
+- [MDN browser compatibility tables](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Page_structures/Compatibility_tables)
+- [Web Platform Baseline](https://web.dev/baseline/)
+- [Can I use](https://caniuse.com/) (secondary compatibility reference)
 
 ## Technology guardrails
 
@@ -100,6 +103,11 @@ Use the current official page and any version selector/changelog it links to; th
 
 ### Browser APIs and animation
 
+- Use current browser capabilities when useful; don't assume a CSS property or JavaScript API is universally available. Check its current compatibility data for the target matrix before implementation.
+- Unless a feature spec requires a narrower matrix, target the latest stable desktop Chrome, Edge, Firefox, and Safari, plus Safari on iOS and Chrome on Android. Record exact browser/device versions tested; mark unavailable combinations untested and do not claim support for them.
+- Treat partial support as progressive enhancement. Provide a semantic, accessible baseline first, then enable optional behavior with CSS `@supports` or JavaScript feature detection. Do not use user-agent sniffing to select behavior.
+- Core content, keyboard operation, and navigation must work when an optional feature is missing, disabled, or partially implemented. Test the fallback path as well as the enhanced path; a successful build or feature-detection check alone is not browser verification.
+- Ask the operator before dropping a target browser, changing core behavior to accommodate support, or adding a polyfill/dependency. Do not add a compatibility shim when a simpler native fallback preserves the task.
 - `IntersectionObserver` is appropriate for threshold/visibility changes, not a high-frequency scroll event loop. Disconnect observers when the owning component unmounts; provide a functional fallback.
 - Use one scheduled `requestAnimationFrame` at a time for pointer/telemetry work; update refs/DOM/CSS custom properties directly, throttle any text updates, and cancel the frame on cleanup, hidden document, or reduced-motion changes.
 - Read `prefers-reduced-motion` from CSS and, when behavior depends on it, `matchMedia`; remove/restrict parallax and transition effects for users who request reduced motion.
