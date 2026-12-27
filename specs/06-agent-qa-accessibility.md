@@ -21,6 +21,13 @@ Audit the integrated site against its documented behavior and WCAG 2.1 AA. Produ
 - Run existing checks: `npm run lint`, `npm run typecheck`, `npm run build`. Do not substitute lint-only success for runtime/accessibility verification.
 - Verify the home page contains exactly one page-level `<h1>`, a skip link that moves to `#main-content`, semantic landmarks, correct headings, descriptive metadata, and no horizontal overflow at narrow widths/zoom.
 
+## Browser compatibility and fallback verification
+
+- Unless a feature spec requires a narrower matrix, test the latest stable desktop Chrome, Edge, Firefox, and Safari, plus Safari on iOS and Chrome on Android when those environments are available. Record exact browser/device versions; mark unavailable combinations untested rather than implying universal support.
+- For every optional CSS or JavaScript capability used, verify both its enhanced behavior and the fallback when the capability is unavailable or disabled. Include View Transitions, `IntersectionObserver`, `color-gamut: p3`, and blend-mode enhancements where used.
+- Confirm fallback behavior preserves semantic content, contrast, keyboard operation, and task completion without uncaught errors. A feature-detection check alone does not prove the fallback is usable.
+- Report partial support and browser-specific defects with a reproduction and affected browser/version. Do not add a polyfill or remove a target browser from the matrix without operator approval.
+
 ## WCAG 2.1 AA visual and semantic audit
 
 - Check text and non-text contrast in Light and Dark schemes and focus contrast/visibility. Verify token values rather than assuming the theme is accessible.
@@ -66,6 +73,29 @@ Do not expect custom arrow-key handling to intercept keystrokes while focus is i
 - Verify the print action opens the browser dialog; do not assert that it directly downloads a PDF.
 - If no experience records exist, report the content blocker rather than inventing data or claiming the resume passed.
 
+## Final pre-launch UX walkthrough — operator gate
+
+Complete this owner-led walkthrough after implementation and QA findings have been addressed, against the final integrated release candidate and before go-live. It is a task-based first-visit review, not a claim of research with recruited users. The operator performs it; the QA agent may prepare the build and capture findings but must not sign off on the operator's behalf.
+
+Start from a clean browser state at the home route. Use the production build. Run tasks 1–7 at both a desktop and narrow mobile viewport; run the print-preview task at desktop. Do not consult implementation notes while performing the tasks or give yourself directions about where controls are. Record the browser, viewport, task outcome, points of hesitation, unclear language or feedback, and any recovery needed.
+
+Attempt each task without coaching:
+
+1. From the opening screen, explain what Kelly does and what kind of work the portfolio presents.
+2. Use the filterable table to narrow its contents and change its density.
+3. Trigger the tactile control in delayed mode, then identify what happens in its error mode.
+4. Advance the stepper and return to a completed step.
+5. Explore the scrollable data preview and find its contextual action.
+6. Choose a Bento example, open its full teardown, understand its stated trade-off, and return to the home page.
+7. Find relevant career experience and skills, and explain why one item is relevant to a senior design-engineering role.
+8. Open the resume print view and confirm it presents the intended resume content.
+
+For each task, record **complete**, **blocked**, or **unclear**, plus the observable evidence. Note where the interface required guessing, where labels or state feedback did not match the result, whether navigation had an obvious recovery path, and any layout or interaction that became difficult on the narrow viewport. Do not invent numeric usability scores or imply that an owner walkthrough represents broader user research.
+
+A task blocked by a defect is a launch blocker and cannot be waived. The same applies when a defect makes core content or navigation materially misleading or unusable, or prevents keyboard or assistive-technology users from accessing a core task. Fix the issue and re-test the affected tasks before launch.
+
+A high-impact finding may be deferred only when no core task is blocked and a clear, accessible workaround preserves the intended outcome. The operator must record the finding, its impact, the workaround or mitigation, the reason for deferral, an owner, and a follow-up. Minor polish findings may be recorded for later. The operator makes the final launch decision after these non-waivable blockers are cleared.
+
 ## Lighthouse target and performance evidence
 
 - Run Lighthouse against a production build in a documented, stable environment. Target **100/100 separately** for Performance, Accessibility, Best Practices, and SEO; report actual category scores, route, device profile, and any throttling/configuration.
@@ -80,4 +110,5 @@ Do not expect custom arrow-key handling to intercept keystrokes while focus is i
 2. **Pass/fail summary** (WCAG, keyboard, screen reader, motion, print, Lighthouse).
 3. **Findings**, ordered by severity, each with reproduction, expected/actual behavior, affected route/component, and evidence.
 4. **Unrun checks and blockers**, including any dependency/tool approval needed.
-5. **No code changes** unless the operator explicitly expands the audit scope.
+5. **Owner UX walkthrough** (viewport/browser, task outcomes, hesitation or recovery observations, finding dispositions, and operator's launch decision).
+6. **No code changes** unless the operator explicitly expands the audit scope.

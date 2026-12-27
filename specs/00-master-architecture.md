@@ -41,6 +41,7 @@ The version snapshot below is informational and can become stale. Re-check it at
 
 - App Router only; use `app/` routes and Route Handlers. Do not create Pages Router files.
 - Use one page-level `<h1>`, semantic landmarks, a skip link to the main content, visible focus, and responsive layouts at the breakpoints in `specs.md`.
+- Use eyebrow/overline text sparingly; include it only when it adds useful context not already carried by the heading. Never use it as a default decorative preface above every section.
 - Use Server Components by default. Client Components are limited to browser-dependent or interactive leaves.
 - Sanity owns copy and metadata only. Interactive sandboxes and their data/state logic remain under `components/`.
 - The experience data is shared by the on-screen timeline and the print-resume view.
@@ -90,6 +91,17 @@ Do not move the existing `sanity/schemas/` files to `schemaTypes/` just to match
 
 ## Global non-negotiable constraints
 
+### Design authorship and implementation
+
+- AI slop is not acceptable in voice or design. Each visual choice needs a clear role in hierarchy, identity, accessibility, or interaction; remove decoration that only fills space.
+- Prefer clear component, data, and state ownership; descriptive names; explicit types; and straightforward control flow. Choose the smallest architecture that fits the verified requirement, not a clever or speculative abstraction.
+- Keep user-facing claims tied to verified facts and actual behavior. See [07 — Voice & Tone](./07-voice-and-tone.md) for the copy rules.
+
+### Human-in-the-loop decisions
+
+- Agents may implement decisions already settled by these specs. If an important product, visual, interaction, content, architecture, or scope decision is missing or conflicting, stop and ask the operator instead of guessing.
+- When asking, summarize the known facts and the unresolved choice. Offer a recommendation and trade-offs when helpful, but wait for the human decision before implementing that direction.
+
 ### Runtime and performance
 
 - Target Lighthouse **100/100** in Performance, Accessibility, Best Practices, and SEO; record actual runs and do not represent the target as an already achieved score.
@@ -97,6 +109,12 @@ Do not move the existing `sanity/schemas/` files to `schemaTypes/` just to match
 - No Framer Motion or other heavy animation libraries. Use CSS and native browser APIs, with `transform`/`opacity` for animation.
 - Never call React state setters in `pointermove`, `scroll`, or animation-frame loops. Coalesce work with `requestAnimationFrame`, update DOM refs/CSS custom properties directly, throttle diagnostic text, and cancel loops/listeners when hidden or unmounted.
 - No animation is required to understand content or complete an action. Respect `prefers-reduced-motion`.
+
+### Browser compatibility and progressive enhancement
+
+- Use current CSS and JavaScript capabilities when useful; do not avoid a modern feature solely because some browsers lack support. Verify support for the target browser matrix in [01 — Docs and Standards](./01-docs-and-standards.md).
+- A feature with partial support is an enhancement, not a dependency for core content, navigation, accessibility, or task completion. Provide a tested, usable fallback for each target browser that lacks it.
+- Use feature detection and standards-based fallbacks, not user-agent sniffing. Ask before adopting a feature whose fallback would change essential behavior or require an unapproved polyfill.
 
 ### Accessibility and design system
 

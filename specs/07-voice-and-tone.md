@@ -23,6 +23,31 @@ Do not invent titles, dates, project details, outcomes, metrics, client relation
 
 ## No-AI-slop blacklist
 
+### Start with substance
+
+- Start from verified source material, implemented behavior, a real decision, or a constraint. Don't start from a familiar portfolio sentence and swap in Kelly's name.
+- Name the person or thing doing the work and use a concrete verb. Prefer what changed, what was difficult, or what trade-off remained over a general claim about quality.
+- If the source doesn't support a detail, don't smooth over the gap with a plausible example, first-person opinion, emotion, metric, or outcome. Ask, leave it out, or keep an explicit draft placeholder.
+- If missing information changes what Kelly claims, believes, or chooses to emphasize, ask the operator before drafting that direction. An agent-generated list of plausible options is not source material.
+- Keep useful specificity even when it makes a sentence less polished. Don't turn a precise, slightly unusual detail into broad corporate language.
+
+### Patterns to catch and remove
+
+- Generic openings that announce the topic instead of saying something: “In today's world,” “When it comes to,” “At its core,” or “Let's dive in.”
+- Reusable claims that could describe any portfolio: “I build meaningful experiences,” “I bridge design and technology,” or “I care deeply about the details.” Replace them only with verified specifics; otherwise cut them.
+- Repeated contrast templates such as “not just X, but Y,” tidy three-part lists, paired opposites, and sentences that all land with the same cadence. Use these only when the idea genuinely needs them.
+- Empty signposts and conclusions: “Here's why that matters,” “The result?”, “Ultimately,” and “This is where I come in.” Move directly to the useful point.
+- Inflated verbs and abstract nouns that hide the action. Say “I changed the filter behavior” rather than “I drove a transformation of the filtering experience.”
+- Overexplaining a simple interaction, adding a summary after the point is already clear, or writing a sentence only to make a section feel complete.
+
+### Keep the voice human, not performed
+
+- Write plainly, as one person speaking to a thoughtful colleague. Contractions are welcome when they'd come naturally; slang, jokes, false intimacy, and casual fragments are not required.
+- Vary sentence length because the thought varies. Don't deliberately add quirks, fragments, rhetorical questions, or personal asides to simulate personality.
+- Use first person only for Kelly's verified actions or opinions. Don't invent a feeling, lesson, motivation, or memory to make a passage warmer.
+- Read the copy aloud once. If a phrase sounds unnatural in conversation, simplify it. If the whole passage could be pasted onto another designer-engineer's site unchanged, find the real detail or remove it.
+- Delete any sentence that adds polish but not information, orientation, or a useful human moment.
+
 ### Banned buzzwords and stock phrases
 
 Do not use these as portfolio filler:
@@ -50,6 +75,7 @@ Avoid `spearhead` by default. Use it only when the person genuinely led the work
 - Don't end a paragraph with a generic **“Ultimately, …”** summary. End on the concrete decision, result, or remaining trade-off.
 - Don't add a robotic rule-of-three just because three items sound polished. List only the number of details the idea actually needs.
 - Avoid filler conclusions such as “This is what great design looks like,” “The result speaks for itself,” and “At the end of the day.”
+- Keep eyebrow/overline labels rare. Don't use them as decorative scene-setting or as a repeated label above every section; keep one only when it adds useful context not already carried by the heading.
 
 ### Instead of → write
 
@@ -123,7 +149,7 @@ Before finishing any task that adds or changes copy, every coding/content agent 
 
 1. **Would Kelly say this out loud to a hiring manager or senior peer without feeling like a press release?**
 2. **Is it free of every blacklisted word, phrase, and structural cliché?**
-3. **Is each biographical, technical, and outcome claim tied to verified source material or actual implemented behavior?**
+3. **Is each biographical, technical, and outcome claim tied to verified source material or actual implemented behavior, and did we ask about any missing facts or decisions instead of guessing?**
 4. **Does it say something concrete in active, plain language, without filler or unsupported credit?**
 5. **Does the tone fit this section, and can someone understand the label or instruction without relying on color, motion, or pointer-only input?**
 

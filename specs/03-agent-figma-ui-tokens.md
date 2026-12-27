@@ -48,6 +48,12 @@ Do not edit `app/layout.tsx` or component markup. Coordinate any required root-l
 - Coordinate a stable `.resume-print`/screen-only contract with the integration owner; do not create or fabricate experience content.
 - Preserve `window.print()` as the browser print/save-to-PDF action; do not claim a PDF is generated or downloaded automatically.
 
+## Known source-token contrast exceptions
+
+- The Figma dark destructive foreground/background pair measures `3.50:1`, below `4.5:1` for normal-size text. Preserve the source values; do not use this pair for normal-size text until the operator approves an accessible semantic alternative.
+- The Figma `--input` boundary token measures approximately `1.2–1.5:1` against its relevant surfaces. Do not use `border-input` as the sole cue for a control boundary. No current UI control uses this token; before one does, use an approved higher-contrast semantic alternative or another clearly perceivable boundary treatment.
+- These are known exceptions, not passing contrast results. Recheck ratios if source values or surfaces change, and report the measured pairs in QA.
+
 ## Acceptance criteria
 
 - [ ] Every non-print design token is sourced from or explicitly mapped to selected Figma variables/styles.
