@@ -1,50 +1,197 @@
 @import "tailwindcss";
 
+/* Figma token boards: Color Tokens 5037:5338 (light), 5037:5518 (dark); Gibbens typography 5034:5531; spacing/radius 5040:5339. */
 :root {
-  color-scheme: light dark;
-  --surface-canvas: #f7f7f4;
-  --surface-raised: #ffffff;
-  --text-primary: #191a18;
-  --text-muted: #50524f;
-  --stroke-default: #d4d6d1;
-  --brand-accent: #8a2e1e;
-  --focus-ring: #1557a6;
-  --layout-page-gutter: clamp(1.25rem, 5vw, 5rem);
-  --layout-section-space: clamp(4rem, 12vw, 10rem);
-  --shape-panel-radius: 1rem;
-  --type-display-size: clamp(3.5rem, 10vw, 8rem);
-  --type-body-size: 1rem;
-  --type-label-size: 0.75rem;
+  color-scheme: light;
+  --background: oklch(0.967717 0.002653 286.35);
+  --foreground: oklch(0.382183 0.003335 106.556);
+  --card: oklch(0.985664 0.00264 286.351);
+  --card-foreground: oklch(0.382183 0.003335 106.556);
+  --popover: oklch(0.985664 0.00264 286.351);
+  --popover-foreground: oklch(0.382183 0.003335 106.556);
+  --primary: oklch(0.522525 0.060534 242.685);
+  --primary-foreground: oklch(0.967717 0.002653 286.35);
+  --secondary: oklch(0.829717 0.02778 241.228);
+  --secondary-foreground: oklch(0.278717 0.036732 249.265);
+  --accent: oklch(0.226335 0.021964 248.824);
+  --accent-foreground: oklch(0.967717 0.002653 286.35);
+  --destructive: oklch(0.50109 0.124272 30.246);
+  --destructive-foreground: oklch(0.967717 0.002653 286.35);
+  --muted: oklch(0.932143 0.005359 286.295);
+  --muted-foreground: oklch(0.465738 0.00799 286.085);
+  --border: oklch(0.91394 0.005386 286.293);
+  --input: oklch(0.91394 0.005386 286.293);
+  --ring: oklch(0.522525 0.060534 242.685);
+  --semantic-background: oklch(0.269301 0.002358 67.725);
+  --semantic-border: oklch(0.43683 0.00262 17.257);
+
+  --palette-dark-background: oklch(0.218626 0.003861 286.076);
+  --palette-dark-foreground: oklch(0.932143 0.005359 286.295);
+  --palette-dark-card: oklch(0.286608 0.007229 285.935);
+  --palette-dark-card-foreground: oklch(0.932143 0.005359 286.295);
+  --palette-dark-popover: oklch(0.286608 0.007229 285.935);
+  --palette-dark-popover-foreground: oklch(0.932143 0.005359 286.295);
+  --palette-dark-primary: oklch(0.673017 0.057185 247.017);
+  --palette-dark-primary-foreground: oklch(0.226335 0.021964 248.824);
+  --palette-dark-secondary: oklch(0.35237 0.030024 244.952);
+  --palette-dark-secondary-foreground: oklch(0.915131 0.013902 247.979);
+  --palette-dark-accent: oklch(0.428437 0.04701 246.788);
+  --palette-dark-accent-foreground: oklch(0.943742 0.008622 247.917);
+  --palette-dark-destructive: oklch(0.595993 0.139212 30.433);
+  --palette-dark-destructive-foreground: oklch(0.932143 0.005359 286.295);
+  --palette-dark-muted: oklch(0.286608 0.007229 285.935);
+  --palette-dark-muted-foreground: oklch(0.687463 0.005787 286.247);
+  --palette-dark-border: oklch(0.349958 0.006869 286.039);
+  --palette-dark-input: oklch(0.349958 0.006869 286.039);
+  --palette-dark-ring: oklch(0.673017 0.057185 247.017);
+
+  --space-0: 0px;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --shape-radius-none: 0px;
+  --shape-radius-xs: 2px;
+  --shape-radius-sm: 6px;
+  --shape-radius-md: 8px;
+  --shape-radius-lg: 10px;
+  --shape-radius-xl: 14px;
+  --shape-radius-2xl: 18px;
+  --shape-radius-3xl: 22px;
+  --shape-radius-4xl: 26px;
+  --shape-radius-full: 9999px;
+
+  --type-display-family: "Fraunces", Georgia, serif;
+  --type-body-family: "Instrument Sans", var(--font-geist-sans), Arial, sans-serif;
+  --type-mono-family: "IBM Plex Mono", var(--font-geist-mono), ui-monospace, monospace;
+  --type-display-size: 48px;
+  --type-heading-1-size: 36px;
+  --type-heading-2-size: 28px;
+  --type-heading-3-size: 24px;
+  --type-heading-4-size: 20px;
+  --type-body-large-size: 16px;
+  --type-body-size: 14px;
+  --type-label-size: 12px;
 }
 
 @theme inline {
-  --color-canvas: var(--surface-canvas);
-  --color-surface: var(--surface-raised);
-  --color-ink: var(--text-primary);
-  --color-ink-muted: var(--text-muted);
-  --color-border: var(--stroke-default);
-  --color-accent: var(--brand-accent);
-  --color-focus: var(--focus-ring);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --spacing-page: var(--layout-page-gutter);
-  --spacing-section: var(--layout-section-space);
-  --radius-panel: var(--shape-panel-radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-semantic-background: var(--semantic-background);
+  --color-semantic-border: var(--semantic-border);
+  --color-canvas: var(--background);
+  --color-surface: var(--card);
+  --color-ink: var(--foreground);
+  --color-ink-muted: var(--muted-foreground);
+  --color-focus: var(--ring);
+  --font-sans: var(--type-body-family);
+  --font-serif: var(--type-display-family);
+  --font-display: var(--type-display-family);
+  --font-mono: var(--type-mono-family);
+  /* Figma's spacing values are multiples of its 4px space-1 token. */
+  --spacing: var(--space-1);
+  --radius-none: var(--shape-radius-none);
+  --radius-xs: var(--shape-radius-xs);
+  --radius-sm: var(--shape-radius-sm);
+  --radius-md: var(--shape-radius-md);
+  --radius-lg: var(--shape-radius-lg);
+  --radius-xl: var(--shape-radius-xl);
+  --radius-2xl: var(--shape-radius-2xl);
+  --radius-3xl: var(--shape-radius-3xl);
+  --radius-4xl: var(--shape-radius-4xl);
+  --radius-full: var(--shape-radius-full);
   --text-display: var(--type-display-size);
+  --text-h1: var(--type-heading-1-size);
+  --text-h2: var(--type-heading-2-size);
+  --text-h3: var(--type-heading-3-size);
+  --text-h4: var(--type-heading-4-size);
+  --text-body-large: var(--type-body-large-size);
   --text-body: var(--type-body-size);
   --text-label: var(--type-label-size);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --surface-canvas: #141414;
-    --surface-raised: #1e1f1d;
-    --text-primary: #f0f0ed;
-    --text-muted: #b9bcb7;
-    --stroke-default: #444742;
-    --brand-accent: #ff9a7d;
-    --focus-ring: #a7c8ff;
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: var(--palette-dark-background);
+    --foreground: var(--palette-dark-foreground);
+    --card: var(--palette-dark-card);
+    --card-foreground: var(--palette-dark-card-foreground);
+    --popover: var(--palette-dark-popover);
+    --popover-foreground: var(--palette-dark-popover-foreground);
+    --primary: var(--palette-dark-primary);
+    --primary-foreground: var(--palette-dark-primary-foreground);
+    --secondary: var(--palette-dark-secondary);
+    --secondary-foreground: var(--palette-dark-secondary-foreground);
+    --accent: var(--palette-dark-accent);
+    --accent-foreground: var(--palette-dark-accent-foreground);
+    --destructive: var(--palette-dark-destructive);
+    --destructive-foreground: var(--palette-dark-destructive-foreground);
+    --muted: var(--palette-dark-muted);
+    --muted-foreground: var(--palette-dark-muted-foreground);
+    --border: var(--palette-dark-border);
+    --input: var(--palette-dark-input);
+    --ring: var(--palette-dark-ring);
   }
+}
+
+.dark {
+  color-scheme: dark;
+  --background: var(--palette-dark-background);
+  --foreground: var(--palette-dark-foreground);
+  --card: var(--palette-dark-card);
+  --card-foreground: var(--palette-dark-card-foreground);
+  --popover: var(--palette-dark-popover);
+  --popover-foreground: var(--palette-dark-popover-foreground);
+  --primary: var(--palette-dark-primary);
+  --primary-foreground: var(--palette-dark-primary-foreground);
+  --secondary: var(--palette-dark-secondary);
+  --secondary-foreground: var(--palette-dark-secondary-foreground);
+  --accent: var(--palette-dark-accent);
+  --accent-foreground: var(--palette-dark-accent-foreground);
+  --destructive: var(--palette-dark-destructive);
+  --destructive-foreground: var(--palette-dark-destructive-foreground);
+  --muted: var(--palette-dark-muted);
+  --muted-foreground: var(--palette-dark-muted-foreground);
+  --border: var(--palette-dark-border);
+  --input: var(--palette-dark-input);
+  --ring: var(--palette-dark-ring);
+}
+
+:root.light {
+  color-scheme: light;
 }
 
 * {
@@ -59,9 +206,9 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--surface-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-geist-sans), Arial, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--type-body-family);
   font-size: var(--type-body-size);
   line-height: 1.5;
 }
@@ -72,13 +219,19 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
 ::selection {
-  background: var(--brand-accent);
-  color: var(--surface-canvas);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 .skip-link {
@@ -88,8 +241,8 @@ a {
   inset-inline-start: 1rem;
   transform: translateY(calc(-100% - 1rem));
   border-radius: 0.25rem;
-  background: var(--text-primary);
-  color: var(--surface-canvas);
+  background: var(--foreground);
+  color: var(--background);
   padding: 0.75rem 1rem;
   transition: transform 160ms ease-out;
 }

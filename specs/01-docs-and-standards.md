@@ -11,6 +11,17 @@ This reference is mandatory for every coding and QA agent. Read it with [00 — 
 - [ ] Stop and ask before installing any third-party dependency not explicitly allowed by the assigned agent spec. Do not silently upgrade or downgrade dependencies.
 - [ ] Read `specs.md` and the existing file being changed. Preserve unrelated user changes.
 
+## Human-in-the-loop decisions
+
+- Implement choices that are explicit in the active spec or already established by the codebase.
+- If a missing or conflicting input changes product behavior, visual direction, user-facing claims, architecture, dependencies, or task scope, pause and ask the operator. State the known facts and the decision needed; do not present an agent guess as an approved requirement.
+- Routine implementation details that do not change the agreed outcome may follow established repository patterns. Escalate when no such pattern exists or the choice has meaningful trade-offs.
+
+## Final pre-launch UX gate
+
+- Before go-live, the operator must complete the owner-led, task-based UX walkthrough in [06 — QA & Accessibility Audit](./06-agent-qa-accessibility.md) against the final integrated release candidate.
+- Treat this as a separate release gate from automated checks, accessibility verification, and Lighthouse scores. Record the walkthrough outcome and disposition of findings; do not mark the site ready for launch until the gate is complete.
+
 ## Official reference set
 
 Use the current official page and any version selector/changelog it links to; these URLs are starting points, not substitutes for version verification.

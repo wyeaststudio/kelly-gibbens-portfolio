@@ -66,6 +66,27 @@ Do not expect custom arrow-key handling to intercept keystrokes while focus is i
 - Verify the print action opens the browser dialog; do not assert that it directly downloads a PDF.
 - If no experience records exist, report the content blocker rather than inventing data or claiming the resume passed.
 
+## Final pre-launch UX walkthrough — operator gate
+
+Complete this owner-led walkthrough after implementation and QA findings have been addressed, against the final integrated release candidate and before go-live. It is a task-based first-visit review, not a claim of research with recruited users. The operator performs it; the QA agent may prepare the build and capture findings but must not sign off on the operator's behalf.
+
+Start from a clean browser state at the home route. Use the production build. Run tasks 1–7 at both a desktop and narrow mobile viewport; run the print-preview task at desktop. Do not consult implementation notes while performing the tasks or give yourself directions about where controls are. Record the browser, viewport, task outcome, points of hesitation, unclear language or feedback, and any recovery needed.
+
+Attempt each task without coaching:
+
+1. From the opening screen, explain what Kelly does and what kind of work the portfolio presents.
+2. Use the filterable table to narrow its contents and change its density.
+3. Trigger the tactile control in delayed mode, then identify what happens in its error mode.
+4. Advance the stepper and return to a completed step.
+5. Explore the scrollable data preview and find its contextual action.
+6. Choose a Bento example, open its full teardown, understand its stated trade-off, and return to the home page.
+7. Find relevant career experience and skills, and explain why one item is relevant to a senior design-engineering role.
+8. Open the resume print view and confirm it presents the intended resume content.
+
+For each task, record **complete**, **blocked**, or **unclear**, plus the observable evidence. Note where the interface required guessing, where labels or state feedback did not match the result, whether navigation had an obvious recovery path, and any layout or interaction that became difficult on the narrow viewport. Do not invent numeric usability scores or imply that an owner walkthrough represents broader user research.
+
+The site is not ready to launch while a task is blocked by a defect or a high-impact issue makes the content, interaction, or navigation misleading or unusable. Re-test affected tasks after fixes. The operator must explicitly accept and record any deferred high-impact finding; minor polish findings may be recorded for later without blocking launch.
+
 ## Lighthouse target and performance evidence
 
 - Run Lighthouse against a production build in a documented, stable environment. Target **100/100 separately** for Performance, Accessibility, Best Practices, and SEO; report actual category scores, route, device profile, and any throttling/configuration.
@@ -80,4 +101,5 @@ Do not expect custom arrow-key handling to intercept keystrokes while focus is i
 2. **Pass/fail summary** (WCAG, keyboard, screen reader, motion, print, Lighthouse).
 3. **Findings**, ordered by severity, each with reproduction, expected/actual behavior, affected route/component, and evidence.
 4. **Unrun checks and blockers**, including any dependency/tool approval needed.
-5. **No code changes** unless the operator explicitly expands the audit scope.
+5. **Owner UX walkthrough** (viewport/browser, task outcomes, hesitation or recovery observations, finding dispositions, and operator's launch decision).
+6. **No code changes** unless the operator explicitly expands the audit scope.

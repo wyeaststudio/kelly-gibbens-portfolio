@@ -41,6 +41,7 @@ The version snapshot below is informational and can become stale. Re-check it at
 
 - App Router only; use `app/` routes and Route Handlers. Do not create Pages Router files.
 - Use one page-level `<h1>`, semantic landmarks, a skip link to the main content, visible focus, and responsive layouts at the breakpoints in `specs.md`.
+- Use eyebrow/overline text sparingly; include it only when it adds useful context not already carried by the heading. Never use it as a default decorative preface above every section.
 - Use Server Components by default. Client Components are limited to browser-dependent or interactive leaves.
 - Sanity owns copy and metadata only. Interactive sandboxes and their data/state logic remain under `components/`.
 - The experience data is shared by the on-screen timeline and the print-resume view.
@@ -89,6 +90,17 @@ specs/
 Do not move the existing `sanity/schemas/` files to `schemaTypes/` just to match an older tree sketch. Resolve any other root-spec/current-code mismatch by asking the operator rather than overwriting existing work.
 
 ## Global non-negotiable constraints
+
+### Design authorship and implementation
+
+- AI slop is not acceptable in voice or design. Each visual choice needs a clear role in hierarchy, identity, accessibility, or interaction; remove decoration that only fills space.
+- Prefer clear component, data, and state ownership; descriptive names; explicit types; and straightforward control flow. Choose the smallest architecture that fits the verified requirement, not a clever or speculative abstraction.
+- Keep user-facing claims tied to verified facts and actual behavior. See [07 — Voice & Tone](./07-voice-and-tone.md) for the copy rules.
+
+### Human-in-the-loop decisions
+
+- Agents may implement decisions already settled by these specs. If an important product, visual, interaction, content, architecture, or scope decision is missing or conflicting, stop and ask the operator instead of guessing.
+- When asking, summarize the known facts and the unresolved choice. Offer a recommendation and trade-offs when helpful, but wait for the human decision before implementing that direction.
 
 ### Runtime and performance
 
