@@ -13,7 +13,7 @@ export default function HomePage() {
           Kelly Gibbens
         </h1>
         <p className="max-w-2xl text-xl text-ink-muted">
-          Senior Design Engineer &amp; Creative Technologist
+          Design Engineer &amp; Creative Technologist
         </p>
       </section>
     </main>

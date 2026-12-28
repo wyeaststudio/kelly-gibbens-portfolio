@@ -1,52 +1,52 @@
-import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
-import "../styles/globals.css";
-import "../styles/print.css";
+import type { Metadata, Viewport } from 'next';
+import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
+import '../styles/globals.css';
+import '../styles/print.css';
 
 const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
+  variable: '--font-fraunces',
+  subsets: ['latin'],
 });
 
 const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
-  subsets: ["latin"],
+  variable: '--font-instrument-sans',
+  subsets: ['latin'],
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
-  weight: "400",
-  variable: "--font-ibm-plex-mono",
-  subsets: ["latin"],
+  weight: '400',
+  variable: '--font-ibm-plex-mono',
+  subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kelly.gibbens.me"),
+  metadataBase: new URL('https://kelly.gibbens.me'),
   title: {
-    default: "Kelly Gibbens — Senior Design Engineer & Creative Technologist",
-    template: "%s | Kelly Gibbens",
+    default: 'Kelly Gibbens — Design Engineer & Creative Technologist',
+    template: '%s | Kelly Gibbens',
   },
   description:
-    "Kelly Gibbens is a Senior Design Engineer and Creative Technologist building thoughtful, accessible digital products.",
+    'Kelly Gibbens is a Design Engineer and Creative Technologist building thoughtful, accessible digital products.',
   alternates: {
-    canonical: "/",
+    canonical: '/',
   },
   openGraph: {
-    type: "website",
-    url: "https://kelly.gibbens.me",
-    siteName: "Kelly Gibbens",
-    title: "Kelly Gibbens — Senior Design Engineer & Creative Technologist",
+    type: 'website',
+    url: 'https://kelly.gibbens.me',
+    siteName: 'Kelly Gibbens',
+    title: 'Kelly Gibbens — Design Engineer & Creative Technologist',
     description:
-      "Thoughtful, accessible digital products shaped by enterprise experience and creative technology.",
+      'Thoughtful, accessible digital products shaped by enterprise experience and creative technology.',
   },
 };
 
 export const viewport: Viewport = {
-  width: "device-width",
+  width: 'device-width',
   initialScale: 1,
-  colorScheme: "light dark",
+  colorScheme: 'light dark',
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "rgb(244, 244, 246)" },
-    { media: "(prefers-color-scheme: dark)", color: "rgb(26, 26, 28)" },
+    { media: '(prefers-color-scheme: light)', color: 'rgb(244, 244, 246)' },
+    { media: '(prefers-color-scheme: dark)', color: 'rgb(26, 26, 28)' },
   ],
 };
 
