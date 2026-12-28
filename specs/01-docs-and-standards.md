@@ -88,7 +88,7 @@ Use the current official page and any version selector/changelog it links to; th
 
 - This workspace uses Tailwind CSS `4.3.3` and the Tailwind Turbopack integration `4.3.3`. Use v4 CSS-first theme configuration (`@import "tailwindcss"` and `@theme`/`@theme inline`) unless the current lockfile proves otherwise.
 - Do not add or edit a v3 `tailwind.config.js` for theme variables. Avoid v3 directives/config examples such as `@tailwind base` unless current installed-version docs explicitly require them.
-- Map Tailwind theme namespaces to semantic CSS custom properties in `styles/globals.css`. Keep `prefers-color-scheme: light/dark` behavior; do not replace it with a class-based theme toggle unless that feature is specifically in scope.
+- Map Tailwind theme namespaces to semantic CSS custom properties in `styles/globals.css`. Keep `prefers-color-scheme` as the System default and support the approved System / Light / Dark selector with a current-session-only explicit choice. Do not persist a manual choice across sessions.
 - Exact design values come from the selected Figma variables. Existing values in `styles/globals.css` are a baseline, not evidence that a Figma library has been inspected.
 - Preserve system behavior at `base < 640px`, `md ≥ 768px`, `lg ≥ 1024px`, and `xl ≥ 1280px`; verify actual Tailwind defaults in the installed version before changing them.
 

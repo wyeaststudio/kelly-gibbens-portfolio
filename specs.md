@@ -11,14 +11,21 @@ collaborators.
 
 ## Product goals
 
+- Make accessibility a first-order requirement: meet WCAG 2.1 AA and preserve
+  semantic, keyboard, screen-reader, zoom, contrast, and reduced-motion access
+  from design through release. Do not defer it to final QA or trade it for
+  visual polish.
 - Lead with credible, enterprise-scale product engineering experience while
   making interaction craft easy to explore.
-- Demonstrate how thoughtful UX, accessibility, and performance improve dense
-  B2B workflows.
+- Demonstrate how thoughtful UX and performance improve dense B2B workflows.
 - Keep the portfolio itself fast, legible, keyboard-operable, and inspectable in
   the public Next.js codebase.
 - Treat Sanity as a content source, not a runtime for interactive component
   logic.
+- Support SEO, GEO, and AEO with accurate metadata, crawlable semantic content,
+  and verified structured data. Follow
+  [`specs/10-seo-and-og-cards.md`](specs/10-seo-and-og-cards.md); do not promise
+  rankings, citations, or answer-engine inclusion.
 
 ### Experience to represent
 
@@ -37,7 +44,7 @@ restrained visual emphasis.
 
 | Route              | Purpose                                                                                                                                               |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | Single-page portfolio: telemetry HUD and CMYK hero, 2×2 playable B2B Bento Grid, filterable career timeline, competencies matrix, and minimal footer. |
+| `/`                | Single-page portfolio: telemetry HUD and CMYK hero, an About section, 2×2 playable B2B Bento Grid, filterable career timeline, competencies matrix, and minimal footer. |
 | `/patterns/[slug]` | Full-screen teardown of one pattern, including a live interactive stage and implementation/design rationale.                                          |
 | `/api/revalidate`  | POST-only Sanity webhook endpoint that validates a shared secret and revalidates affected content through Next.js ISR.                                |
 
@@ -51,10 +58,11 @@ Sanity holds copy and metadata only.
 
 1. Skip-to-content link and site header/identity.
 2. Telemetry HUD and CMYK Hero.
-3. 2×2 Playable B2B Bento Grid.
-4. Filterable Career Pedigree Timeline.
-5. Three-column Core Competencies Matrix.
-6. Minimal footer with quiet secondary links.
+3. About section.
+4. 2×2 Playable B2B Bento Grid.
+5. Filterable Career Pedigree Timeline.
+6. Three-column Core Competencies Matrix.
+7. Minimal footer with quiet secondary links.
 
 The page is a single scrolling document with one descriptive `<h1>`. Use
 semantic landmarks and a predictable heading hierarchy. Bento cards may navigate
@@ -84,6 +92,13 @@ Transitions API when supported; provide a non-animated navigation fallback.
 Respect `prefers-reduced-motion: reduce` by disabling nonessential transition
 effects. Do not make navigation or content visibility depend on the animation
 completing.
+
+For in-page section navigation, use native fragment links with smooth scrolling
+when the user has not requested reduced motion. Make the destination heading
+visible below any sticky header. Keep browser history, keyboard operation, and
+the skip link functional. Do not intercept wheel, touch, or keyboard scrolling,
+trap scroll, or add scroll-linked motion. Under `prefers-reduced-motion: reduce`,
+move to the destination immediately.
 
 ## 2. Component specifications
 
@@ -125,6 +140,19 @@ completing.
   at high zoom.
 - Use a static layered composition as the baseline so the hero works without
   JavaScript.
+
+### About
+
+- Place a concise, text-led About section immediately after the Hero and before
+  the Bento Grid.
+- Use the approved resume-derived copy in
+  [`specs/07-voice-and-tone.md`](./specs/07-voice-and-tone.md); do not add
+  unsupported claims or reproduce the full skills inventory here.
+- Use a semantic section with a descriptive heading. Keep it readable at narrow
+  widths and 200%/400% zoom.
+- Keep the section static and Server-rendered. Do not add a portrait, metrics,
+  employer logos, or interactive behavior without approved source material and
+  a defined need.
 
 ### 2×2 Playable B2B Bento Grid
 
@@ -241,8 +269,17 @@ targets.
   `--color-accent`, and focus-ring tokens). Align actual values, type, spacing,
   and radii with the existing Figma Design System when supplied; do not invent a
   claim that the workspace already contains those tokens.
-- Support Light and Dark themes using `prefers-color-scheme`; check contrast in
-  both themes. Preserve forced-colors behavior where possible.
+- Provide a labeled **System / Light / Dark** theme selector in the global site
+  header on public routes. Default to **System**, following
+  `prefers-color-scheme`; if the OS preference changes while System is selected,
+  update the theme. Apply an explicit Light or Dark choice immediately and keep
+  it only for the current browser session, including reloads. Return to System
+  in a new session; do not save a cross-session preference.
+- Keep the selector keyboard-operable, expose its selected value, and preserve
+  visible focus, contrast, and forced-colors behavior. Use the smallest
+  interactive client leaf; the rest of the site remains server-rendered.
+- Check contrast in both Light and Dark themes. Avoid a visible flash when
+  restoring a current-session choice.
 - Target WCAG 2.1 AA, including text/non-text contrast and visible focus.
   Provide a skip-to-content link, exactly one page-level `<h1>`, semantic
   landmarks, and visible `:focus-visible` rings.
@@ -425,19 +462,29 @@ actual variables and components.
 Design the desktop and mobile hero for Kelly Gibbens, positioned as “Design Engineer & Creative Technologist” for high-density B2B SaaS teams. Use the attached Figma Design System variables and components; do not invent a competing design language. Create a restrained, editorial hero with one clear H1, short supporting copy, and a compact tabular-monospace telemetry HUD showing Viewport, Breakpoint, Color Gamut (Display-P3 capability), DPR, and FPS. Make telemetry secondary and readable, not decorative noise. Build a bold but controlled four-plate Cyan/Magenta/Yellow/Key print-inspired graphic with overlapping multiply-blend layers; keep all headline text high contrast. Show a static resting state plus a subtle pointer-parallax annotation, and a reduced-motion/static variant. Include light and dark color schemes, visible focus styling, mobile wrapping, and annotations for semantic landmarks and WCAG AA contrast. Deliver desktop ≥1280px and mobile <640px frames.
 ```
 
-### Prompt 2 — 2×2 B2B Bento Grid
+Prompt 1 additional requirement: show the shared, labeled **System / Light /
+Dark** theme selector in the site header. The default System state follows the
+operating-system preference.
+
+### Prompt 2 — About Section
+
+```text
+Design a concise, text-led About section for Kelly Gibbens’s portfolio, placed directly after the Hero and before the Bento Grid. Use the existing Figma Design System and the approved copy in specs/07-voice-and-tone.md without rewriting it or adding claims. Establish a clear heading and readable text measure in a restrained editorial layout. Show desktop and mobile behavior, preserve strong contrast and visible focus, and verify reflow at high zoom. Do not add a portrait, metrics, employer logos, decorative cards, or other unsupported content.
+```
+
+### Prompt 3 — 2×2 B2B Bento Grid
 
 ```text
 Design a responsive 2×2 “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio, using the attached Figma Design System. Each card should look like a believable, high-density enterprise product surface, not a generic marketing tile, and should link conceptually to a full pattern teardown. Card 1: a dense mock data table with a multi-filter combobox, removable filter pills, and Comfortable/Compact density toggle. Card 2: a tactile action button/card with Instant, 800ms, and Error latency modes plus pending/success/error states. Card 3: a directional multi-step flow with Back/Next, completed/current/upcoming nodes, and a progress rail. Card 4: a scrollable mini data table with a contextual collapsing action bar. Show responsive desktop two-column and mobile one-column layouts, default/hover/focus/selected/pending/error states, keyboard affordance annotations, strong contrast, and reduced-motion alternatives. Keep all controls labeled and provide adequate touch targets.
 ```
 
-### Prompt 3 — Full-Screen `/patterns/[slug]` Teardown Route
+### Prompt 4 — Full-Screen `/patterns/[slug]` Teardown Route
 
 ```text
 Design the full-screen pattern teardown template for /patterns/[slug], consistent with the attached Figma Design System and the portfolio’s editorial B2B visual language. At the top, include a clear back link, pattern title/category, and a live interactive demo stage with a compact labeled controls toolbar. Below it, create a desktop two-column reading layout: 65% Portable Text and code examples on the left, 35% sticky “Spec & Trade-Offs” card on the right, including a keyboard and accessibility shortcuts table. Stack these columns on mobile with no obscuring sticky content. Show a link/navigation fallback and annotate the intended native shared-element View Transition between a Bento card and the demo stage; content must remain understandable with motion disabled. Include focus-visible, light/dark, reduced-motion, long-code, narrow viewport, and screen-reader structure annotations. Prioritize readable measure, clear hierarchy, WCAG AA contrast, and practical code legibility.
 ```
 
-### Prompt 4 — Experience Timeline & Footer
+### Prompt 5 — Experience Timeline & Footer
 
 ```text
 Design the career timeline, three-column competencies matrix, and minimal footer for Kelly Gibbens’s portfolio using the attached Figma Design System. Timeline content represents 10+ years of front-end enterprise experience and organizations Nike, Driveway.com, CloudBolt Software, NWEA, VML, and Redfuse; leave role/date details as clearly editable content placeholders rather than inventing facts. Include keyboard-accessible filter pills: All, Interaction & Micro-UX, Systems & A11y, Architecture, plus a clearly labeled Download PDF / print action. Make the timeline scannable with verified role, organization, dates, and concise impact copy. Create a three-column skills matrix that collapses on narrow screens and uses no unsupported proficiency meters. Keep the footer minimal; show indexoblique.studio (creative coding lab) and wyeast.studio (solo freelance consultancy) only as quiet secondary links there. Include desktop/mobile, empty/filter-result, focus-visible, dark/light, and print-oriented annotations with WCAG AA contrast.

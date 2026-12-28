@@ -9,6 +9,7 @@ Follow the repository-root [AGENTS.md](../AGENTS.md) as the always-on project co
 | Any implementation, review, or handoff | `00-master-architecture.md` + `01-docs-and-standards.md` |
 | Sanity schemas, GROQ, client, webhook/ISR | `02-agent-sanity-backend.md` |
 | Figma MCP extraction, design tokens, print styles | `03-agent-figma-ui-tokens.md` |
+| Global System / Light / Dark theme control | `13-agent-theme-control.md` |
 | Telemetry HUD and CMYK hero | `04-agent-hero-components.md` |
 | Bento cards and four interactive demos | `05-agent-bento-sandboxes.md` |
 | Integrated accessibility, print, motion, Lighthouse audit | `06-agent-qa-accessibility.md` |
@@ -20,7 +21,7 @@ Follow the repository-root [AGENTS.md](../AGENTS.md) as the always-on project co
 | EARS acceptance criteria and QA translation | `12-acceptance-criteria-ears.md` |
 | `/patterns/[slug]`, career timeline, skills, footer integration | `00-master-architecture.md` + `01-docs-and-standards.md` + the relevant `02`–`05` contract(s); ask the operator to scope any work not explicitly covered by an agent spec. |
 
-Suggested execution: standards → Figma/backend contracts → hero and Bento → route/content integration → QA. Backend and Figma work may run independently after their prerequisites are available. QA runs only against an integrated build. The motion, SEO, edge-state, and EARS specs add cross-cutting acceptance detail to the phases routed by `08-agent-orchestration.md`; they do not authorize work outside the active phase.
+Suggested execution: standards → Figma/backend contracts → theme control → hero → About → Bento → copy/voice → route/content integration → QA. Backend and Figma work may run independently after their prerequisites are available. QA runs only against an integrated build. The motion, SEO, edge-state, and EARS specs add cross-cutting acceptance detail to the phases routed by `08-agent-orchestration.md`; they do not authorize work outside the active phase.
 
 ## Before starting
 
@@ -54,3 +55,4 @@ Do not install third-party dependencies not listed in the assigned spec; stop an
 - [10 — SEO & OG Cards](./10-seo-and-og-cards.md)
 - [11 — Empty, Error & Edge States](./11-empty-error-and-edge-states.md)
 - [12 — EARS Acceptance Criteria](./12-acceptance-criteria-ears.md)
+- [13 — Theme Control Agent](./13-agent-theme-control.md)
