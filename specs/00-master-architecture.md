@@ -52,7 +52,7 @@ approved candidate.
 
 | Route              | Responsibility                                                                                                                                                               |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | One-page portfolio: telemetry HUD and CMYK hero; four playable B2B patterns in a 2×2 Bento Grid; filterable career timeline; three-column competency matrix; minimal footer. |
+| `/`                | One-page portfolio: telemetry HUD and CMYK hero; About section; four playable B2B patterns in a 2×2 Bento Grid; filterable career timeline; three-column competency matrix; minimal footer. |
 | `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, Portable Text/code, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link.                     |
 | `/api/revalidate`  | POST-only Sanity webhook Route Handler. Verify the webhook signature, validate the payload, map supported document types to allowlisted tags, and request ISR revalidation.  |
 
@@ -63,6 +63,12 @@ approved candidate.
 - Use one page-level `<h1>`, semantic landmarks, a skip link to the main
   content, visible focus, and responsive layouts at the breakpoints in
   `specs.md`.
+- Provide the global System / Light / Dark selector in the site header. System
+  follows `prefers-color-scheme`; an explicit choice lasts only for the current
+  browser session.
+- Use native fragment links for in-page section navigation. Smooth scrolling is
+  optional motion and must become immediate when reduced motion is requested;
+  never hijack native scrolling.
 - Use eyebrow/overline text sparingly; include it only when it adds useful
   context not already carried by the heading. Never use it as a default
   decorative preface above every section.
@@ -173,7 +179,12 @@ asking the operator rather than overwriting existing work.
   Ask before adopting a feature whose fallback would change essential behavior
   or require an unapproved polyfill.
 
-### Accessibility and design system
+### Accessibility — top-level requirement
+
+Accessibility is a first-order product and release requirement, not a final
+polish pass. Design, implementation, and review must preserve access to core
+content and tasks; visual treatment, animation, and search features cannot
+override it.
 
 - Meet WCAG 2.1 AA; provide keyboard parity, visible `:focus-visible`,
   descriptive names, meaningful `aria-live="polite"` messages, and 200%/400%
@@ -218,15 +229,21 @@ asking the operator rather than overwriting existing work.
 2. **Foundation alignment:** run `02` (CMS contracts) and `03` (Figma tokens)
    independently when the Sanity project and Figma selection are available.
    Resolve data and token contracts before visual implementation.
-3. **Interactive components:** run `04` and `05` after design tokens are
-   confirmed. The Bento agent must coordinate the shared-element name with the
-   teardown route.
-4. **Route/content integration:** the lead engineer integrates
+3. **Theme control:** implement the global System / Light / Dark selector after
+   the semantic Light/Dark tokens are mapped.
+4. **Hero:** implement `04` after tokens are confirmed.
+5. **About:** add the approved resume-derived section after the Hero and before
+   the Bento Grid.
+6. **Bento patterns:** implement `05` after the visual foundation is stable. The
+   Bento agent must coordinate the shared-element name with the teardown route.
+7. **Copy and voice:** apply `07` to user-facing copy using verified source
+   material; do not add unsupported claims.
+8. **Route/content integration:** the lead engineer integrates
    `/patterns/[slug]`, dynamic metadata, the Bento-to-stage transition, the
    career timeline, skills, footer, and the Sanity data tags. Use this master
-   file, `specs.md`, and the relevant `02`–`05` contracts; do not expand the
+   file, `specs.md`, and the relevant scope specs; do not expand the
    agents’ strict scopes.
-5. **Release audit:** run `06` against the integrated production build. Fix or
+9. **Release audit:** run `06` against the integrated production build. Fix or
    explicitly report blockers before release.
 
 No phase is complete solely because code was generated. Require build/type

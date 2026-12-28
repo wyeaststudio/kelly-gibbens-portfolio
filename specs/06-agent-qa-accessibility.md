@@ -4,7 +4,10 @@
 
 ## Mission and hard scope
 
-Audit the integrated site against its documented behavior and WCAG 2.1 AA. Produce a concise, reproducible report with routes, environment, evidence, failures, and owner/action for each issue.
+Accessibility is a top-level product and release requirement, not a final
+polish pass. Audit the integrated site against its documented behavior and WCAG
+2.1 AA. Produce a concise, reproducible report with routes, environment,
+evidence, failures, and owner/action for each issue.
 
 **Audit only. Do not silently rewrite components, tokens, route behavior, or schemas.** If a defect needs code changes, report a minimal reproduction and request a scoped fix or explicit authorization.
 
@@ -18,6 +21,7 @@ Audit the integrated site against its documented behavior and WCAG 2.1 AA. Produ
 
 - Test `/`, at least one valid `/patterns/[slug]`, an unknown pattern slug, and `/api/revalidate`.
 - Record browser/version, viewport, color scheme, reduced-motion setting, and production/development build.
+- Verify the System / Light / Dark selector with keyboard and screen reader: System follows the OS preference, Light/Dark choices apply on every public route and survive reloads in the current session, and a new session returns to System.
 - Run existing checks: `npm run lint`, `npm run typecheck`, `npm run build`. Do not substitute lint-only success for runtime/accessibility verification.
 - Verify the home page contains exactly one page-level `<h1>`, a skip link that moves to `#main-content`, semantic landmarks, correct headings, descriptive metadata, and no horizontal overflow at narrow widths/zoom.
 

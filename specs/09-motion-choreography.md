@@ -49,6 +49,20 @@ For `DirectionalStepper`, make spatial motion agree with logical progress:
 - The rail grows from the left with `transform: scaleX(...)` and a left transform origin. Its final value updates immediately when motion is reduced.
 - Keep DOM order, focus order, and announced step order logical. A visual direction must not reverse keyboard navigation semantics.
 
+## In-page section navigation
+
+- Use native fragment links for deliberate navigation between sections of the
+  single-page portfolio. Smooth scrolling is a restrained navigation aid, not
+  control over the user's scroll position.
+- Keep wheel, touch, keyboard, browser history, and direct fragment URLs native.
+  Do not intercept scrolling, trap the viewport, snap between sections, or
+  connect scroll position to decorative animation.
+- Ensure the destination heading is visible below any sticky header and that
+  keyboard focus and the URL fragment identify the destination.
+- When `prefers-reduced-motion: reduce` matches, scroll immediately with
+  `scroll-behavior: auto`; preserve the same destination, focus, and history
+  behavior.
+
 ## View Transitions
 
 - Use the agreed matching `view-transition-name` between one Bento card and its `/patterns/[slug]` stage; names must be unique in each rendered document.
@@ -69,7 +83,8 @@ When `(prefers-reduced-motion: reduce)` matches, apply the fallback in this tabl
 | `DirectionalStepper` | Swap the step content immediately; update progress/check state without rail/check animation. Keep focus and announcements unchanged. |
 | `ScrollDataOverlay` | Collapse/expand the action bar immediately without motion and without changing reserved geometry. |
 | Bento-to-pattern route | Use normal navigation or an instantaneous transition; do not delay or hide destination content. |
-| Career filters and other controls | Update selected/result state immediately. No sliding indicator, scrolling animation, or animated count. |
+| In-page section navigation | Move to the fragment destination immediately; preserve focus and browser history. |
+| Career filters and other controls | Update selected/result state immediately. No sliding indicator, automatic scrolling, or animated count. |
 
 Keep focus rings, control state, and useful hover/focus feedback visible in reduced motion. Reduced motion does not mean reduced functionality.
 
@@ -79,4 +94,5 @@ Keep focus rings, control state, and useful hover/focus feedback visible in redu
 - [ ] Motion is limited to transform/opacity and does not introduce layout shift.
 - [ ] Pointer samples are RAF-coalesced with no React state updates in loops.
 - [ ] Reduced-motion fallbacks match the matrix and preserve state/focus.
+- [ ] In-page section links scroll smoothly by default and immediately with reduced motion; no scroll hijacking or snapping is present.
 - [ ] Touch/coarse-pointer behavior never depends on hover or parallax.

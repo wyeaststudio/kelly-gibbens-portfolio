@@ -36,7 +36,7 @@ Do not edit `app/layout.tsx` or component markup. Coordinate any required root-l
 - The current project uses Tailwind CSS v4.3.3. Follow current CSS-first `@theme`/`@theme inline` documentation; do not add a v3 `tailwind.config.js` or migrate unrelated build configuration.
 - Keep the Figma source variables traceable. Map semantic CSS custom properties to Tailwind theme namespaces for color, typography, spacing, radius, and borders. Components should consume semantic utility names, not repeated one-off hex values.
 - Preserve and refine the existing semantic token surface as appropriate: canvas/surface, primary/muted text, default border, accent, focus ring, page gutter, section spacing, panel radius, and display/body/label typography.
-- Implement Light and Dark values in accordance with the existing `prefers-color-scheme` requirement. Do not introduce a manual theme toggle or persistent user-preference script under this scope.
+- Implement Light and Dark values with `prefers-color-scheme` as the System default. The separate Theme Control phase owns the System / Light / Dark interaction and current-session-only override; do not implement that UI or its state in this token-mapping scope.
 - Establish responsive type/spacing from actual Figma variables or documented frame measurements. Preserve `base < 640px`, `md ≥ 768px`, `lg ≥ 1024px`, and `xl ≥ 1280px`.
 - Set hairline borders with the system’s actual border color/width and ensure they remain perceivable in both schemes. Do not rely on color alone for control state.
 - Define a visible, high-contrast `:focus-visible` ring using a semantic token. Validate both themes and forced-colors behavior.

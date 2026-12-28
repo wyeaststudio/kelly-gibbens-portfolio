@@ -1,4 +1,4 @@
-# SEO & Open Graph Cards — Social Sharing
+# SEO, GEO, AEO & Open Graph Cards — Search and Social Discovery
 
 > **Project Constitution:** Follow the repository [AGENTS.md](../AGENTS.md),
 > especially its boutique-craft, zero-AI-slop, documentation-first, and scope
@@ -9,6 +9,36 @@
 Search results and pasted links are part of the portfolio’s first impression.
 Keep metadata accurate, specific, and visually consistent with the selected
 Figma system. No generic gradient banners, stock imagery, or unsupported claims.
+
+## SEO, GEO, and AEO requirements
+
+For this project, **SEO (Search Engine Optimization)** means helping
+conventional search crawlers understand and index public pages; **GEO
+(Generative Engine Optimization)** means making verified site content clear and
+retrievable for generative engines; **AEO (Answer Engine Optimization)** means
+presenting useful, direct answers to relevant queries. These are discoverability
+goals, not outcomes the site can guarantee. Do not promise rankings, citations,
+featured answers, or inclusion in any engine.
+
+- Render the portfolio's essential copy and headings as semantic, crawlable
+  HTML. Do not make core information available only through client-side
+  interaction, images, or hidden text.
+- Describe Kelly's role, experience, skills, and each pattern in concise,
+  natural language grounded in approved source material. Keep visible copy,
+  metadata, and structured data consistent.
+- Use a descriptive heading hierarchy and meaningful internal links so people
+  and crawlers can identify the home page, About section, career information,
+  and pattern teardowns.
+- Keep public content consistent for people and crawlers. Do not use
+  crawler-specific content, keyword stuffing, fabricated FAQs, or unsupported
+  claims to influence generated answers.
+- Preserve accessibility as a prerequisite: discovery enhancements must not
+  reduce semantic clarity, keyboard or screen-reader access, contrast, zoom
+  reflow, or reduced-motion support. Structured data supplements visible,
+  accessible content; it never replaces it.
+- Keep public pages crawlable and render-critical assets accessible. Protect
+  private routes with access control, use `noindex` for publicly crawlable
+  previews that must not be indexed, and use `robots.txt` to limit API crawling.
 
 ## Open Graph image system
 
@@ -91,12 +121,26 @@ into executable markup.
 ### `app/robots.ts`
 
 - Allow public portfolio and published pattern routes.
-- Disallow `/api/` and any implemented private/preview paths. Do not disallow
-  CSS, JS, fonts, or public assets needed to render the page.
+- Disallow `/api/` to limit crawling. `robots.txt` is not access control and
+  does not guarantee that a URL is excluded from an index.
+- Protect private routes with access control. For publicly reachable preview
+  pages that must not be indexed, serve a `noindex` directive and allow crawlers
+  to read it; do not block those pages in `robots.txt` before the directive can
+  be seen.
+- Do not disallow CSS, JS, fonts, or public assets needed to render the page.
 - Publish the canonical sitemap URL.
 
 ## Validation
 
+- Confirm essential copy is present in rendered HTML, headings and internal
+  links are meaningful, metadata and visible content agree, and structured data
+  parses without adding claims absent from the page.
+- Verify public pages are indexable and private routes enforce access control.
+  Confirm publicly reachable preview pages expose `noindex` while remaining
+  crawlable, and treat API disallow rules as crawl policy rather than an index
+  exclusion guarantee.
+- Do not treat an engine ranking, citation, rich result, or generated answer as
+  a guaranteed acceptance criterion.
 - Inspect generated HTML metadata for `/` and at least one valid pattern route,
   including canonical URL, title, description, OG/Twitter image, and one Person
   JSON-LD object.
