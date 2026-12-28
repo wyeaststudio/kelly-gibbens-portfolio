@@ -1,6 +1,8 @@
 # Kelly Gibbens — Portfolio Site Specification
 
-> **Project Constitution:** All agents must follow the repository [AGENTS.md](AGENTS.md) for the boutique, zero-AI-slop, documentation-first, and scope mandates.
+> **Project Constitution:** All agents must follow the repository
+> [AGENTS.md](AGENTS.md) for the boutique, zero-AI-slop, documentation-first,
+> and scope mandates.
 
 **Site:** `kelly.gibbens.me` **Positioning:** Design Engineer & Creative
 Technologist **Primary audience:** Hiring teams for high-density B2B SaaS
@@ -420,7 +422,7 @@ actual variables and components.
 ### Prompt 1 — Telemetry HUD & CMYK Hero
 
 ```text
-Design the desktop and mobile hero for Kelly Gibbens, positioned as “Senior Design Engineer & Creative Technologist” for high-density B2B SaaS teams. Use the attached Figma Design System variables and components; do not invent a competing design language. Create a restrained, editorial hero with one clear H1, short supporting copy, and a compact tabular-monospace telemetry HUD showing Viewport, Breakpoint, Color Gamut (Display-P3 capability), DPR, and FPS. Make telemetry secondary and readable, not decorative noise. Build a bold but controlled four-plate Cyan/Magenta/Yellow/Key print-inspired graphic with overlapping multiply-blend layers; keep all headline text high contrast. Show a static resting state plus a subtle pointer-parallax annotation, and a reduced-motion/static variant. Include light and dark color schemes, visible focus styling, mobile wrapping, and annotations for semantic landmarks and WCAG AA contrast. Deliver desktop ≥1280px and mobile <640px frames.
+Design the desktop and mobile hero for Kelly Gibbens, positioned as “Design Engineer & Creative Technologist” for high-density B2B SaaS teams. Use the attached Figma Design System variables and components; do not invent a competing design language. Create a restrained, editorial hero with one clear H1, short supporting copy, and a compact tabular-monospace telemetry HUD showing Viewport, Breakpoint, Color Gamut (Display-P3 capability), DPR, and FPS. Make telemetry secondary and readable, not decorative noise. Build a bold but controlled four-plate Cyan/Magenta/Yellow/Key print-inspired graphic with overlapping multiply-blend layers; keep all headline text high contrast. Show a static resting state plus a subtle pointer-parallax annotation, and a reduced-motion/static variant. Include light and dark color schemes, visible focus styling, mobile wrapping, and annotations for semantic landmarks and WCAG AA contrast. Deliver desktop ≥1280px and mobile <640px frames.
 ```
 
 ### Prompt 2 — 2×2 B2B Bento Grid

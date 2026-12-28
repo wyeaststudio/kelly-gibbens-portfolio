@@ -1,54 +1,84 @@
 # Master Architecture — `kelly.gibbens.me`
 
-> **Project Constitution:** Follow the repository [AGENTS.md](../AGENTS.md) for the boutique, zero-AI-slop, documentation-first, and scope mandates.
+> **Project Constitution:** Follow the repository [AGENTS.md](../AGENTS.md) for
+> the boutique, zero-AI-slop, documentation-first, and scope mandates.
 
 ## Purpose and positioning
 
-This document is the shared architecture contract for all implementation agents. The portfolio presents Kelly Gibbens as a **Senior Design Engineer & Creative Technologist**: a senior product-focused engineer for high-density B2B SaaS, with creative-development craft made visible through real, inspectable interactions.
+This document is the shared architecture contract for all implementation agents.
+The portfolio presents Kelly Gibbens as a **Design Engineer & Creative
+Technologist**: a product-focused engineer, with creative-development craft made
+visible through real, inspectable interactions.
 
-Represent 10+ years of enterprise front-end experience with Nike, Driveway.com, CloudBolt Software, NWEA, VML, and Redfuse. Do not invent role titles, dates, metrics, client work, or outcomes. Keep `indexoblique.studio` (creative coding lab) and `wyeast.studio` (solo freelance consultancy) as visually quiet footer links only.
+Represent 10+ years of enterprise front-end experience with Nike, Driveway.com,
+CloudBolt Software, NWEA, VML, and Redfuse. Do not invent role titles, dates,
+metrics, client work, or outcomes. Keep `indexoblique.studio` (creative coding
+lab) and `wyeast.studio` (solo freelance consultancy) as visually quiet footer
+links only.
 
 ## Agent preflight — required on every assignment
 
 Every agent must complete all three checks before changing code:
 
-1. Read `package.json` and `package-lock.json`; record the exact installed versions for every technology touched. The manifest ranges are not proof of the resolved version.
-2. Verify current official documentation for **Next.js App Router**, **Tailwind CSS**, **Sanity.io**, and the **View Transitions API** against those installed versions. Check the version-specific APIs named by the assigned spec; do not rely on memory or deprecated examples.
-3. Do not install a third-party dependency unless it is explicitly listed in the assigned spec. Stop and ask the operator before adding any unlisted dependency or changing a dependency version.
+1. Read `package.json` and `package-lock.json`; record the exact installed
+   versions for every technology touched. The manifest ranges are not proof of
+   the resolved version.
+2. Verify current official documentation for **Next.js App Router**, **Tailwind
+   CSS**, **Sanity.io**, and the **View Transitions API** against those
+   installed versions. Check the version-specific APIs named by the assigned
+   spec; do not rely on memory or deprecated examples.
+3. Do not install a third-party dependency unless it is explicitly listed in the
+   assigned spec. Stop and ask the operator before adding any unlisted
+   dependency or changing a dependency version.
 
-The version snapshot below is informational and can become stale. Re-check it at task start.
+The version snapshot below is informational and can become stale. Re-check it at
+task start.
 
-| Package | Resolved version observed in this workspace |
-| --- | --- |
-| `next` | `16.5.3` |
-| `react`, `react-dom` | `19.3.1` |
-| `tailwindcss` | `4.3.3` |
-| `@tailwindcss/turbopack` | `4.3.3` |
-| `@sanity/types` | `7.1.0` |
-| `typescript` | `5.9.3` |
+| Package                  | Resolved version observed in this workspace |
+| ------------------------ | ------------------------------------------- |
+| `next`                   | `16.5.3`                                    |
+| `react`, `react-dom`     | `19.3.1`                                    |
+| `tailwindcss`            | `4.3.3`                                     |
+| `@tailwindcss/turbopack` | `4.3.3`                                     |
+| `@sanity/types`          | `7.1.0`                                     |
+| `typescript`             | `5.9.3`                                     |
 
-`sanity`, `next-sanity`, `@sanity/client`, `@sanity/webhook`, `@portabletext/react`, Playwright, and axe are **not currently installed**. Never infer that a dependency exists because a later spec mentions it as an approved candidate.
+`sanity`, `next-sanity`, `@sanity/client`, `@sanity/webhook`,
+`@portabletext/react`, Playwright, and axe are **not currently installed**.
+Never infer that a dependency exists because a later spec mentions it as an
+approved candidate.
 
 ## Site map
 
-| Route | Responsibility |
-| --- | --- |
-| `/` | One-page portfolio: telemetry HUD and CMYK hero; four playable B2B patterns in a 2×2 Bento Grid; filterable career timeline; three-column competency matrix; minimal footer. |
-| `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, Portable Text/code, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link. |
-| `/api/revalidate` | POST-only Sanity webhook Route Handler. Verify the webhook signature, validate the payload, map supported document types to allowlisted tags, and request ISR revalidation. |
+| Route              | Responsibility                                                                                                                                                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                | One-page portfolio: telemetry HUD and CMYK hero; four playable B2B patterns in a 2×2 Bento Grid; filterable career timeline; three-column competency matrix; minimal footer. |
+| `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, Portable Text/code, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link.                     |
+| `/api/revalidate`  | POST-only Sanity webhook Route Handler. Verify the webhook signature, validate the payload, map supported document types to allowlisted tags, and request ISR revalidation.  |
 
 ### Page-level invariants
 
-- App Router only; use `app/` routes and Route Handlers. Do not create Pages Router files.
-- Use one page-level `<h1>`, semantic landmarks, a skip link to the main content, visible focus, and responsive layouts at the breakpoints in `specs.md`.
-- Use eyebrow/overline text sparingly; include it only when it adds useful context not already carried by the heading. Never use it as a default decorative preface above every section.
-- Use Server Components by default. Client Components are limited to browser-dependent or interactive leaves.
-- Sanity owns copy and metadata only. Interactive sandboxes and their data/state logic remain under `components/`.
-- The experience data is shared by the on-screen timeline and the print-resume view.
+- App Router only; use `app/` routes and Route Handlers. Do not create Pages
+  Router files.
+- Use one page-level `<h1>`, semantic landmarks, a skip link to the main
+  content, visible focus, and responsive layouts at the breakpoints in
+  `specs.md`.
+- Use eyebrow/overline text sparingly; include it only when it adds useful
+  context not already carried by the heading. Never use it as a default
+  decorative preface above every section.
+- Use Server Components by default. Client Components are limited to
+  browser-dependent or interactive leaves.
+- Sanity owns copy and metadata only. Interactive sandboxes and their data/state
+  logic remain under `components/`.
+- The experience data is shared by the on-screen timeline and the print-resume
+  view.
 
 ## Folder structure
 
-Follow the existing workspace where it differs from the original recommendation in `specs.md`. Current foundations include `app/layout.tsx`, `app/page.tsx`, `app/api/revalidate/route.ts`, `sanity/schemas/`, `sanity/lib/queries.ts`, `styles/globals.css`, and `styles/print.css`.
+Follow the existing workspace where it differs from the original recommendation
+in `specs.md`. Current foundations include `app/layout.tsx`, `app/page.tsx`,
+`app/api/revalidate/route.ts`, `sanity/schemas/`, `sanity/lib/queries.ts`,
+`styles/globals.css`, and `styles/print.css`.
 
 ```text
 app/
@@ -87,64 +117,117 @@ specs/
   06-agent-qa-accessibility.md
 ```
 
-Do not move the existing `sanity/schemas/` files to `schemaTypes/` just to match an older tree sketch. Resolve any other root-spec/current-code mismatch by asking the operator rather than overwriting existing work.
+Do not move the existing `sanity/schemas/` files to `schemaTypes/` just to match
+an older tree sketch. Resolve any other root-spec/current-code mismatch by
+asking the operator rather than overwriting existing work.
 
 ## Global non-negotiable constraints
 
 ### Design authorship and implementation
 
-- AI slop is not acceptable in voice or design. Each visual choice needs a clear role in hierarchy, identity, accessibility, or interaction; remove decoration that only fills space.
-- Prefer clear component, data, and state ownership; descriptive names; explicit types; and straightforward control flow. Choose the smallest architecture that fits the verified requirement, not a clever or speculative abstraction.
-- Keep user-facing claims tied to verified facts and actual behavior. See [07 — Voice & Tone](./07-voice-and-tone.md) for the copy rules.
+- AI slop is not acceptable in voice or design. Each visual choice needs a clear
+  role in hierarchy, identity, accessibility, or interaction; remove decoration
+  that only fills space.
+- Prefer clear component, data, and state ownership; descriptive names; explicit
+  types; and straightforward control flow. Choose the smallest architecture that
+  fits the verified requirement, not a clever or speculative abstraction.
+- Keep user-facing claims tied to verified facts and actual behavior. See
+  [07 — Voice & Tone](./07-voice-and-tone.md) for the copy rules.
 
 ### Human-in-the-loop decisions
 
-- Agents may implement decisions already settled by these specs. If an important product, visual, interaction, content, architecture, or scope decision is missing or conflicting, stop and ask the operator instead of guessing.
-- When asking, summarize the known facts and the unresolved choice. Offer a recommendation and trade-offs when helpful, but wait for the human decision before implementing that direction.
+- Agents may implement decisions already settled by these specs. If an important
+  product, visual, interaction, content, architecture, or scope decision is
+  missing or conflicting, stop and ask the operator instead of guessing.
+- When asking, summarize the known facts and the unresolved choice. Offer a
+  recommendation and trade-offs when helpful, but wait for the human decision
+  before implementing that direction.
 
 ### Runtime and performance
 
-- Target Lighthouse **100/100** in Performance, Accessibility, Best Practices, and SEO; record actual runs and do not represent the target as an already achieved score.
-- React Server Components by default. Add `'use client'` only at an interactive/browser API leaf. Keep client modules out of static sections and page shells.
-- No Framer Motion or other heavy animation libraries. Use CSS and native browser APIs, with `transform`/`opacity` for animation.
-- Never call React state setters in `pointermove`, `scroll`, or animation-frame loops. Coalesce work with `requestAnimationFrame`, update DOM refs/CSS custom properties directly, throttle diagnostic text, and cancel loops/listeners when hidden or unmounted.
-- No animation is required to understand content or complete an action. Respect `prefers-reduced-motion`.
+- Target Lighthouse **100/100** in Performance, Accessibility, Best Practices,
+  and SEO; record actual runs and do not represent the target as an already
+  achieved score.
+- React Server Components by default. Add `'use client'` only at an
+  interactive/browser API leaf. Keep client modules out of static sections and
+  page shells.
+- No Framer Motion or other heavy animation libraries. Use CSS and native
+  browser APIs, with `transform`/`opacity` for animation.
+- Never call React state setters in `pointermove`, `scroll`, or animation-frame
+  loops. Coalesce work with `requestAnimationFrame`, update DOM refs/CSS custom
+  properties directly, throttle diagnostic text, and cancel loops/listeners when
+  hidden or unmounted.
+- No animation is required to understand content or complete an action. Respect
+  `prefers-reduced-motion`.
 
 ### Browser compatibility and progressive enhancement
 
-- Use current CSS and JavaScript capabilities when useful; do not avoid a modern feature solely because some browsers lack support. Verify support for the target browser matrix in [01 — Docs and Standards](./01-docs-and-standards.md).
-- A feature with partial support is an enhancement, not a dependency for core content, navigation, accessibility, or task completion. Provide a tested, usable fallback for each target browser that lacks it.
-- Use feature detection and standards-based fallbacks, not user-agent sniffing. Ask before adopting a feature whose fallback would change essential behavior or require an unapproved polyfill.
+- Use current CSS and JavaScript capabilities when useful; do not avoid a modern
+  feature solely because some browsers lack support. Verify support for the
+  target browser matrix in
+  [01 — Docs and Standards](./01-docs-and-standards.md).
+- A feature with partial support is an enhancement, not a dependency for core
+  content, navigation, accessibility, or task completion. Provide a tested,
+  usable fallback for each target browser that lacks it.
+- Use feature detection and standards-based fallbacks, not user-agent sniffing.
+  Ask before adopting a feature whose fallback would change essential behavior
+  or require an unapproved polyfill.
 
 ### Accessibility and design system
 
-- Meet WCAG 2.1 AA; provide keyboard parity, visible `:focus-visible`, descriptive names, meaningful `aria-live="polite"` messages, and 200%/400% zoom reflow.
-- Light and Dark colors, type, spacing, border, and focus tokens come from the selected Figma Design System and are mapped through semantic custom properties and Tailwind v4 theme variables.
-- Do not invent Figma tokens. If the relevant file/frame/library is unavailable, stop and ask for it; do not claim a visual match.
-- Keep native links and browser navigation as the fallback for View Transitions and unsupported APIs.
+- Meet WCAG 2.1 AA; provide keyboard parity, visible `:focus-visible`,
+  descriptive names, meaningful `aria-live="polite"` messages, and 200%/400%
+  zoom reflow.
+- Light and Dark colors, type, spacing, border, and focus tokens come from the
+  selected Figma Design System and are mapped through semantic custom properties
+  and Tailwind v4 theme variables.
+- Do not invent Figma tokens. If the relevant file/frame/library is unavailable,
+  stop and ask for it; do not claim a visual match.
+- Keep native links and browser navigation as the fallback for View Transitions
+  and unsupported APIs.
 
 ### Content and security
 
-- Do not add unverified career facts or place either secondary website outside the footer.
-- Do not execute CMS-authored content. Validate Sanity document types, slugs, and `demoKey` against code-owned allowlists.
-- Keep secrets server-only. Verify the actual Sanity signature, not only a caller-supplied document type or an unverified token header.
+- Do not add unverified career facts or place either secondary website outside
+  the footer.
+- Do not execute CMS-authored content. Validate Sanity document types, slugs,
+  and `demoKey` against code-owned allowlists.
+- Keep secrets server-only. Verify the actual Sanity signature, not only a
+  caller-supplied document type or an unverified token header.
 
 ## Specification index
 
-- [01 — Docs and standards](./01-docs-and-standards.md): required research, installed versions, API guardrails, and official references.
-- [02 — Sanity backend agent](./02-agent-sanity-backend.md): schemas, GROQ, server-only client, webhook authentication, and ISR.
-- [03 — Figma UI tokens agent](./03-agent-figma-ui-tokens.md): token extraction, Tailwind mapping, global styling, focus, and print.
-- [04 — Hero components agent](./04-agent-hero-components.md): live telemetry and pointer-driven CMYK plates.
-- [05 — Bento sandboxes agent](./05-agent-bento-sandboxes.md): cards, four demos, keyboard behavior, and transition-name contract.
-- [06 — QA/accessibility agent](./06-agent-qa-accessibility.md): functional, assistive-tech, print, motion, and Lighthouse verification.
+- [01 — Docs and standards](./01-docs-and-standards.md): required research,
+  installed versions, API guardrails, and official references.
+- [02 — Sanity backend agent](./02-agent-sanity-backend.md): schemas, GROQ,
+  server-only client, webhook authentication, and ISR.
+- [03 — Figma UI tokens agent](./03-agent-figma-ui-tokens.md): token extraction,
+  Tailwind mapping, global styling, focus, and print.
+- [04 — Hero components agent](./04-agent-hero-components.md): live telemetry
+  and pointer-driven CMYK plates.
+- [05 — Bento sandboxes agent](./05-agent-bento-sandboxes.md): cards, four
+  demos, keyboard behavior, and transition-name contract.
+- [06 — QA/accessibility agent](./06-agent-qa-accessibility.md): functional,
+  assistive-tech, print, motion, and Lighthouse verification.
 - [Operator guide](./README.md): phase-to-spec mapping and reusable handoff.
 
 ## Execution order
 
-1. **Standards gate:** read this file and `01-docs-and-standards.md`; verify versions and docs before assigning any implementation.
-2. **Foundation alignment:** run `02` (CMS contracts) and `03` (Figma tokens) independently when the Sanity project and Figma selection are available. Resolve data and token contracts before visual implementation.
-3. **Interactive components:** run `04` and `05` after design tokens are confirmed. The Bento agent must coordinate the shared-element name with the teardown route.
-4. **Route/content integration:** the lead engineer integrates `/patterns/[slug]`, dynamic metadata, the Bento-to-stage transition, the career timeline, skills, footer, and the Sanity data tags. Use this master file, `specs.md`, and the relevant `02`–`05` contracts; do not expand the agents’ strict scopes.
-5. **Release audit:** run `06` against the integrated production build. Fix or explicitly report blockers before release.
+1. **Standards gate:** read this file and `01-docs-and-standards.md`; verify
+   versions and docs before assigning any implementation.
+2. **Foundation alignment:** run `02` (CMS contracts) and `03` (Figma tokens)
+   independently when the Sanity project and Figma selection are available.
+   Resolve data and token contracts before visual implementation.
+3. **Interactive components:** run `04` and `05` after design tokens are
+   confirmed. The Bento agent must coordinate the shared-element name with the
+   teardown route.
+4. **Route/content integration:** the lead engineer integrates
+   `/patterns/[slug]`, dynamic metadata, the Bento-to-stage transition, the
+   career timeline, skills, footer, and the Sanity data tags. Use this master
+   file, `specs.md`, and the relevant `02`–`05` contracts; do not expand the
+   agents’ strict scopes.
+5. **Release audit:** run `06` against the integrated production build. Fix or
+   explicitly report blockers before release.
 
-No phase is complete solely because code was generated. Require build/type checks and the relevant acceptance criteria before moving on.
+No phase is complete solely because code was generated. Require build/type
+checks and the relevant acceptance criteria before moving on.
