@@ -54,8 +54,6 @@ Use the current official page and any version selector/changelog it links to; th
 ### Browser platform
 
 - [View Transitions API (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API)
-- [Document `startViewTransition`](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition)
-- [Intersection Observer API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
 - [Window `requestAnimationFrame`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
 - [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
 - [`color-gamut`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/color-gamut)
@@ -73,7 +71,20 @@ Use the current official page and any version selector/changelog it links to; th
 - Use `app/` layouts, pages, and Route Handlers. Do not use `pages/`, `getServerSideProps`, `getStaticProps`, API Routes, or other Pages Router patterns.
 - Components are Server Components unless the module begins with `'use client'`. Put the directive on the smallest interactive leaf; do not mark page/layout trees client-side to gain access to one browser API.
 - Use the installed Next.js `next/font/google` exports for the Figma type system (Fraunces, Instrument Sans, and IBM Plex Mono). Attach their generated CSS-variable classes to the root layout and keep the variable names aligned with `styles/globals.css`; verify export names and options against the installed Next version.
-- View-transition behavior in the App Router and React integration evolves quickly. Confirm whether the task should use CSS `view-transition-name`, React `<ViewTransition>`, `document.startViewTransition`, cross-document navigation CSS, or a supported combination. Do not assume these APIs are interchangeable.
+- View-transition behavior in the App Router and React integration evolves
+  quickly. Use React `<ViewTransition>` snapshots and verify the exact
+  installed Next/React API before implementation.
+- In Next.js 16.3+, import `<ViewTransition>` directly from `react` and keep
+  route-transition configuration in the App Router view implementation.
+- Use `name={`pattern-card-${slug}`}` on the uniquely named pattern-card and
+  teardown snapshots. Add `app/template.tsx` wrapping route transitions in
+  `<ViewTransition default="none">`, keyed by pathname.
+- Avoid `backdrop-filter` blur on named fixed headers during capture. Test
+  browser Back/Forward navigation explicitly.
+- `params` in `app/patterns/[slug]/page.tsx` is a Promise and must be awaited.
+- Run quality gates with `npm run lint` (`eslint .`), `tsc --noEmit`, and
+  `npm run build`. Before launch, also run
+  `PORTFOLIO_LAUNCH_CHECK=1 npm run build` to reject unfinished content.
 
 ### Tailwind CSS and Figma tokens
 
@@ -85,19 +96,13 @@ Use the current official page and any version selector/changelog it links to; th
 
 ### Hybrid content layer
 
-- Typed TypeScript objects in `content/data/` own site settings, skill groups,
-  experience entries, and all pattern metadata. `content/patterns/*.md` contains
-  only long-form teardown narratives.
-- Use `lib/content/types.ts` for explicit types, `queries.ts` for typed local
-  lookups, and `loader.ts` to pair narrative files with metadata by slug.
-  Keep filesystem access inside server/build modules; never import the loader
-  into a Client Component.
+- Typed exports in `content/data/portfolio.ts` own site settings, skill groups,
+  experience entries, pattern metadata, and replay fixtures. Long-form teardown
+  narratives live in `content/patterns/*.md`; pair them with metadata at build
+  time. There is no CMS or remote content fetch.
 - TypeScript checks required fields and the finite pattern component-key union.
-  Build-time validation checks unique slugs and one-to-one metadata/body
-  pairing; fail with the record and path/key rather than silently dropping data.
-- Markdown files have no frontmatter and do not duplicate structured metadata.
-  Render their body as content, not executable code. Any Markdown renderer
-  dependency requires explicit approval before it is added.
+  Build-time validation checks unique slugs and component/slug correspondence;
+  fail with the record and path/key rather than silently dropping data.
 - Generate pattern routes from validated metadata using the current
   `generateStaticParams` API. Unknown slugs use the App Router not-found path.
 
@@ -108,8 +113,10 @@ Use the current official page and any version selector/changelog it links to; th
 - Treat partial support as progressive enhancement. Provide a semantic, accessible baseline first, then enable optional behavior with CSS `@supports` or JavaScript feature detection. Do not use user-agent sniffing to select behavior.
 - Core content, keyboard operation, and navigation must work when an optional feature is missing, disabled, or partially implemented. Test the fallback path as well as the enhanced path; a successful build or feature-detection check alone is not browser verification.
 - Ask the operator before dropping a target browser, changing core behavior to accommodate support, or adding a polyfill/dependency. Do not add a compatibility shim when a simpler native fallback preserves the task.
-- `IntersectionObserver` is appropriate for threshold/visibility changes, not a high-frequency scroll event loop. Disconnect observers when the owning component unmounts; provide a functional fallback.
-- Use one scheduled `requestAnimationFrame` at a time for pointer/telemetry work; update refs/DOM/CSS custom properties directly, throttle any text updates, and cancel the frame on cleanup, hidden document, or reduced-motion changes.
+- Use one scheduled `requestAnimationFrame` at a time for hero scroll,
+  pointer/telemetry work; update refs/DOM/CSS custom properties directly,
+  throttle any text updates, and cancel the frame on cleanup, hidden document,
+  or reduced-motion changes.
 - Read `prefers-reduced-motion` from CSS and, when behavior depends on it, `matchMedia`; remove/restrict parallax and transition effects for users who request reduced motion.
 - Detect display gamut with `matchMedia("(color-gamut: p3)")`. `CSS.supports("color", "color(display-p3 1 0 0)")` detects CSS syntax support, not the connected display gamut; do not conflate these claims in the HUD.
 - Isolate the four CMYK plates with `isolation: isolate` and use `mix-blend-mode: multiply` only as an enhancement. Keep text contrast and a useful composition when blend modes are unsupported or disabled.

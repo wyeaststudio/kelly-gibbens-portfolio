@@ -6,7 +6,7 @@
 
 Build two focused client leaves: `TelemetryHud.tsx` and `CmykPlates.tsx`. They demonstrate instrumentation and print-inspired interaction without compromising the hero’s readability, accessibility, or server-rendered shell.
 
-**Do not edit the page shell, Bento sandboxes, local content files, global design tokens, or print stylesheet.** Consume tokens from `styles/globals.css`; ask the design-system agent/lead if a required token is missing.
+**Do not edit the page shell, Bento sandboxes, local content data, global design tokens, or print stylesheet.** Consume tokens from `styles/globals.css`; ask the design-system agent/lead if a required token is missing.
 
 ## Required preflight
 
@@ -42,6 +42,13 @@ Use `requestAnimationFrame` for measurement scheduling and update refs/DOM/CSS c
 ## `CmykPlates.tsx`
 
 - Create four independently addressable C/M/Y/K plates with an accessible static baseline. Isolate the stack with `isolation: isolate` and use `mix-blend-mode: multiply`.
+- Include CMYK scroll registration in the hero. Drive the layered halftone
+  plates with scroll position and, on fine pointers or touch where applicable,
+  bounded pointer offsets. Schedule GPU-only CSS custom-property writes with one
+  `requestAnimationFrame`; animate only `transform`, `opacity`, and `clip-path`.
+- Do not update React state from scroll, pointer, or animation-frame listeners.
+  Store refs and coalesce DOM/style writes directly.
+- Disable scroll and spring plate motion under `prefers-reduced-motion: reduce`.
 - On fine-pointer input, compute normalized pointer position relative to the hero and use bounded parabolic offsets. Write the plate transform/CSS custom properties directly through a ref inside one scheduled `requestAnimationFrame`; do not call React state from the loop.
 - Use `translate3d` for movement. Keep transforms bounded and do not animate layout properties or obscure hero copy.
 - On pointer leave, return to rest using a restrained elastic CSS transition. Under reduced motion or coarse pointer, keep the static composition and disable/simplify parallax.
@@ -53,6 +60,7 @@ Use `requestAnimationFrame` for measurement scheduling and update refs/DOM/CSS c
 - [ ] FPS work is throttled and paused when offscreen or the document is hidden; no per-frame React renders.
 - [ ] P3 detection checks display capability with the media feature and labels the result accurately.
 - [ ] Four plates use `isolation: isolate`, `mix-blend-mode: multiply`, `translate3d`, and a static fallback.
+- [ ] Hero scroll and fine-pointer/touch registration are RAF-coalesced and write only GPU-composited properties.
 - [ ] Pointer input is RAF-coalesced, bounded, parabolic, and cleaned up; spring settle and reduced-motion behavior are verified.
 - [ ] Keyboard users do not need pointer interaction to understand or use hero content.
 - [ ] Lint, typecheck, and build pass; provide browser/reduced-motion test evidence.

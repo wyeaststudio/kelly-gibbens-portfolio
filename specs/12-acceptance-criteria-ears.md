@@ -27,6 +27,8 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 
 - **CMYK-01 — WHEN** a fine-pointer user moves within the hero and reduced motion is not requested, **THE SYSTEM SHALL** calculate bounded parabolic offsets for the four C/M/Y/K plates and apply them with `translate3d`.
 - **CMYK-02 — WHILE** pointer samples arrive, **THE SYSTEM SHALL** coalesce style writes through `requestAnimationFrame` and SHALL NOT update React state in the pointer loop.
+- **CMYK-SCROLL-01 — WHILE** the hero is scrolled, **THE SYSTEM SHALL** coalesce style writes through `requestAnimationFrame` and SHALL NOT update React state in the scroll loop.
+- **CMYK-SCROLL-02 — WHEN** scroll/pointer registration is applied, **THE SYSTEM SHALL** use GPU-composited custom properties for `transform`, `opacity`, and `clip-path` only.
 - **CMYK-03 — WHEN** the pointer leaves the hero, **THE SYSTEM SHALL** return each plate to its exact neutral registration using the motion token defined in `09-motion-choreography.md`.
 - **CMYK-04 — IF** `prefers-reduced-motion: reduce` matches, **THEN THE SYSTEM SHALL** render the neutral static plate composition, disable parallax and spring interpolation, and retain readable hero text.
 - **CMYK-05 — IF** the pointer is coarse or blend mode is unavailable, **THEN THE SYSTEM SHALL** preserve a static, layered, legible hero without requiring pointer input.
@@ -58,20 +60,23 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 - **STEP-04 — WHEN** the current step changes, **THE SYSTEM SHALL** update current/completed/upcoming semantics, accessible step text, and the progress rail value.
 - **STEP-05 — WHEN** reduced motion is requested, **THE SYSTEM SHALL** update content, rail, and checkmark state without animation and SHALL preserve the documented focus outcome.
 
-### `ScrollDataOverlay`
+### `AiReviewSandbox`
 
-- **SCROLL-01 — WHEN** the table region receives keyboard focus, **THE SYSTEM SHALL** provide a label and allow keyboard scrolling without trapping focus.
-- **SCROLL-02 — WHEN** the observer sentinel crosses its configured threshold, **THE SYSTEM SHALL** collapse or expand the action bar without changing document geometry or creating cumulative layout shift.
-- **SCROLL-03 — IF** `IntersectionObserver` is unavailable, **THEN THE SYSTEM SHALL** keep all essential actions visible and operable in a stable fallback state.
-- **SCROLL-04 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** switch the action-bar presentation immediately without animated geometry.
+- **AI-01 — WHEN** Run Review is activated, **THE SYSTEM SHALL** stream structured findings and expose a Live, Replay, Drop, or Error state as applicable.
+- **AI-02 — WHEN** rate limiting is reached, **THE SYSTEM SHALL** use deterministic Replay fixture data and visibly badge the result `Replay`.
+- **AI-03 — WHEN** Stop is activated, **THE SYSTEM SHALL** abort the live request with `AbortController` and preserve streamed findings.
+- **AI-04 — WHEN** a finding is hovered or keyboard-focused, **THE SYSTEM SHALL** set `data-active="true"` on its target and show a one-line token diff.
+- **AI-05 — WHEN** Apply Fix is activated, **THE SYSTEM SHALL** validate through `lib/reviewSchema.ts` before updating the preview and undo stack.
+- **AI-06 — WHEN** Drop or Error mode is selected, **THE SYSTEM SHALL** show recovery/retry controls without removing applied fixes.
 
 ## Routes and View Transitions
 
 - **ROUTE-01 — WHEN** a valid Bento link is activated, **THE SYSTEM SHALL** navigate to the matching `/patterns/[slug]` route through a normal semantic link.
-- **ROUTE-02 — IF** the selected supported View Transitions mechanism is available and reduced motion is not requested, **THEN THE SYSTEM SHALL** morph only the matching uniquely named Bento card and teardown stage.
+- **ROUTE-02 — IF** React `<ViewTransition>` is available and reduced motion is not requested, **THEN THE SYSTEM SHALL** morph only the matching uniquely named Bento card and teardown stage.
 - **ROUTE-03 — IF** View Transitions are unsupported, disabled, or reduced motion is requested, **THEN THE SYSTEM SHALL** navigate normally and render the destination without waiting for animation.
 - **ROUTE-04 — WHEN** a pattern slug is unknown, **THE SYSTEM SHALL** return a not-found response and show the designed recovery link rather than a fabricated teardown.
 - **ROUTE-05 — WHEN** a user uses browser Back or directly loads a pattern URL, **THE SYSTEM SHALL** preserve normal routing and page content independent of the transition animation.
+- **ROUTE-06 — WHEN** `/patterns/[slug]` reads params, **THE SYSTEM SHALL** await the Promise-valued params object before lookup.
 
 ## Browser compatibility
 
@@ -82,14 +87,14 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 
 - **CONTENT-01 — WHEN** TypeScript checks the content modules, **THE SYSTEM
   SHALL** reject pattern metadata whose `componentKey` is not one of
-  `combobox`, `state-machine`, `stepper`, or `scroll-overlay`.
+  `combobox`, `state-machine`, `stepper`, or `ai-review-streamer`.
 - **CONTENT-02 — WHEN** the production build validates pattern records, **THE
-  SYSTEM SHALL** fail with an actionable error if a required slug/body is
-  missing, a Markdown body has no metadata record, the filename slug differs
-  from the metadata slug, or the component key does not match the slug.
+  SYSTEM SHALL** fail with an actionable error if a required slug or teardown
+  copy is missing, a slug/component key differs, or supplied replay fixture data
+  is invalid. The launch-readiness build SHALL also reject unresolved draft
+  content and missing replay fixtures.
 - **CONTENT-03 — WHEN** a valid pattern route is generated, **THE SYSTEM SHALL**
-  render its typed metadata and Markdown narrative paired by the same validated
-  slug.
+  render its typed metadata and teardown copy from the same validated slug.
 
 ## Keyboard, announcements, and print
 
@@ -97,9 +102,10 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 - **A11Y-02 — WHILE** any interactive control has keyboard focus, **THE SYSTEM SHALL** show a visible `:focus-visible` indicator that is not obscured by sticky or overlay UI.
 - **A11Y-03 — WHEN** a meaningful filter, step, async action, or error state changes, **THE SYSTEM SHALL** announce concise relevant text through `aria-live="polite"` where focus does not already communicate the change.
 - **A11Y-04 — WHILE** telemetry, pointer motion, or scroll position changes, **THE SYSTEM SHALL NOT** emit repeated live-region announcements.
-- **PRINT-01 — WHEN** the print action is invoked, **THE SYSTEM SHALL** open the browser print/save-to-PDF dialog; it SHALL NOT claim a direct download.
-- **PRINT-02 — WHEN** print preview is generated, **THE SYSTEM SHALL** use the same verified typed `experience` and `siteSettings` data as the on-screen timeline and render a readable black-and-white resume on one page, omit navigation/telemetry/interactive UI, and retain accurate organizations, roles, dates, and bullets.
-- **PRINT-03 — IF** the verified resume content cannot fit one page at readable size, **THEN THE SYSTEM SHALL** report the fit failure for design/content adjustment rather than shrinking text to unreadability or dropping experience silently.
+- **PRINT-01 — WHEN** the static PDF action is invoked, **THE SYSTEM SHALL** link directly to `/Kelly_Gibbens_Resume.pdf`.
+- **PRINT-02 — WHEN** `Cmd+P` / `Ctrl+P` is invoked, **THE SYSTEM SHALL** render a clean print-only resume from local experience/skills data.
+- **PRINT-03 — WHEN** print preview is generated, **THE SYSTEM SHALL** use the same verified local experience and skills data as the on-screen timeline and render a readable black-and-white resume on one page, omit navigation/telemetry/interactive UI, and retain accurate organizations, roles, dates, and bullets.
+- **PRINT-04 — IF** the verified resume content cannot fit one page at readable size, **THEN THE SYSTEM SHALL** report the fit failure for design/content adjustment rather than shrinking text to unreadability or dropping experience silently.
 
 ## Verification record
 

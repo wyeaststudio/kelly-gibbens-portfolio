@@ -43,7 +43,11 @@ Do not edit `app/layout.tsx` or component markup. Coordinate any required root-l
 
 ### Print styling
 
-- In `styles/print.css`, provide a dedicated `@media print` treatment for a clean, black-and-white, single-page resume sourced from the typed `experience` and `siteSettings` data (content is integrated by another agent).
+- In `styles/print.css`, provide a dedicated `@media print` treatment for a clean,
+  black-and-white `Cmd+P`/`Ctrl+P` resume sourced from local experience and skills
+  data in `content/data/portfolio.ts`.
+- The Download PDF control links directly to
+  `/Kelly_Gibbens_Resume.pdf`; it does not call `window.print()`.
 - Use print page margins, legible type, no decorative backgrounds or interactive controls, and sensible break avoidance. Do not shrink text to force one page.
 - Coordinate a stable `.resume-print`/screen-only contract with the integration owner; do not create or fabricate experience content.
 - Preserve `window.print()` as the browser print/save-to-PDF action; do not claim a PDF is generated or downloaded automatically.

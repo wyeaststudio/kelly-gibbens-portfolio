@@ -4,7 +4,10 @@
 
 ## Mission and hard scope
 
-Build `BentoCard.tsx` and four self-contained, inspectable B2B sandboxes under `components/patterns/`. Deliver realistic high-density interactions that remain usable with keyboard, screen reader, touch, reduced motion, and no animation support.
+Build `BentoCard.tsx` and four self-contained, inspectable sandboxes under
+`components/patterns/` and `components/bento/`. Deliver realistic interactions
+that remain usable with keyboard, screen reader, touch, reduced motion, and no
+animation support.
 
 **Do not edit local content contracts/loaders, `styles/globals.css`, print CSS, hero components, or the `/patterns/[slug]` route page.** Provide the route owner with the transition-name contract; do not create a duplicate route implementation.
 
@@ -20,15 +23,18 @@ Build `BentoCard.tsx` and four self-contained, inspectable B2B sandboxes under `
 - `components/patterns/MultiFilterCombobox.tsx`
 - `components/patterns/TactileStateMachine.tsx`
 - `components/patterns/DirectionalStepper.tsx`
-- `components/patterns/ScrollDataOverlay.tsx`
+- `components/bento/AiReviewSandbox.tsx`
 - Local CSS module(s) only when component-local styling is needed.
 
 ## Shared interaction contract
 
 - Prefer separate `'use client'` leaves for local interaction. Keep static labels, surrounding page sections, and route shell server-rendered.
-- All examples use deterministic local mock data and never call a real backend.
+- The other three examples use deterministic local mock data. The AI review
+sandbox uses `app/api/review/route.ts` only for live review requests and
+`content/data/portfolio.ts` fixtures for deterministic Replay fallback.
 - Use native HTML controls where appropriate, semantic tables, labels, and buttons. Provide visible focus, accessible names, usable touch targets, and `aria-live="polite"` only for meaningful state/result changes.
-- No React state updates from pointer/scroll/RAF loops. Use observer threshold callbacks for discrete visibility changes, not a continuous scroll handler.
+- No React state updates from pointer/scroll/RAF loops. Keep AI review async
+  state updates discrete and outside scroll/pointer listeners.
 - Use CSS-only `transform`/`opacity` motion; honor `prefers-reduced-motion`. Motion is never required for state comprehension or task completion.
 
 ## Bento cards and route transition contract
@@ -40,7 +46,10 @@ Build `BentoCard.tsx` and four self-contained, inspectable B2B sandboxes under `
   does not create a focus trap.
 - Use a stable unique shared-element name for each card/stage pair. Keep the card anchor and destination stage names identical, unique per simultaneously rendered element, and deterministic from the pattern slug.
 - Preserve normal Next `<Link>` navigation/fallback. Do not replace links with a custom history implementation or assume browser animation support.
-- Before selecting the exact mechanism, verify Next.js 16.5.3/React 19.3.1 documentation for App Router View Transitions (`<ViewTransition>` if appropriate) and the native CSS/Browser View Transitions API. The requested visual contract is a matching `view-transition-name`; use a supported mechanism, not an outdated experimental flag.
+- Import `<ViewTransition>` directly from `react`. Give each card snapshot
+  `name={`pattern-card-${slug}`}` and coordinate the same slug with its
+  teardown stage. Add `app/template.tsx` wrapping route transitions with
+  `<ViewTransition default="none">`, keyed by pathname.
 - Coordinate the exact slug/name mapping with the route integration owner. Do not add `view-transition-name` broadly to every card, causing duplicate names.
 
 ## Sandbox behavior
@@ -65,12 +74,24 @@ Build `BentoCard.tsx` and four self-contained, inspectable B2B sandboxes under `
 - Document a consistent focus strategy on step changes: either focus the new step heading or keep focus on the activated control and announce the new step. Do not cause unexplained focus loss.
 - Motion may animate the rail/check, but the state must be visible and correct with reduced motion.
 
-### 4. `ScrollDataOverlay`
+### 4. `AiReviewSandbox`
 
-- Provide a keyboard-reachable, labeled scroll region containing a semantic mini data table and contextual action bar.
-- Use an `IntersectionObserver` sentinel to toggle expanded/collapsed action presentation at defined thresholds. Do not add a per-scroll React event loop.
-- Achieve zero CLS by reserving the action-bar footprint or overlaying a compact state without changing document flow. Essential controls remain reachable when `IntersectionObserver` is unavailable.
-- Avoid nested scroll traps; ensure keyboard users can focus and scroll the table region.
+- Render a compact split sandbox: a seeded mini UI card with three intentional
+  flaws (contrast, token spacing, and focus/ARIA) beside Run Review / Stop and
+  a segmented Live / Drop / Error mode control.
+- Power live streaming with `app/api/review/route.ts`, Claude or Gemini through
+  the Vercel AI SDK, structured output, and a Zod schema. Apply lightweight
+  per-IP rate limiting.
+  When rate-limited, use deterministic fixture data from `content/data/portfolio.ts`
+  and visibly badge the result as `Replay`.
+- `Stop` uses `AbortController` and preserves already-streamed findings.
+- Hover or keyboard focus on a finding sets `data-active="true"` on its target
+  element and shows a one-line token diff.
+- `Apply Fix` validates patches through strict Zod allowlisting in
+  `lib/reviewSchema.ts`, updates the live preview immediately, and pushes the
+  patch onto a `useState` undo stack. Support `Cmd+Z`, `Undo`, and `Reset`.
+- Drop and Error modes preserve applied fixes and show an inline
+  recovery/retry banner.
 
 ## Acceptance criteria
 
@@ -80,6 +101,7 @@ Build `BentoCard.tsx` and four self-contained, inspectable B2B sandboxes under `
 - [ ] Combobox keyboard flows, pills, density mode, empty results, and announcement behavior pass manual keyboard/screen-reader checks.
 - [ ] Tactile state covers instant/pending/delayed/error/retry, prevents duplicate activation, and reports busy status.
 - [ ] Stepper keyboard directions, completed-node navigation, focus outcome, accessible state, and reduced motion are verified.
-- [ ] Overlay collapse is observer-driven, preserves layout, and has a feature fallback.
+- [ ] AI review streaming, Replay fallback, stop preservation, patch validation,
+      undo/reset, and Drop/Error recovery all pass keyboard and screen-reader checks.
 - [ ] Matching view-transition names are coordinated with the teardown stage; standard links work with motion disabled/unsupported.
 - [ ] No heavy animation or UI package is added. Lint, typecheck, and build pass.

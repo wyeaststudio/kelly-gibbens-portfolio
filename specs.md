@@ -20,9 +20,9 @@ collaborators.
 - Demonstrate how thoughtful UX and performance improve dense B2B workflows.
 - Keep the portfolio itself fast, legible, keyboard-operable, and inspectable in
   the public Next.js codebase.
-- Use typed TypeScript objects in `content/data/` as the source of truth for
-  structured site settings, skills, patterns, and experience. Keep only the
-  long-form pattern teardown narratives in `content/patterns/*.md`.
+- Use typed exports in `content/data/portfolio.ts` as the source of truth for site
+  settings, skills, pattern metadata, experience, and replay fixtures. Keep
+  long-form teardown narratives in `content/patterns/*.md`.
 - Support SEO, GEO, and AEO with accurate metadata, crawlable semantic content,
   and verified structured data. Follow
   [`specs/10-seo-and-og-cards.md`](specs/10-seo-and-og-cards.md); do not promise
@@ -30,11 +30,10 @@ collaborators.
 
 ### Experience to represent
 
-Represent the requested experience records Wy'east Digital Studio, Nike,
-Driveway.com/Lithia, Cloubolt, NWEA, VML, and Red Fuse. Confirm canonical
-organization names, titles, dates, role descriptions, and approved project
-details before publishing; do not imply an employment relationship, outcome,
-or metric that has not been verified.
+Represent Wy'east Digital Studio, Nike, Lithia Motors (Driveway.com),
+CloudBolt Software, and a compact `Earlier Experience (2015–2019)` group
+covering NWEA, VML, and Redfuse Communications. Omit KDG Online. Confirm
+canonical titles, dates, descriptions, and project details before publishing.
 
 `indexoblique.studio` (creative coding lab) and `wyeast.studio` (solo freelance
 consultancy) are secondary destinations. Link to them only in the footer, with
@@ -54,9 +53,8 @@ build-time content loading, and static display. Add `'use client'` only to
 the smallest interactive leaves that need browser APIs, local state, event
 handlers, or focus management. Keep interactive logic in version-controlled
 Next.js components.
-Load typed records from `content/data/` and pair pattern narratives from
-`content/patterns/` through `lib/content/`; do not fetch content from a remote
-service at runtime.
+Load typed records directly from `content/data/portfolio.ts`; do not fetch content from
+a remote service or CMS at runtime.
 
 ### Home page composition
 
@@ -208,17 +206,20 @@ targets.
 - Honor reduced motion; the progress state must be correct even when animation
   is removed.
 
-#### Cell 4 — `ScrollDataOverlay`
+#### Cell 4 — `AiReviewSandbox`
 
-- Show a scrollable, semantically marked-up mini data table with a contextual
-  action bar.
-- Use an `IntersectionObserver` sentinel to detect the relevant scroll position
-  and collapse the action bar without reserving then removing layout space. The
-  compact/sticky behavior must not introduce cumulative layout shift.
-- Provide equivalent controls when `IntersectionObserver` is unavailable, and do
-  not make essential table actions depend on observer callbacks.
-- Label the scroll region and ensure keyboard users can reach and scroll it.
-  Avoid nested scroll traps.
+- Show a compact split sandbox: a seeded mini UI card beside Run Review / Stop
+  and Live / Drop / Error segmented controls.
+- Stream findings from `app/api/review/route.ts` using the Vercel AI SDK,
+  structured output, Zod validation, and lightweight per-IP limiting.
+- Use deterministic `content/data/portfolio.ts` fixtures for a visible `Replay` fallback
+  when rate-limited.
+- Stop with `AbortController` while preserving streamed findings. Finding
+  hover/focus highlights the target in the mini card with `data-active="true"`
+  and a one-line token diff.
+- Apply Fix patches only after strict Zod allowlisting, update the live preview
+  immediately, and maintain a `useState` undo stack for Cmd+Z, Undo, and Reset.
+- Keep applied fixes across Drop/Error recovery and retry banners.
 
 ### Full-screen teardown template — `/patterns/[slug]`
 
@@ -229,9 +230,8 @@ targets.
   narrower widths; the sticky card must not obscure content or focus.
 - Include a keyboard and accessibility shortcuts table that documents actual
   behavior, not aspirational behavior.
-- Render the approved Markdown body and code examples from validated local
-  content. Treat authored content as data; never execute code from a Markdown
-  body.
+- Render approved teardown copy and code examples from `content/patterns/*.md`.
+  Treat authored content as data; never execute or import it as executable code.
 - Include a clear route title, return-to-home link, descriptive metadata, and a
   useful not-found state for an unknown slug.
 - Preserve the Bento-to-stage View Transition when supported, with standard
@@ -243,19 +243,20 @@ targets.
 
 - Show the verified experience and organizations listed in the product goals
   with role, dates, and concise impact/discipline copy from
-  `content/data/experience.ts`.
+  `content/data/portfolio.ts`.
 - Provide filter pills: **All**, **Interaction & Micro-UX**, **Systems & A11y**,
   **Architecture**. Selected state must be programmatically exposed, keyboard
   operable, and understandable without color.
 - Keep a useful chronological/default view when filtering is unused; announce
   result changes politely without moving focus.
-- Include a **Download PDF** trigger that opens the browser print dialog. The
-  printable output is generated from the same validated typed experience data.
+- Include a **Download PDF** trigger that links directly to
+  `/Kelly_Gibbens_Resume.pdf`. Treat `@media print` as a separate
+  clean `Cmd+P` / `Ctrl+P` Easter egg reading from local experience/skills data.
 
 #### Core Competencies Matrix
 
 - Render a three-column skills matrix from the grouped records in
-  `content/data/skillGroups.ts`. Collapse
+  `content/data/portfolio.ts`. Collapse
   responsively to one column on small screens.
 - Keep labels and descriptions available to assistive technology. Do not use
   visual meters or percentages as unsupported claims of proficiency.
@@ -314,42 +315,29 @@ targets.
   contrast, and avoid splitting a role across pages where practical. Confirm the
   output fits one page with realistic content; do not shrink text to an
   unreadable size to force a fit.
-- The **Download PDF** control invokes `window.print()` and is labeled so the
-  user knows it opens the print/save-to-PDF dialog. Do not claim a PDF file is
-  downloaded automatically.
+- The **Download PDF** control opens or downloads the static ATS-safe PDF;
+  `window.print()` is not used for that action.
 
-## 3. Hybrid structured-data and Markdown specification
+## 3. Hybrid local-data specification
 
-Typed TypeScript object modules under `content/data/` are the single source of
-truth for structured site settings, skill groups, experience, and pattern
-metadata. `content/patterns/*.md` contains only the long-form teardown body for
-the matching pattern. Contracts and validation rules are defined in
-[`02 — Hybrid Content Data`](specs/02-agent-hybrid-content.md).
+Typed exports in `content/data/portfolio.ts` are the source of truth for site
+settings, skills, experience, pattern metadata, and AI review fixtures. Pair
+long-form `content/patterns/*.md` narratives with those records at build time.
+No CMS, remote content fetch, ISR invalidation, or webhook is used.
 
-Required structured modules:
+Experience records are Wy'east Digital Studio, Nike, Lithia Motors
+(Driveway.com), CloudBolt Software, plus a compact `Earlier Experience
+(2015–2019)` group (`isCompact: true`) covering NWEA, VML, and Redfuse
+Communications. Omit KDG Online.
 
-- `content/data/siteSettings.ts`: approved site/hero values, public links, and
-  confirmed availability wording.
-- `content/data/skillGroups.ts`: ordered, verified skill groups.
-- `content/data/experience.ts`: Wy'east Digital Studio, Nike,
-  Driveway.com/Lithia, Cloubolt, NWEA, VML, and Red Fuse. Omit KDG Online.
-- `content/data/patterns.ts`: one typed metadata record per slug, including
-  `slug`, `category`, `order`, `eyebrow`, `shortSummary`, `interactionPrompt`,
-  `tags`, `provenance` (`'original' | 'recreation'`), `specAndTradeoffs`,
-  `accessibilityNotes`, and `componentKey`.
-
-The component key is restricted to `combobox`, `state-machine`, `stepper`, or
-`scroll-overlay` and must match its metadata slug. The loader pairs each record
-with exactly one `content/patterns/<slug>.md` body. Type checks reject invalid
-object shapes/registry keys; build-time validation fails on duplicate or
-missing slugs, orphaned/missing Markdown, or mismatched filenames/keys. Keep
-unverified dates, names, and details marked `[TODO]`; do not publish unresolved
+The pattern component-key registry is restricted to `combobox`,
+`state-machine`, `stepper`, or `ai-review-streamer`; each slug must match its
+component key. Keep unverified copy marked `[TODO]`; do not publish unresolved
 required placeholders.
 
-The timeline and `@media print` resume use the same validated typed
-`experience` and `siteSettings` data. Markdown edits and TypeScript data edits
-take effect after a successful build and deployment. Content is loaded only
-from local source files; no runtime content fetch or revalidation is used.
+The timeline and `@media print` resume read local experience/skills data.
+The static PDF is stored at `public/Kelly_Gibbens_Resume.pdf` and served at
+`/Kelly_Gibbens_Resume.pdf`.
 
 ## 4. Figma Design Prompts (Figma MCP Build)
 
@@ -360,7 +348,7 @@ actual variables and components.
 ### Prompt 1 — Telemetry HUD & CMYK Hero
 
 ```text
-Design the desktop and mobile hero for Kelly Gibbens, positioned as “Design Engineer & Creative Technologist” for high-density B2B SaaS teams. Use the attached Figma Design System variables and components; do not invent a competing design language. Create a restrained, editorial hero with one clear H1, short supporting copy, and a compact tabular-monospace telemetry HUD showing Viewport, Breakpoint, Color Gamut (Display-P3 capability), DPR, and FPS. Make telemetry secondary and readable, not decorative noise. Build a bold but controlled four-plate Cyan/Magenta/Yellow/Key print-inspired graphic with overlapping multiply-blend layers; keep all headline text high contrast. Show a static resting state plus a subtle pointer-parallax annotation, and a reduced-motion/static variant. Include light and dark color schemes, visible focus styling, mobile wrapping, and annotations for semantic landmarks and WCAG AA contrast. Deliver desktop ≥1280px and mobile <640px frames.
+Design the desktop and mobile hero for Kelly Gibbens, positioned as “Design Engineer & Creative Technologist” for high-density B2B SaaS teams. Use the attached Figma Design System variables and components; do not invent a competing design language. Create a restrained, editorial hero with one clear H1, short supporting copy, and a compact tabular-monospace telemetry HUD showing Viewport, Breakpoint, Color Gamut (Display-P3 capability), DPR, and FPS. Build a bold four-plate Cyan/Magenta/Yellow/Key halftone composition with overlapping multiply-blend layers. Drive plate registration from scroll and fine-pointer/touch position using a static resting state, bounded GPU-only transforms, and reduced-motion/static behavior. Keep headline text high contrast. Include light/dark schemes, visible focus, mobile wrapping, and WCAG AA annotations. Deliver desktop ≥1280px and mobile <640px frames.
 ```
 
 Prompt 1 additional requirement: show the shared, labeled **System / Light /
@@ -376,19 +364,19 @@ Design a concise, text-led About section for Kelly Gibbens’s portfolio, placed
 ### Prompt 3 — 2×2 B2B Bento Grid
 
 ```text
-Design a responsive 2×2 “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio, using the attached Figma Design System. Each card should look like a believable, high-density enterprise product surface, not a generic marketing tile, and should link conceptually to a full pattern teardown. Card 1: a dense mock data table with a multi-filter combobox, removable filter pills, and Comfortable/Compact density toggle. Card 2: a tactile action button/card with Instant, 800ms, and Error latency modes plus pending/success/error states. Card 3: a directional multi-step flow with Back/Next, completed/current/upcoming nodes, and a progress rail. Card 4: a scrollable mini data table with a contextual collapsing action bar. Show responsive desktop two-column and mobile one-column layouts, default/hover/focus/selected/pending/error states, keyboard affordance annotations, strong contrast, and reduced-motion alternatives. Keep all controls labeled and provide adequate touch targets.
+Design a responsive 2×2 “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio, using the attached Figma Design System. Each card should look like a believable enterprise product surface and link to a full pattern teardown. Card 1: a dense mock data table with a multi-filter combobox, removable filter pills, and Comfortable/Compact density toggle. Card 2: a tactile action button/card with Instant, 800ms, and Error modes plus pending/success/error states. Card 3: a directional multi-step flow with Back/Next, completed/current/upcoming nodes, and a progress rail. Card 4: a split Streaming AI Review sandbox with a mini UI card showing contrast, token-spacing, and focus/ARIA flaws, Run Review/Stop controls, Live/Drop/Error modes, streamed findings, Replay badge, target highlighting, token diffs, Apply Fix, Undo/Reset, and recovery banners. Show desktop two-column and mobile one-column layouts, keyboard affordance annotations, strong contrast, and reduced-motion alternatives.
 ```
 
 ### Prompt 4 — Full-Screen `/patterns/[slug]` Teardown Route
 
 ```text
-Design the full-screen pattern teardown template for /patterns/[slug], consistent with the attached Figma Design System and the portfolio’s editorial B2B visual language. At the top, include a clear back link, pattern title/category, and a live interactive demo stage with a compact labeled controls toolbar. Below it, create a desktop two-column reading layout: 65% validated Markdown and code examples on the left, 35% sticky “Spec & Trade-Offs” card on the right, including a keyboard and accessibility shortcuts table. Stack these columns on mobile with no obscuring sticky content. Show a link/navigation fallback and annotate the intended native shared-element View Transition between a Bento card and the demo stage; content must remain understandable with motion disabled. Include focus-visible, light/dark, reduced-motion, long-code, narrow viewport, and screen-reader structure annotations. Prioritize readable measure, clear hierarchy, WCAG AA contrast, and practical code legibility.
+Design the full-screen pattern teardown template for /patterns/[slug], consistent with the attached Figma Design System. Include a clear back link, pattern title/category, live demo stage, compact toolbar, and a desktop two-column reading layout with implementation narrative and a sticky “Spec & Trade-Offs” card. Include a keyboard/accessibility shortcuts table with `Cmd+Z` for AI review undo. Stack columns on mobile. Annotate React `<ViewTransition>` snapshots named by slug, normal link fallback, and browser Back/Forward behavior. Content must remain understandable with motion disabled. Include focus-visible, light/dark, reduced-motion, narrow viewport, and screen-reader annotations.
 ```
 
 ### Prompt 5 — Experience Timeline & Footer
 
 ```text
-Design the career timeline, three-column competencies matrix, and minimal footer for Kelly Gibbens’s portfolio using the attached Figma Design System. Timeline records are Wy'east Digital Studio, Nike, Driveway.com/Lithia, Cloubolt, NWEA, VML, and Red Fuse; leave role/date details as clearly editable content placeholders rather than inventing facts, and confirm the canonical spellings noted in the local content contract. Include keyboard-accessible filter pills: All, Interaction & Micro-UX, Systems & A11y, Architecture, plus a clearly labeled Download PDF / print action. Make the timeline scannable with verified role, organization, dates, and concise impact copy. Create a three-column skills matrix that collapses on narrow screens and uses no unsupported proficiency meters. Keep the footer minimal; show indexoblique.studio (creative coding lab) and wyeast.studio (solo freelance consultancy) only as quiet secondary links there. Include desktop/mobile, empty/filter-result, focus-visible, dark/light, and print-oriented annotations with WCAG AA contrast.
+Design the career timeline, three-column competencies matrix, and minimal footer for Kelly Gibbens’s portfolio using the attached Figma Design System. Timeline records are Wy'east Digital Studio, Nike, Lithia Motors (Driveway.com), CloudBolt Software, and the compact Earlier Experience (2015–2019) group for NWEA, VML, and Redfuse Communications. Omit KDG Online. Include All, Interaction & Micro-UX, Systems & A11y, and Architecture filters, plus a direct Download PDF link to `/Kelly_Gibbens_Resume.pdf` and a print-view Easter egg. Create a three-column skills matrix that collapses on narrow screens and uses no unsupported proficiency meters. Keep the footer minimal and show `indexoblique.studio` and `wyeast.studio` only as quiet secondary links. Include desktop/mobile, empty/filter-result, focus-visible, dark/light, and print-oriented annotations with WCAG AA contrast.
 ```
 
 ## 5. Dev environment & project structure
@@ -401,10 +389,16 @@ Design the career timeline, three-column competencies matrix, and minimal footer
 │   ├── patterns/
 │   │   └── [slug]/
 │   │       └── page.tsx
+│   ├── api/
+│   │   └── review/
+│   │       └── route.ts
 │   ├── layout.tsx
 │   ├── page.tsx
+│   ├── template.tsx
 │   └── globals.css
 ├── components/
+│   ├── bento/
+│   │   └── AiReviewSandbox.tsx
 │   ├── experience/
 │   │   ├── CareerTimeline.tsx
 │   │   └── SkillsMatrix.tsx
@@ -414,7 +408,6 @@ Design the career timeline, three-column competencies matrix, and minimal footer
 │   ├── patterns/
 │   │   ├── DirectionalStepper.tsx
 │   │   ├── MultiFilterCombobox.tsx
-│   │   ├── ScrollDataOverlay.tsx
 │   │   └── TactileStateMachine.tsx
 │   ├── site/
 │   │   ├── Footer.tsx
@@ -422,42 +415,38 @@ Design the career timeline, three-column competencies matrix, and minimal footer
 │   └── ui/
 ├── content/
 │   ├── data/
-│   │   ├── siteSettings.ts
-│   │   ├── skillGroups.ts
-│   │   ├── experience.ts
-│   │   └── patterns.ts
+│   │   └── portfolio.ts
 │   └── patterns/
 │       ├── combobox.md
 │       ├── state-machine.md
 │       ├── stepper.md
-│       └── scroll-overlay.md
+│       └── ai-review-streamer.md
 ├── lib/
-│   └── content/
-│       ├── types.ts
-│       ├── loader.ts
-│       └── queries.ts
+│   ├── validatePortfolio.ts
+│   └── reviewSchema.ts
 ├── styles/
 │   └── print.css
 ├── public/
+│   └── Kelly_Gibbens_Resume.pdf
 ├── .env.example
 ├── .env.local
 └── specs.md
 ```
 
 This is a recommended organization, not a requirement to create empty folders.
-Keep client components at the smallest leaf practical. Load structured records
-from `content/data/` and Markdown bodies from `content/patterns/` through
-server-side/build-time modules in `lib/content/`.
+Keep client components at the smallest leaf practical. Import typed portfolio
+records directly from `content/data/portfolio.ts` in Server Components.
 
 ### Environment
 
-No content-specific environment variables are required. If the canonical
-metadata URL is configured through the environment, keep only the site-origin
-setting and safe placeholder in `.env.example`; do not introduce content
-credentials or webhook secrets.
+No CMS or content-specific environment variables are required. The
+`app/api/review/route.ts` provider requires one of `ANTHROPIC_API_KEY` or
+`GEMINI_API_KEY`.
 
 ```dotenv
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ANTHROPIC_API_KEY=
+# or
+GEMINI_API_KEY=
 ```
 
 Set the production site URL in the deployment environment and the local URL
@@ -498,11 +487,13 @@ with project settings.
 ### Pre-deploy quality gate
 
 - [ ] `next build` and TypeScript checks pass; lint and formatting checks pass.
-- [ ] Production routes render from typed data and paired Markdown bodies with
-      useful not-found states.
+- [ ] Production routes use typed `content/data/portfolio.ts` records and paired
+      Markdown narratives, with useful not-found states.
 - [ ] Typecheck/build fail on invalid structured types or component keys,
-      missing/duplicate slugs, missing/orphaned Markdown bodies, filename/slug
-      mismatch, invalid provenance, and unresolved required `[TODO]` values.
+      missing/duplicate slugs, invalid provenance, invalid replay fixtures, and
+      missing/orphaned narratives. Before launch,
+      `PORTFOLIO_LAUNCH_CHECK=1 npm run build` rejects unfinished required copy
+      and missing replay fixtures.
 - [ ] Home page has exactly one `<h1>`, a skip link, semantic landmarks,
       descriptive metadata, and a valid canonical URL.
 - [ ] All interactions work using keyboard alone, including combobox, filters,
@@ -516,15 +507,15 @@ with project settings.
       viewport reflow are checked.
 - [ ] `prefers-reduced-motion` disables nonessential motion; no interaction
       requires View Transitions or animation support.
-- [ ] No client-side React state updates occur on pointer animation frames;
-      observer/visibility listeners are cleaned up.
+- [ ] No client-side React state updates occur in pointer, scroll, or
+      animation-frame loops.
 - [ ] Print preview is a readable, single-page black-and-white resume derived
       from the same typed `experience` and `siteSettings` data as the timeline.
 - [ ] The operator completes the owner-led UX walkthrough in
       `specs/06-agent-qa-accessibility.md` on the final release candidate,
       records task outcomes and finding dispositions, and makes the launch
       decision before go-live.
-- [ ] A typed-data or Markdown narrative change appears after a successful
+- [ ] A typed-data or review-fixture change appears after a successful
       deployment; no
       remote content service, webhook, or on-demand revalidation is required.
 - [ ] No content-service credentials or webhook secrets are present in source,

@@ -28,6 +28,10 @@ These durations are upper bounds, not a requirement to animate every property. A
 ### `CmykPlates`
 
 - Fine-pointer movement follows the pointer with a bounded, low-amplitude parabolic registration offset; update plate CSS properties in one `requestAnimationFrame`.
+- Hero scroll also adjusts plate registration through GPU-only CSS custom
+  properties. Schedule scroll and pointer work in a bounded RAF pattern.
+- Write only `transform`, `opacity`, and `clip-path`; never state setters or DOM
+  measurement loops inside scroll/pointer listeners.
 - While tracking, do not transition every pointer sample. On pointer leave, return to the exact neutral transform over `560ms` with `--motion-ease-elastic`.
 - Use distinct but restrained depth multipliers for C/M/Y/K plates; no plate should travel more than `24px` at the largest supported hero size. Scale the maximum down on narrow viewports.
 - No inertia loop, accumulating drift, or extra spring library. The CSS easing is the spring-like settle; it must not change plate dimensions or move text.
@@ -65,9 +69,16 @@ For `DirectionalStepper`, make spatial motion agree with logical progress:
 
 ## View Transitions
 
-- Use the agreed matching `view-transition-name` between one Bento card and its `/patterns/[slug]` stage; names must be unique in each rendered document.
+- Import `<ViewTransition>` directly from `react` and use
+  `name={`pattern-card-${slug}`}` for every unique Bento card snapshot.
+- Wrap route transitions in `app/template.tsx` with
+  `<ViewTransition default="none">`, keyed by pathname.
+- Avoid `backdrop-filter` blur on named fixed headers during capture. Test
+  browser Back/Forward navigation explicitly.
 - Use `340ms` and `--motion-ease-route` for the shared element only. Do not animate the entire page with a generic zoom or parallax.
-- Preserve ordinary link navigation when the API is unsupported or reduced motion is requested. Verify the appropriate current Next/React/browser API before implementation; CSS names, React `<ViewTransition>`, and `document.startViewTransition` are not interchangeable.
+- Preserve ordinary link navigation when the API is unsupported or reduced
+  motion is requested. Use React `<ViewTransition>` snapshots, normal `<Link>`
+  navigation, and browser Back/Forward without custom history handling.
 - Treat route morphs and other modern motion APIs as progressive enhancements. The route, content, focus, and browser navigation must work in target browsers without the enhancement; verify both paths against the matrix in `01-docs-and-standards.md`.
 
 ## Reduced-motion degradation matrix
@@ -81,7 +92,7 @@ When `(prefers-reduced-motion: reduce)` matches, apply the fallback in this tabl
 | `MultiFilterCombobox` | Filtering and selection update immediately. No animated popup, pill travel, row fade, or count tween. |
 | `TactileStateMachine` | Apply press/release and state immediately with no scale, bounce, or transition; pending latency remains functional and text/ARIA status remains immediate. |
 | `DirectionalStepper` | Swap the step content immediately; update progress/check state without rail/check animation. Keep focus and announcements unchanged. |
-| `ScrollDataOverlay` | Collapse/expand the action bar immediately without motion and without changing reserved geometry. |
+| `AiReviewSandbox` | Preserve streamed findings and applied fixes; expose immediate Stop, retry, Undo, and Reset controls. |
 | Bento-to-pattern route | Use normal navigation or an instantaneous transition; do not delay or hide destination content. |
 | In-page section navigation | Move to the fragment destination immediately; preserve focus and browser history. |
 | Career filters and other controls | Update selected/result state immediately. No sliding indicator, automatic scrolling, or animated count. |

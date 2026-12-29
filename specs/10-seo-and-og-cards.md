@@ -75,9 +75,9 @@ featured answers, or inclusion in any engine.
 ## Metadata conventions
 
 - Root metadata lives in `app/layout.tsx` or `app/page.tsx` as appropriate and
-  reads verified values from `content/data/siteSettings.ts`. Pattern metadata
-  is generated server-side from the typed pattern record paired to the
-  narrative in `app/patterns/[slug]/page.tsx`.
+  reads verified values directly from `content/data/portfolio.ts`. Pattern metadata is
+  generated server-side from the typed pattern record in
+  `app/patterns/[slug]/page.tsx`.
 - Set a canonical `metadataBase` of `https://kelly.gibbens.me`; use absolute
   canonical URLs on published pages. Pattern titles/descriptions must be unique,
   concise, and derived from approved content.
