@@ -6,12 +6,12 @@
 
 Build two focused client leaves: `TelemetryHud.tsx` and `CmykPlates.tsx`. They demonstrate instrumentation and print-inspired interaction without compromising the hero’s readability, accessibility, or server-rendered shell.
 
-**Do not edit the page shell, Bento sandboxes, CMS files, global design tokens, or print stylesheet.** Consume tokens from `styles/globals.css`; ask the design-system agent/lead if a required token is missing.
+**Do not edit the page shell, Bento sandboxes, local content files, global design tokens, or print stylesheet.** Consume tokens from `styles/globals.css`; ask the design-system agent/lead if a required token is missing.
 
 ## Required preflight
 
 1. Read `package.json` and `package-lock.json` for exact versions before writing code. Current snapshot: Next `16.5.3`, React `19.3.1`, Tailwind `4.3.3`.
-2. Verify current official docs for Next.js App Router, Tailwind CSS, Sanity, and the View Transitions API. For this scope, verify React Client Component boundaries, Tailwind v4 utility conventions, and browser API behavior.
+2. Verify current official docs for Next.js App Router, Tailwind CSS, build-time content loading, and the View Transitions API. For this scope, verify React Client Component boundaries, Tailwind v4 utility conventions, and browser API behavior.
 3. Do not install any third-party dependency not listed in this spec. No new package is needed; stop and ask if one appears necessary.
 
 ## Files in scope

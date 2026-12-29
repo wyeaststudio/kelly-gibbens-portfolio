@@ -10,11 +10,13 @@ The portfolio presents Kelly Gibbens as a **Design Engineer & Creative
 Technologist**: a product-focused engineer, with creative-development craft made
 visible through real, inspectable interactions.
 
-Represent 10+ years of enterprise front-end experience with Nike, Driveway.com,
-CloudBolt Software, NWEA, VML, and Redfuse. Do not invent role titles, dates,
-metrics, client work, or outcomes. Keep `indexoblique.studio` (creative coding
-lab) and `wyeast.studio` (solo freelance consultancy) as visually quiet footer
-links only.
+Represent 10+ years of enterprise front-end experience with the requested
+records Wy'east Digital Studio, Nike, Driveway.com/Lithia, Cloubolt, NWEA, VML,
+and Red Fuse. The content contract records unresolved name-spelling questions;
+do not publish those labels as final until confirmed. Do not invent role titles,
+dates, metrics, client work, or outcomes. Keep `indexoblique.studio` (creative
+coding lab) and `wyeast.studio` (solo freelance consultancy) as visually quiet
+footer links only.
 
 ## Agent preflight — required on every assignment
 
@@ -24,9 +26,9 @@ Every agent must complete all three checks before changing code:
    versions for every technology touched. The manifest ranges are not proof of
    the resolved version.
 2. Verify current official documentation for **Next.js App Router**, **Tailwind
-   CSS**, **Sanity.io**, and the **View Transitions API** against those
-   installed versions. Check the version-specific APIs named by the assigned
-   spec; do not rely on memory or deprecated examples.
+   CSS**, server/build-time content loading, and the **View Transitions API**
+   against those installed versions. Check the version-specific APIs named by
+   the assigned spec; do not rely on memory or deprecated examples.
 3. Do not install a third-party dependency unless it is explicitly listed in the
    assigned spec. Stop and ask the operator before adding any unlisted
    dependency or changing a dependency version.
@@ -40,21 +42,17 @@ task start.
 | `react`, `react-dom`     | `19.3.1`                                    |
 | `tailwindcss`            | `4.3.3`                                     |
 | `@tailwindcss/turbopack` | `4.3.3`                                     |
-| `@sanity/types`          | `7.1.0`                                     |
 | `typescript`             | `5.9.3`                                     |
 
-`sanity`, `next-sanity`, `@sanity/client`, `@sanity/webhook`,
-`@portabletext/react`, Playwright, and axe are **not currently installed**.
-Never infer that a dependency exists because a later spec mentions it as an
-approved candidate.
+Playwright and axe are **not currently installed**. Never infer that a
+dependency exists because a later spec mentions it as an approved candidate.
 
 ## Site map
 
 | Route              | Responsibility                                                                                                                                                               |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/`                | One-page portfolio: telemetry HUD and CMYK hero; About section; four playable B2B patterns in a 2×2 Bento Grid; filterable career timeline; three-column competency matrix; minimal footer. |
-| `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, Portable Text/code, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link.                     |
-| `/api/revalidate`  | POST-only Sanity webhook Route Handler. Verify the webhook signature, validate the payload, map supported document types to allowlisted tags, and request ISR revalidation.  |
+| `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, typed pattern metadata, paired Markdown narrative, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link. |
 
 ### Page-level invariants
 
@@ -74,21 +72,23 @@ approved candidate.
   decorative preface above every section.
 - Use Server Components by default. Client Components are limited to
   browser-dependent or interactive leaves.
-- Sanity owns copy and metadata only. Interactive sandboxes and their data/state
-  logic remain under `components/`.
-- The experience data is shared by the on-screen timeline and the print-resume
-  view.
+- Typed objects in `content/data/` are the single source of truth for site
+  settings, skills, experience, and pattern metadata. Markdown files in
+  `content/patterns/` contain only long-form teardown narratives. `lib/content/`
+  validates and pairs pattern records with bodies at build time; routes do not
+  fetch remote content or use ISR invalidation.
+- Interactive sandboxes and their data/state logic remain under `components/`.
+- The typed `experience` and `siteSettings` data are shared by the on-screen
+  timeline and the print-resume view.
 
 ## Folder structure
 
 Follow the existing workspace where it differs from the original recommendation
 in `specs.md`. Current foundations include `app/layout.tsx`, `app/page.tsx`,
-`app/api/revalidate/route.ts`, `sanity/schemas/`, `sanity/lib/queries.ts`,
 `styles/globals.css`, and `styles/print.css`.
 
 ```text
 app/
-  api/revalidate/route.ts
   patterns/[slug]/page.tsx
   layout.tsx
   page.tsx
@@ -102,30 +102,40 @@ components/
   patterns/TactileStateMachine.tsx
   patterns/DirectionalStepper.tsx
   patterns/ScrollDataOverlay.tsx
-sanity/
-  lib/sanity.ts
-  lib/queries.ts
-  schemas/siteSettings.ts
-  schemas/pattern.ts
-  schemas/experience.ts
-  schemas/skillGroup.ts
-  schemas/index.ts
+content/
+  data/
+    siteSettings.ts
+    skillGroups.ts
+    experience.ts
+    patterns.ts
+  patterns/
+    combobox.md
+    state-machine.md
+    stepper.md
+    scroll-overlay.md
+lib/
+  content/types.ts
+  content/queries.ts
+  content/loader.ts
 styles/
   globals.css
   print.css
 specs/
   00-master-architecture.md
   01-docs-and-standards.md
-  02-agent-sanity-backend.md
+  02-agent-hybrid-content.md
   03-agent-figma-ui-tokens.md
   04-agent-hero-components.md
   05-agent-bento-sandboxes.md
   06-agent-qa-accessibility.md
 ```
 
-Do not move the existing `sanity/schemas/` files to `schemaTypes/` just to match
-an older tree sketch. Resolve any other root-spec/current-code mismatch by
-asking the operator rather than overwriting existing work.
+The structured TypeScript contracts and Markdown pairing rules are defined in
+[`02 — Hybrid Content Data`](./02-agent-hybrid-content.md). TypeScript must
+reject invalid component registry keys; build-time validation must fail on
+missing or duplicate slugs, missing/orphaned Markdown bodies, and mismatched
+metadata/body keys. Resolve any other root-spec/current-code mismatch by asking
+the operator rather than overwriting existing work.
 
 ## Global non-negotiable constraints
 
@@ -201,17 +211,16 @@ override it.
 
 - Do not add unverified career facts or place either secondary website outside
   the footer.
-- Do not execute CMS-authored content. Validate Sanity document types, slugs,
-  and `demoKey` against code-owned allowlists.
-- Keep secrets server-only. Verify the actual Sanity signature, not only a
-  caller-supplied document type or an unverified token header.
+- Treat Markdown as narrative data only. Validate required typed metadata,
+  unique slugs, and the pattern filename/slug contract at build time. Never
+  execute content from a Markdown body.
 
 ## Specification index
 
 - [01 — Docs and standards](./01-docs-and-standards.md): required research,
   installed versions, API guardrails, and official references.
-- [02 — Sanity backend agent](./02-agent-sanity-backend.md): schemas, GROQ,
-  server-only client, webhook authentication, and ISR.
+- [02 — Hybrid content data](./02-agent-hybrid-content.md): typed structured
+  records, Markdown narrative pairing, static loading, and fail-fast validation.
 - [03 — Figma UI tokens agent](./03-agent-figma-ui-tokens.md): token extraction,
   Tailwind mapping, global styling, focus, and print.
 - [04 — Hero components agent](./04-agent-hero-components.md): live telemetry
@@ -226,9 +235,9 @@ override it.
 
 1. **Standards gate:** read this file and `01-docs-and-standards.md`; verify
    versions and docs before assigning any implementation.
-2. **Foundation alignment:** run `02` (CMS contracts) and `03` (Figma tokens)
-   independently when the Sanity project and Figma selection are available.
-   Resolve data and token contracts before visual implementation.
+2. **Foundation alignment:** run `02` (hybrid content contract) and `03`
+   (Figma tokens) independently. Resolve data and token contracts before visual
+   implementation.
 3. **Theme control:** implement the global System / Light / Dark selector after
    the semantic Light/Dark tokens are mapped.
 4. **Hero:** implement `04` after tokens are confirmed.
@@ -240,9 +249,9 @@ override it.
    material; do not add unsupported claims.
 8. **Route/content integration:** the lead engineer integrates
    `/patterns/[slug]`, dynamic metadata, the Bento-to-stage transition, the
-   career timeline, skills, footer, and the Sanity data tags. Use this master
-   file, `specs.md`, and the relevant scope specs; do not expand the
-   agents’ strict scopes.
+   career timeline, skills, and footer from validated TypeScript data and paired
+   Markdown narratives. Use this master file, `specs.md`, and the relevant
+   scope specs; do not expand the agents’ strict scopes.
 9. **Release audit:** run `06` against the integrated production build. Fix or
    explicitly report blockers before release.
 

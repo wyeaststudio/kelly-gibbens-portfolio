@@ -7,7 +7,7 @@ Follow the repository-root [AGENTS.md](../AGENTS.md) as the always-on project co
 | Work item / phase | Attach |
 | --- | --- |
 | Any implementation, review, or handoff | `00-master-architecture.md` + `01-docs-and-standards.md` |
-| Sanity schemas, GROQ, client, webhook/ISR | `02-agent-sanity-backend.md` |
+| Typed structured content and Markdown teardown narratives | `02-agent-hybrid-content.md` |
 | Figma MCP extraction, design tokens, print styles | `03-agent-figma-ui-tokens.md` |
 | Global System / Light / Dark theme control | `13-agent-theme-control.md` |
 | Telemetry HUD and CMYK hero | `04-agent-hero-components.md` |
@@ -21,15 +21,15 @@ Follow the repository-root [AGENTS.md](../AGENTS.md) as the always-on project co
 | EARS acceptance criteria and QA translation | `12-acceptance-criteria-ears.md` |
 | `/patterns/[slug]`, career timeline, skills, footer integration | `00-master-architecture.md` + `01-docs-and-standards.md` + the relevant `02`–`05` contract(s); ask the operator to scope any work not explicitly covered by an agent spec. |
 
-Suggested execution: standards → Figma/backend contracts → theme control → hero → About → Bento → copy/voice → route/content integration → QA. Backend and Figma work may run independently after their prerequisites are available. QA runs only against an integrated build. The motion, SEO, edge-state, and EARS specs add cross-cutting acceptance detail to the phases routed by `08-agent-orchestration.md`; they do not authorize work outside the active phase.
+Suggested execution: standards → Figma/content contracts → theme control → hero → About → Bento → copy/voice → route/content integration → QA. Content and Figma work may run independently after their prerequisites are available. QA runs only against an integrated build. The motion, SEO, edge-state, and EARS specs add cross-cutting acceptance detail to the phases routed by `08-agent-orchestration.md`; they do not authorize work outside the active phase.
 
 ## Before starting
 
 1. Confirm the workspace root and read `specs.md`.
 2. Check `package.json` and `package-lock.json` for exact installed versions.
-3. Verify official, version-specific documentation for Next.js App Router, Tailwind CSS, Sanity, and View Transitions.
+3. Verify official, version-specific documentation for Next.js App Router, Tailwind CSS, build-time content loading, and View Transitions.
 4. Do not install a dependency unless it is named in the assigned spec; stop and ask first.
-5. Do only the assigned scope; report conflicts or missing Figma/Sanity access rather than inventing inputs.
+5. Do only the assigned scope; report missing content, Figma access, or unresolved source facts rather than inventing inputs.
 
 ## Three-line Agent Handoff
 
@@ -44,7 +44,7 @@ Do not install third-party dependencies not listed in the assigned spec; stop an
 - [Repository Constitution](../AGENTS.md)
 - [00 — Master Architecture](./00-master-architecture.md)
 - [01 — Docs and Standards](./01-docs-and-standards.md)
-- [02 — Sanity Backend Agent](./02-agent-sanity-backend.md)
+- [02 — Hybrid Content Data Agent](./02-agent-hybrid-content.md)
 - [03 — Figma UI Tokens Agent](./03-agent-figma-ui-tokens.md)
 - [04 — Hero Components Agent](./04-agent-hero-components.md)
 - [05 — Bento Sandboxes Agent](./05-agent-bento-sandboxes.md)

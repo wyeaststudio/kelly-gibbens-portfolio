@@ -13,13 +13,17 @@ evidence, failures, and owner/action for each issue.
 
 ## Required preflight
 
-1. Read `package.json` and `package-lock.json` for exact installed versions before choosing checks or writing test code. Current snapshot: Next `16.5.3`, React `19.3.1`, Tailwind `4.3.3`, `@sanity/types` `7.1.0`, and TypeScript `5.9.3`.
-2. Verify current official docs for Next.js App Router, Tailwind CSS, Sanity, and the View Transitions API. Also verify current WCAG/ARIA guidance and the documentation for every browser/test API used.
+1. Read `package.json` and `package-lock.json` for exact installed versions before choosing checks or writing test code. Current snapshot: Next `16.5.3`, React `19.3.1`, Tailwind `4.3.3`, and TypeScript `5.9.3`.
+2. Verify current official docs for Next.js App Router, Tailwind CSS, build-time content loading, and the View Transitions API. Also verify current WCAG/ARIA guidance and the documentation for every browser/test API used.
 3. Do not install any third-party dependency not listed in this spec. Playwright, axe, Lighthouse CLI, and other test packages are not currently installed; stop and ask before adding any. Use available project scripts/browser tooling and clearly mark unavailable checks.
 
 ## Routes and baseline checks
 
-- Test `/`, at least one valid `/patterns/[slug]`, an unknown pattern slug, and `/api/revalidate`.
+- Test `/`, at least one valid `/patterns/[slug]`, and an unknown pattern slug.
+- Confirm production build validates typed data and exact metadata/body pairing;
+  missing/duplicate slugs, missing/orphaned Markdown bodies, mismatched
+  filename/slug or component keys, invalid provenance, and unresolved required
+  `[TODO]` values must fail.
 - Record browser/version, viewport, color scheme, reduced-motion setting, and production/development build.
 - Verify the System / Light / Dark selector with keyboard and screen reader: System follows the OS preference, Light/Dark choices apply on every public route and survive reloads in the current session, and a new session returns to System.
 - Run existing checks: `npm run lint`, `npm run typecheck`, `npm run build`. Do not substitute lint-only success for runtime/accessibility verification.
@@ -38,6 +42,9 @@ evidence, failures, and owner/action for each issue.
 - Check native labels, accessible names, table captions/headers, dialog/listbox states, expanded/selected/disabled/busy states, and meaningful alt text.
 - Check 200% and 400% zoom, keyboard-only use, touch target usability, forced-colors where available, and reflow at mobile width.
 - Verify visible `:focus-visible` rings and that sticky/overlay content does not obscure focused elements or reading content.
+- Check that nested interactive hit targets in every Bento card are independently
+  operable and do not trigger the enclosing link; verify keyboard focus can
+  enter and leave without a focus trap.
 - Confirm error and empty states are understandable without color or animation.
 
 ## Keyboard interaction maps
@@ -72,7 +79,8 @@ Do not expect custom arrow-key handling to intercept keystrokes while focus is i
 
 ## Print verification
 
-- Open print preview for the resume with realistic, verified Sanity experience content.
+- Open print preview for the resume with realistic, verified typed experience
+  and site settings data.
 - Confirm one black-and-white page at readable text size, correct dates/order, no navigation/telemetry/interactive UI, and no clipped or orphaned role content.
 - Verify the print action opens the browser dialog; do not assert that it directly downloads a PDF.
 - If no experience records exist, report the content blocker rather than inventing data or claiming the resume passed.

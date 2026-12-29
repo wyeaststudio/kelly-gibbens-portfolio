@@ -78,6 +78,19 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 - **COMPAT-01 — IF** a target browser lacks or disables an optional CSS/JavaScript capability, **THEN THE SYSTEM SHALL** preserve core content, keyboard operation, navigation, and task completion through the documented fallback without uncaught runtime errors.
 - **COMPAT-02 — WHEN** an optional browser enhancement is enabled, **THE SYSTEM SHALL** apply it only when the capability is supported; the baseline presentation and interaction SHALL remain usable without it.
 
+## Typed content and narrative pairing
+
+- **CONTENT-01 — WHEN** TypeScript checks the content modules, **THE SYSTEM
+  SHALL** reject pattern metadata whose `componentKey` is not one of
+  `combobox`, `state-machine`, `stepper`, or `scroll-overlay`.
+- **CONTENT-02 — WHEN** the production build validates pattern records, **THE
+  SYSTEM SHALL** fail with an actionable error if a required slug/body is
+  missing, a Markdown body has no metadata record, the filename slug differs
+  from the metadata slug, or the component key does not match the slug.
+- **CONTENT-03 — WHEN** a valid pattern route is generated, **THE SYSTEM SHALL**
+  render its typed metadata and Markdown narrative paired by the same validated
+  slug.
+
 ## Keyboard, announcements, and print
 
 - **A11Y-01 — WHEN** a keyboard user presses Tab from the top of a page, **THE SYSTEM SHALL** expose a visible skip link before page controls; **WHEN** activated, it SHALL move navigation to `#main-content`.
@@ -85,7 +98,7 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 - **A11Y-03 — WHEN** a meaningful filter, step, async action, or error state changes, **THE SYSTEM SHALL** announce concise relevant text through `aria-live="polite"` where focus does not already communicate the change.
 - **A11Y-04 — WHILE** telemetry, pointer motion, or scroll position changes, **THE SYSTEM SHALL NOT** emit repeated live-region announcements.
 - **PRINT-01 — WHEN** the print action is invoked, **THE SYSTEM SHALL** open the browser print/save-to-PDF dialog; it SHALL NOT claim a direct download.
-- **PRINT-02 — WHEN** print preview is generated from verified experience data, **THE SYSTEM SHALL** render a readable black-and-white resume on one page, omit navigation/telemetry/interactive UI, and retain accurate organizations, roles, dates, and bullets.
+- **PRINT-02 — WHEN** print preview is generated, **THE SYSTEM SHALL** use the same verified typed `experience` and `siteSettings` data as the on-screen timeline and render a readable black-and-white resume on one page, omit navigation/telemetry/interactive UI, and retain accurate organizations, roles, dates, and bullets.
 - **PRINT-03 — IF** the verified resume content cannot fit one page at readable size, **THEN THE SYSTEM SHALL** report the fit failure for design/content adjustment rather than shrinking text to unreadability or dropping experience silently.
 
 ## Verification record
