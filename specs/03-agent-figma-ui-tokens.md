@@ -6,12 +6,12 @@
 
 Inspect the selected Figma Design System and map its verified variables into semantic CSS custom properties and Tailwind v4 theme variables. Own typography, color, spacing, hairline borders, focus-ring tokens, Light/Dark tokens, and print styling.
 
-**Do not build or edit application UI components, route markup, CMS schemas, or interaction logic.** Do not generate substitute Figma values when the selected file or library is missing.
+**Do not build or edit application UI components, route markup, content contracts, or interaction logic.** Do not generate substitute Figma values when the selected file or library is missing.
 
 ## Required preflight
 
 1. Read `package.json` and `package-lock.json` before editing. Currently observed: Tailwind CSS `4.3.3`, `@tailwindcss/turbopack` `4.3.3`, Next.js `16.5.3`, and React `19.3.1`.
-2. Verify current official docs for Next.js App Router, Tailwind CSS, Sanity, and the View Transitions API, then verify the exact Tailwind theme syntax for the installed version.
+2. Verify current official docs for Next.js App Router, Tailwind CSS, build-time content loading, and the View Transitions API, then verify the exact Tailwind theme syntax for the installed version.
 3. Do not install any third-party dependency not listed by this spec. This task requires no new package. Stop and ask before proposing one.
 
 ## Figma MCP grounding
@@ -43,7 +43,7 @@ Do not edit `app/layout.tsx` or component markup. Coordinate any required root-l
 
 ### Print styling
 
-- In `styles/print.css`, provide a dedicated `@media print` treatment for a clean, black-and-white, single-page resume sourced from the Sanity experience data (content is integrated by another agent).
+- In `styles/print.css`, provide a dedicated `@media print` treatment for a clean, black-and-white, single-page resume sourced from the typed `experience` and `siteSettings` data (content is integrated by another agent).
 - Use print page margins, legible type, no decorative backgrounds or interactive controls, and sensible break avoidance. Do not shrink text to force one page.
 - Coordinate a stable `.resume-print`/screen-only contract with the integration owner; do not create or fabricate experience content.
 - Preserve `window.print()` as the browser print/save-to-PDF action; do not claim a PDF is generated or downloaded automatically.

@@ -19,17 +19,21 @@ Handle predictable friction with calm, intentional UI. Failure states should pre
 
 - Use the required Client Component boundary and reset contract for the installed Next.js version; verify current App Router error-boundary docs first.
 - Keep the message calm and direct, for example: **“That didn’t load. Try again.”** Provide a clearly named retry button wired to the framework reset action.
-- Keep stack traces, raw exception text, secrets, and Sanity payloads out of the UI. Log only safe diagnostic context on the server as appropriate.
+- Keep stack traces, raw exception text, and private filesystem details out of
+  the UI. Log only safe diagnostic context on the server as appropriate.
 - A failed retry remains an error, not a success-shaped placeholder.
 
-## Sanity fetch states
+## Local content states
 
-- **Missing pattern document:** call the route not-found mechanism. Do not substitute a different pattern, invented summary, or fabricated demo metadata.
-- **Sanity unavailable for an uncached request:** show a stable, human error state and a retry path only where the current route boundary permits it. Do not silently convert an upstream failure to an empty successful result.
-- **Stale cached public content:** serve only according to the configured Next.js cache profile and documented ISR behavior. Do not claim webhook revalidation is immediate unless the selected profile and test prove it.
+- **Missing pattern file or unknown slug:** fail build validation for a missing
+  required record; for an unknown route slug, call the route not-found
+  mechanism. Do not substitute another pattern or fabricated metadata.
+- **Invalid structured data or Markdown pairing:** fail the build with the
+  record and path/key context. Do not silently convert invalid content to an
+  empty successful result.
 - **No experience/skills records:** distinguish a valid empty dataset from a request failure. Use concise copy and omit nonexistent entries; never synthesize roles, dates, or skills.
-- Preserve static identity and verified site copy when optional site settings are missing. Do not fabricate Sanity content to make a layout look full.
-- Keep revalidation failures explicit and private; never expose the shared secret or webhook signature.
+- Preserve verified site copy when optional values are empty. Do not fabricate
+  content to make a layout look full.
 
 ## Input and device edge states
 
@@ -58,7 +62,7 @@ Handle predictable friction with calm, intentional UI. Failure states should pre
 Do not add infrastructure or UI for:
 
 - Offline-first caching, service workers, or background sync.
-- User accounts, permissions, or a CMS editing interface.
+- User accounts, permissions, or a content editing interface.
 - Arbitrary retry queues, client-side circuit breakers, or synthetic demo backends.
 - Localization or language switching.
 - Complex browser-specific animation shims or a bespoke physics engine.

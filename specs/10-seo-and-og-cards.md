@@ -74,17 +74,19 @@ featured answers, or inclusion in any engine.
 
 ## Metadata conventions
 
-- Root metadata lives in `app/layout.tsx` or `app/page.tsx` as appropriate.
-  Pattern metadata is generated server-side from the published pattern record in
-  `app/patterns/[slug]/page.tsx`.
+- Root metadata lives in `app/layout.tsx` or `app/page.tsx` as appropriate and
+  reads verified values from `content/data/siteSettings.ts`. Pattern metadata
+  is generated server-side from the typed pattern record paired to the
+  narrative in `app/patterns/[slug]/page.tsx`.
 - Set a canonical `metadataBase` of `https://kelly.gibbens.me`; use absolute
   canonical URLs on published pages. Pattern titles/descriptions must be unique,
   concise, and derived from approved content.
 - Use `title`, `description`, canonical, Open Graph title/description/url/image,
   and Twitter/X card metadata through the current Next.js Metadata API. Do not
   hard-code stale duplicate values in multiple layers.
-- Do not index unpublished drafts or preview-only content. Not-found patterns
-  must not emit success-shaped title/description data.
+- Generate pattern metadata only for validated records included in the typed
+  public pattern collection. Not-found patterns must not emit success-shaped
+  title/description data.
 - Avoid keyword stuffing. Use the real name, role, and accurate pattern subject
   naturally.
 
@@ -102,25 +104,25 @@ Render one site-wide `Person` JSON-LD object with only verified public data:
 Do not infer `worksFor`, credentials, education, address, award, or employer
 relationships. Keep current and former organizations in the rendered experience
 content only where approved; do not imply they are current employers. Serialize
-structured data safely; do not inject raw Portable Text or untrusted CMS strings
+structured data safely; do not inject untrusted Markdown or content strings
 into executable markup.
 
 ## Sitemap and robots
 
 ### `app/sitemap.ts`
 
-- Return the canonical root URL and only published, indexable `/patterns/[slug]`
-  URLs.
-- Derive pattern paths from the same validated published-slug source as the
-  route. Do not include drafts, empty slugs, `/api/revalidate`, or secondary
-  external sites.
+- Return the canonical root URL and only validated, approved
+  `/patterns/[slug]` URLs.
+- Derive pattern paths from the same validated typed pattern metadata as the
+  route.
+  Do not include empty slugs or secondary external sites.
 - Set `lastModified` only from trustworthy publication/update data. Do not
   synthesize future or fabricated dates.
 - Ensure generated URLs are absolute and use the production canonical domain.
 
 ### `app/robots.ts`
 
-- Allow public portfolio and published pattern routes.
+- Allow public portfolio and validated pattern routes.
 - Disallow `/api/` to limit crawling. `robots.txt` is not access control and
   does not guarantee that a URL is excluded from an index.
 - Protect private routes with access control. For publicly reachable preview

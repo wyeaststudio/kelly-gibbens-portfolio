@@ -6,12 +6,12 @@
 
 Build `BentoCard.tsx` and four self-contained, inspectable B2B sandboxes under `components/patterns/`. Deliver realistic high-density interactions that remain usable with keyboard, screen reader, touch, reduced motion, and no animation support.
 
-**Do not edit Sanity schemas/client/webhook, `styles/globals.css`, print CSS, hero components, or the `/patterns/[slug]` route page.** Provide the route owner with the transition-name contract; do not create a duplicate route implementation.
+**Do not edit local content contracts/loaders, `styles/globals.css`, print CSS, hero components, or the `/patterns/[slug]` route page.** Provide the route owner with the transition-name contract; do not create a duplicate route implementation.
 
 ## Required preflight
 
 1. Read `package.json` and `package-lock.json` for exact installed versions before writing code. Current snapshot: Next `16.5.3`, React `19.3.1`, Tailwind `4.3.3`.
-2. Verify current official docs for Next.js App Router, Tailwind CSS, Sanity, and the View Transitions API. Verify the current Next/React route-transition API and browser support against these exact versions before implementation.
+2. Verify current official docs for Next.js App Router, Tailwind CSS, local content loading, and the View Transitions API. Verify the current Next/React route-transition API and browser support against these exact versions before implementation.
 3. Do not install any third-party dependency not listed in this spec. No new package is authorized; stop and ask before adding one.
 
 ## Files in scope
@@ -34,6 +34,10 @@ Build `BentoCard.tsx` and four self-contained, inspectable B2B sandboxes under `
 ## Bento cards and route transition contract
 
 - Each card has a concise title, problem statement, demo, and real link to its canonical `/patterns/[slug]` route.
+- Nested controls inside a card must have independent, usable hit targets.
+  Activating a child control must not unexpectedly activate the surrounding
+  route link. Check pointer, touch, and keyboard behavior, and ensure the card
+  does not create a focus trap.
 - Use a stable unique shared-element name for each card/stage pair. Keep the card anchor and destination stage names identical, unique per simultaneously rendered element, and deterministic from the pattern slug.
 - Preserve normal Next `<Link>` navigation/fallback. Do not replace links with a custom history implementation or assume browser animation support.
 - Before selecting the exact mechanism, verify Next.js 16.5.3/React 19.3.1 documentation for App Router View Transitions (`<ViewTransition>` if appropriate) and the native CSS/Browser View Transitions API. The requested visual contract is a matching `view-transition-name`; use a supported mechanism, not an outdated experimental flag.
@@ -71,6 +75,8 @@ Build `BentoCard.tsx` and four self-contained, inspectable B2B sandboxes under `
 ## Acceptance criteria
 
 - [ ] Four cards are individually labeled and link to their approved route slugs.
+- [ ] Nested interactive controls have independent hit targets and do not
+      trigger the card link; focus can enter and leave each card without a trap.
 - [ ] Combobox keyboard flows, pills, density mode, empty results, and announcement behavior pass manual keyboard/screen-reader checks.
 - [ ] Tactile state covers instant/pending/delayed/error/retry, prevents duplicate activation, and reports busy status.
 - [ ] Stepper keyboard directions, completed-node navigation, focus outcome, accessible state, and reduced motion are verified.

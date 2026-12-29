@@ -20,8 +20,9 @@ collaborators.
 - Demonstrate how thoughtful UX and performance improve dense B2B workflows.
 - Keep the portfolio itself fast, legible, keyboard-operable, and inspectable in
   the public Next.js codebase.
-- Treat Sanity as a content source, not a runtime for interactive component
-  logic.
+- Use typed TypeScript objects in `content/data/` as the source of truth for
+  structured site settings, skills, patterns, and experience. Keep only the
+  long-form pattern teardown narratives in `content/patterns/*.md`.
 - Support SEO, GEO, and AEO with accurate metadata, crawlable semantic content,
   and verified structured data. Follow
   [`specs/10-seo-and-og-cards.md`](specs/10-seo-and-og-cards.md); do not promise
@@ -29,10 +30,11 @@ collaborators.
 
 ### Experience to represent
 
-Present 10+ years of front-end enterprise experience and the organizations Nike,
-Driveway.com, CloudBolt Software, NWEA, VML, and Redfuse. Confirm titles, dates,
-role descriptions, and approved project details before publishing; do not imply
-an employment relationship, outcome, or metric that has not been verified.
+Represent the requested experience records Wy'east Digital Studio, Nike,
+Driveway.com/Lithia, Cloubolt, NWEA, VML, and Red Fuse. Confirm canonical
+organization names, titles, dates, role descriptions, and approved project
+details before publishing; do not imply an employment relationship, outcome,
+or metric that has not been verified.
 
 `indexoblique.studio` (creative coding lab) and `wyeast.studio` (solo freelance
 consultancy) are secondary destinations. Link to them only in the footer, with
@@ -46,13 +48,15 @@ restrained visual emphasis.
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/`                | Single-page portfolio: telemetry HUD and CMYK hero, an About section, 2×2 playable B2B Bento Grid, filterable career timeline, competencies matrix, and minimal footer. |
 | `/patterns/[slug]` | Full-screen teardown of one pattern, including a live interactive stage and implementation/design rationale.                                          |
-| `/api/revalidate`  | POST-only Sanity webhook endpoint that validates a shared secret and revalidates affected content through Next.js ISR.                                |
 
-Use the App Router. Prefer React Server Components for page shells, content
-fetching, and static display. Add `'use client'` only to the smallest
-interactive leaves that need browser APIs, local state, event handlers, or focus
-management. Keep interactive logic in version-controlled Next.js components;
-Sanity holds copy and metadata only.
+Use the App Router. Prefer React Server Components for page shells, typed
+build-time content loading, and static display. Add `'use client'` only to
+the smallest interactive leaves that need browser APIs, local state, event
+handlers, or focus management. Keep interactive logic in version-controlled
+Next.js components.
+Load typed records from `content/data/` and pair pattern narratives from
+`content/patterns/` through `lib/content/`; do not fetch content from a remote
+service at runtime.
 
 ### Home page composition
 
@@ -220,13 +224,14 @@ targets.
 
 - Start with a full-screen live stage for the selected pattern and a visible
   controls toolbar (reset, density/latency or other relevant demo options).
-- Follow with a two-column reading layout: **65% Portable Text/code blocks** and
+- Follow with a two-column reading layout: **65% Markdown/code examples** and
   **35% sticky “Spec & Trade-Offs” card** at desktop sizes. Stack columns at
   narrower widths; the sticky card must not obscure content or focus.
 - Include a keyboard and accessibility shortcuts table that documents actual
   behavior, not aspirational behavior.
-- Render Portable Text and code blocks from validated Sanity content. Treat
-  authored content as data; never execute code supplied by CMS content.
+- Render the approved Markdown body and code examples from validated local
+  content. Treat authored content as data; never execute code from a Markdown
+  body.
 - Include a clear route title, return-to-home link, descriptive metadata, and a
   useful not-found state for an unknown slug.
 - Preserve the Bento-to-stage View Transition when supported, with standard
@@ -237,18 +242,20 @@ targets.
 #### Career Pedigree Timeline
 
 - Show the verified experience and organizations listed in the product goals
-  with role, dates, and concise impact/discipline copy from Sanity.
+  with role, dates, and concise impact/discipline copy from
+  `content/data/experience.ts`.
 - Provide filter pills: **All**, **Interaction & Micro-UX**, **Systems & A11y**,
   **Architecture**. Selected state must be programmatically exposed, keyboard
   operable, and understandable without color.
 - Keep a useful chronological/default view when filtering is unused; announce
   result changes politely without moving focus.
 - Include a **Download PDF** trigger that opens the browser print dialog. The
-  printable output is generated from the same Sanity experience data.
+  printable output is generated from the same validated typed experience data.
 
 #### Core Competencies Matrix
 
-- Render a three-column skills matrix from `skillGroup` content. Collapse
+- Render a three-column skills matrix from the grouped records in
+  `content/data/skillGroups.ts`. Collapse
   responsively to one column on small screens.
 - Keep labels and descriptions available to assistive technology. Do not use
   visual meters or percentages as unsupported claims of proficiency.
@@ -298,8 +305,9 @@ targets.
 ### Print engine
 
 - Implement a dedicated `styles/print.css` imported by the application.
-- Print a clean, single-page, black-and-white resume using the same Sanity
-  experience data as the timeline. Use readable print typography, compact
+- Print a clean, single-page, black-and-white resume using the same validated
+  typed `experience` and `siteSettings` data as the timeline. Use readable
+  print typography, compact
   verified role/date/description entries, and no decorative backgrounds,
   interactive controls, telemetry, or navigation.
 - Use `@media print` to set page margins, hide non-resume UI, preserve text
@@ -310,145 +318,38 @@ targets.
   user knows it opens the print/save-to-PDF dialog. Do not claim a PDF file is
   downloaded automatically.
 
-## 3. Sanity.io backend specification
+## 3. Hybrid structured-data and Markdown specification
 
-### Content boundary
+Typed TypeScript object modules under `content/data/` are the single source of
+truth for structured site settings, skill groups, experience, and pattern
+metadata. `content/patterns/*.md` contains only the long-form teardown body for
+the matching pattern. Contracts and validation rules are defined in
+[`02 — Hybrid Content Data`](specs/02-agent-hybrid-content.md).
 
-Sanity stores **copy and metadata only**. All interactive components, state
-machines, layout logic, and demo data behavior live in Next.js and remain
-inspectable on GitHub. Use draft/preview capabilities only if explicitly
-implemented; public pages should consume published, validated content.
+Required structured modules:
 
-### Document schemas
+- `content/data/siteSettings.ts`: approved site/hero values, public links, and
+  confirmed availability wording.
+- `content/data/skillGroups.ts`: ordered, verified skill groups.
+- `content/data/experience.ts`: Wy'east Digital Studio, Nike,
+  Driveway.com/Lithia, Cloubolt, NWEA, VML, and Red Fuse. Omit KDG Online.
+- `content/data/patterns.ts`: one typed metadata record per slug, including
+  `slug`, `category`, `order`, `eyebrow`, `shortSummary`, `interactionPrompt`,
+  `tags`, `provenance` (`'original' | 'recreation'`), `specAndTradeoffs`,
+  `accessibilityNotes`, and `componentKey`.
 
-#### `siteSettings` — singleton
+The component key is restricted to `combobox`, `state-machine`, `stepper`, or
+`scroll-overlay` and must match its metadata slug. The loader pairs each record
+with exactly one `content/patterns/<slug>.md` body. Type checks reject invalid
+object shapes/registry keys; build-time validation fails on duplicate or
+missing slugs, orphaned/missing Markdown, or mismatched filenames/keys. Keep
+unverified dates, names, and details marked `[TODO]`; do not publish unresolved
+required placeholders.
 
-- `title` — site name/title.
-- `description` — default SEO description.
-- `heroEyebrow`, `heroTitle`, `heroSummary` — approved hero copy.
-- `contactEmail` — optional public contact address.
-- `socialLinks` — explicitly approved public profiles.
-- `ogImage` — optional Open Graph image.
-
-Enforce one published `siteSettings` document operationally or expose a
-singleton editor entry. Do not put secrets in Sanity.
-
-#### `pattern` — collection
-
-- `title`, `slug` (unique), `summary`.
-- `category` — one of Interaction & Micro-UX, Systems & A11y, Architecture.
-- `order` — numeric display order.
-- `demoKey` — validated identifier mapped to a Next.js-owned component; never a
-  module path or executable content.
-- `portableText` — authored explanation with safe text, links, and supported
-  block types.
-- `codeBlocks` — optional language, caption, and code text; render as escaped
-  text.
-- `specAndTradeoffs` — structured fields for constraints, decisions, trade-offs,
-  and outcome.
-- `keyboardShortcuts` — structured keys and descriptions reflecting the
-  implementation.
-- `seoTitle`, `seoDescription` — optional route metadata.
-- `publishedAt` — optional publication timestamp.
-
-#### `experience` — collection
-
-- `organization`, `role`, `startDate`, `endDate` (nullable for current roles).
-- `summary` and `impactBullets` — verified, approved copy.
-- `categories` — one or more supported timeline filters.
-- `order` — explicit display/print order.
-- Optional organization mark only when rights and usage are approved.
-
-#### `skillGroup` — collection
-
-- `title`, `order`, `skills` (labels and optional short descriptions).
-- Optional `category` for grouping. Avoid numeric ratings unless independently
-  substantiated and intentionally approved.
-
-### GROQ starter query
-
-```groq
-*[_type == "siteSettings"][0]{
-  title,
-  description,
-  heroEyebrow,
-  heroTitle,
-  heroSummary,
-  contactEmail,
-  socialLinks,
-  ogImage
-}
-```
-
-```groq
-*[_type == "experience"] | order(order asc, startDate desc) {
-  organization,
-  role,
-  startDate,
-  endDate,
-  summary,
-  impactBullets,
-  categories
-}
-```
-
-```groq
-*[_type == "pattern" && slug.current == $slug][0] {
-  title,
-  "slug": slug.current,
-  summary,
-  category,
-  demoKey,
-  portableText,
-  codeBlocks,
-  specAndTradeoffs,
-  keyboardShortcuts,
-  seoTitle,
-  seoDescription
-}
-```
-
-Use typed query results and validate `demoKey` against a static Next.js
-registry. Avoid exposing a Sanity write token to the browser.
-
-### Vercel ISR webhook
-
-- Configure a Vercel environment variable named `SANITY_REVALIDATE_SECRET` and
-  configure the matching secret in the Sanity webhook. Keep it out of source
-  control, client bundles, logs, and error responses.
-- Create `/api/revalidate` as a Next.js App Router Route Handler accepting
-  `POST` only. Reject missing/invalid authentication with `401`/`403`, malformed
-  JSON with `400`, and unsupported methods with `405`.
-- Authenticate using a constant-time comparison where practical. Require HTTPS
-  at the deployment boundary and validate webhook payload shape before using it.
-- Map the document type and slug to a small allowlist of cache tags (for example
-  `site-settings`, `experience`, `patterns`, and a pattern-specific tag). Never
-  accept arbitrary tags/paths directly from an untrusted payload.
-- Call `revalidateTag` for impacted content (using the cache profile appropriate
-  to the installed Next.js version, such as `"max"` where supported). Revalidate
-  shared experience/settings tags when relevant and both collection and
-  slug-specific tags for a changed pattern.
-- Respond with a small success JSON body only after revalidation is requested.
-  Return explicit non-success responses on invalid payloads or unexpected
-  failures; do not return success-shaped fallbacks.
-- In Sanity, trigger the webhook for relevant create/update/delete publish
-  events, send only necessary fields, and test the complete publish → webhook →
-  updated page flow on a non-production deployment.
-
-Example environment variable names:
-
-```dotenv
-SANITY_PROJECT_ID=
-SANITY_DATASET=production
-SANITY_API_VERSION=2025-02-19
-SANITY_REVALIDATE_SECRET=
-NEXT_PUBLIC_SITE_URL=https://kelly.gibbens.me
-```
-
-Keep secrets server-only (no `NEXT_PUBLIC_` prefix). Add any Sanity read token
-only if the chosen dataset/access model requires it; use the least-privileged
-token and keep it server-side. Use a stable, supported API version and update it
-deliberately.
+The timeline and `@media print` resume use the same validated typed
+`experience` and `siteSettings` data. Markdown edits and TypeScript data edits
+take effect after a successful build and deployment. Content is loaded only
+from local source files; no runtime content fetch or revalidation is used.
 
 ## 4. Figma Design Prompts (Figma MCP Build)
 
@@ -481,13 +382,13 @@ Design a responsive 2×2 “Playable B2B Patterns” grid for Kelly Gibbens’s 
 ### Prompt 4 — Full-Screen `/patterns/[slug]` Teardown Route
 
 ```text
-Design the full-screen pattern teardown template for /patterns/[slug], consistent with the attached Figma Design System and the portfolio’s editorial B2B visual language. At the top, include a clear back link, pattern title/category, and a live interactive demo stage with a compact labeled controls toolbar. Below it, create a desktop two-column reading layout: 65% Portable Text and code examples on the left, 35% sticky “Spec & Trade-Offs” card on the right, including a keyboard and accessibility shortcuts table. Stack these columns on mobile with no obscuring sticky content. Show a link/navigation fallback and annotate the intended native shared-element View Transition between a Bento card and the demo stage; content must remain understandable with motion disabled. Include focus-visible, light/dark, reduced-motion, long-code, narrow viewport, and screen-reader structure annotations. Prioritize readable measure, clear hierarchy, WCAG AA contrast, and practical code legibility.
+Design the full-screen pattern teardown template for /patterns/[slug], consistent with the attached Figma Design System and the portfolio’s editorial B2B visual language. At the top, include a clear back link, pattern title/category, and a live interactive demo stage with a compact labeled controls toolbar. Below it, create a desktop two-column reading layout: 65% validated Markdown and code examples on the left, 35% sticky “Spec & Trade-Offs” card on the right, including a keyboard and accessibility shortcuts table. Stack these columns on mobile with no obscuring sticky content. Show a link/navigation fallback and annotate the intended native shared-element View Transition between a Bento card and the demo stage; content must remain understandable with motion disabled. Include focus-visible, light/dark, reduced-motion, long-code, narrow viewport, and screen-reader structure annotations. Prioritize readable measure, clear hierarchy, WCAG AA contrast, and practical code legibility.
 ```
 
 ### Prompt 5 — Experience Timeline & Footer
 
 ```text
-Design the career timeline, three-column competencies matrix, and minimal footer for Kelly Gibbens’s portfolio using the attached Figma Design System. Timeline content represents 10+ years of front-end enterprise experience and organizations Nike, Driveway.com, CloudBolt Software, NWEA, VML, and Redfuse; leave role/date details as clearly editable content placeholders rather than inventing facts. Include keyboard-accessible filter pills: All, Interaction & Micro-UX, Systems & A11y, Architecture, plus a clearly labeled Download PDF / print action. Make the timeline scannable with verified role, organization, dates, and concise impact copy. Create a three-column skills matrix that collapses on narrow screens and uses no unsupported proficiency meters. Keep the footer minimal; show indexoblique.studio (creative coding lab) and wyeast.studio (solo freelance consultancy) only as quiet secondary links there. Include desktop/mobile, empty/filter-result, focus-visible, dark/light, and print-oriented annotations with WCAG AA contrast.
+Design the career timeline, three-column competencies matrix, and minimal footer for Kelly Gibbens’s portfolio using the attached Figma Design System. Timeline records are Wy'east Digital Studio, Nike, Driveway.com/Lithia, Cloubolt, NWEA, VML, and Red Fuse; leave role/date details as clearly editable content placeholders rather than inventing facts, and confirm the canonical spellings noted in the local content contract. Include keyboard-accessible filter pills: All, Interaction & Micro-UX, Systems & A11y, Architecture, plus a clearly labeled Download PDF / print action. Make the timeline scannable with verified role, organization, dates, and concise impact copy. Create a three-column skills matrix that collapses on narrow screens and uses no unsupported proficiency meters. Keep the footer minimal; show indexoblique.studio (creative coding lab) and wyeast.studio (solo freelance consultancy) only as quiet secondary links there. Include desktop/mobile, empty/filter-result, focus-visible, dark/light, and print-oriented annotations with WCAG AA contrast.
 ```
 
 ## 5. Dev environment & project structure
@@ -497,9 +398,6 @@ Design the career timeline, three-column competencies matrix, and minimal footer
 ```text
 .
 ├── app/
-│   ├── api/
-│   │   └── revalidate/
-│   │       └── route.ts
 │   ├── patterns/
 │   │   └── [slug]/
 │   │       └── page.tsx
@@ -522,18 +420,22 @@ Design the career timeline, three-column competencies matrix, and minimal footer
 │   │   ├── Footer.tsx
 │   │   └── SkipLink.tsx
 │   └── ui/
-├── sanity/
-│   ├── lib/
-│   │   ├── client.ts
-│   │   ├── queries.ts
-│   │   └── tags.ts
-│   ├── schemaTypes/
-│   │   ├── experience.ts
-│   │   ├── pattern.ts
+├── content/
+│   ├── data/
 │   │   ├── siteSettings.ts
-│   │   ├── skillGroup.ts
-│   │   └── index.ts
-│   └── types.ts
+│   │   ├── skillGroups.ts
+│   │   ├── experience.ts
+│   │   └── patterns.ts
+│   └── patterns/
+│       ├── combobox.md
+│       ├── state-machine.md
+│       ├── stepper.md
+│       └── scroll-overlay.md
+├── lib/
+│   └── content/
+│       ├── types.ts
+│       ├── loader.ts
+│       └── queries.ts
 ├── styles/
 │   └── print.css
 ├── public/
@@ -543,25 +445,23 @@ Design the career timeline, three-column competencies matrix, and minimal footer
 ```
 
 This is a recommended organization, not a requirement to create empty folders.
-Keep client components at the smallest leaf practical. Keep Sanity queries and
-server-only credentials out of client modules.
+Keep client components at the smallest leaf practical. Load structured records
+from `content/data/` and Markdown bodies from `content/patterns/` through
+server-side/build-time modules in `lib/content/`.
 
 ### Environment
 
-Create `.env.local` for local-only values and commit an `.env.example`
-containing names and safe placeholders only. Required baseline:
+No content-specific environment variables are required. If the canonical
+metadata URL is configured through the environment, keep only the site-origin
+setting and safe placeholder in `.env.example`; do not introduce content
+credentials or webhook secrets.
 
 ```dotenv
-SANITY_PROJECT_ID=
-SANITY_DATASET=production
-SANITY_API_VERSION=2025-02-19
-SANITY_REVALIDATE_SECRET=
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-If a Sanity read token is necessary, use a server-only variable such as
-`SANITY_API_READ_TOKEN`; do not expose it with `NEXT_PUBLIC_`. Use the
-production site URL in Vercel and local URL for development. Never commit
+Set the production site URL in the deployment environment and the local URL
+for development only if the metadata implementation needs it. Never commit
 `.env.local` or actual credentials.
 
 ### Recommended VS Code extensions
@@ -570,7 +470,6 @@ production site URL in Vercel and local URL for development. Never commit
 - **Prettier – Code formatter** — consistent formatting, aligned with repository
   configuration.
 - **Tailwind CSS IntelliSense** — utility completion and class diagnostics.
-- **Sanity.io** — optional schema/content authoring support.
 - **Playwright Test for VS Code** — optional browser-test discovery and
   execution.
 
@@ -599,14 +498,20 @@ with project settings.
 ### Pre-deploy quality gate
 
 - [ ] `next build` and TypeScript checks pass; lint and formatting checks pass.
-- [ ] Production routes render with real published Sanity content and useful
-      empty/not-found states.
+- [ ] Production routes render from typed data and paired Markdown bodies with
+      useful not-found states.
+- [ ] Typecheck/build fail on invalid structured types or component keys,
+      missing/duplicate slugs, missing/orphaned Markdown bodies, filename/slug
+      mismatch, invalid provenance, and unresolved required `[TODO]` values.
 - [ ] Home page has exactly one `<h1>`, a skip link, semantic landmarks,
       descriptive metadata, and a valid canonical URL.
 - [ ] All interactions work using keyboard alone, including combobox, filters,
       density/latency controls, stepper, demo reset, and print.
 - [ ] Focus is visible and never obscured; status/result messages use
       `aria-live="polite"` only when useful.
+- [ ] Nested interactive controls inside Bento cards have independent,
+      reachable hit targets; activating a child control does not unexpectedly
+      activate the card link, and no card interaction creates a focus trap.
 - [ ] Light/dark schemes, WCAG 2.1 AA contrast, 200%/400% zoom, and narrow
       viewport reflow are checked.
 - [ ] `prefers-reduced-motion` disables nonessential motion; no interaction
@@ -614,15 +519,16 @@ with project settings.
 - [ ] No client-side React state updates occur on pointer animation frames;
       observer/visibility listeners are cleaned up.
 - [ ] Print preview is a readable, single-page black-and-white resume derived
-      from the same experience data.
+      from the same typed `experience` and `siteSettings` data as the timeline.
 - [ ] The operator completes the owner-led UX walkthrough in
       `specs/06-agent-qa-accessibility.md` on the final release candidate,
       records task outcomes and finding dispositions, and makes the launch
       decision before go-live.
-- [ ] Sanity webhook rejects invalid/malformed requests, revalidates only
-      allowlisted tags, and updates the deployed page after a publish event.
-- [ ] Secret values are absent from source, client bundles, logs, and committed
-      environment files.
+- [ ] A typed-data or Markdown narrative change appears after a successful
+      deployment; no
+      remote content service, webhook, or on-demand revalidation is required.
+- [ ] No content-service credentials or webhook secrets are present in source,
+      client bundles, logs, or committed environment files.
 - [ ] Lighthouse target is **100/100** in Performance, Accessibility, Best
       Practices, and SEO for the agreed test conditions. Treat scores as a
       release target to measure on production-like builds—not a guarantee—and
