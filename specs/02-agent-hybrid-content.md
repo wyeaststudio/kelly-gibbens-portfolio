@@ -207,8 +207,10 @@ specifications, outcomes, or accessibility behavior.
 - [ ] Missing/duplicate slugs, missing/orphaned Markdown bodies, mismatched
       filename/slug keys, mismatched component keys, invalid provenance, and
       unresolved required `[TODO]` values fail the production build.
-- [ ] Pattern routes, Bento cards, timeline, and print resume use the same
-      validated typed content layer.
+- [ ] The validated typed content layer exposes data for pattern routes, Bento
+      cards, timeline, and print resume; consumer integration is verified in
+      the owning UI and route-integration phases, not required to complete
+      this content-contract phase.
 - [ ] No runtime content fetch, service credentials, webhook, content API, or
       ISR invalidation remains.
 - [ ] The implementation uses only approved dependencies and preserves
