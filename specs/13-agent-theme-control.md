@@ -9,6 +9,9 @@ Add a global, accessible **System / Light / Dark** selector to the site header.
 System is the default and follows the operating-system color preference. An
 explicit Light or Dark selection applies immediately and lasts only for the
 current browser session, including reloads. A new session starts in System mode.
+Present the choices as icons in Light / System / Dark order in a liquid-glass
+control, with no visible text label. Retain accessible names for the control
+and each choice.
 
 Implement only the theme control and its connection to the existing semantic
 theme tokens. Do not redesign the header, invent colors, or modify unrelated
