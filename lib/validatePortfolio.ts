@@ -262,6 +262,30 @@ export function validatePortfolio(
     assertNoUnresolvedPlaceholders('experience', experience);
     assertNoUnresolvedPlaceholders('earlierExperience', earlierExperience);
     assertNoUnresolvedPlaceholders('pattern metadata', patterns);
+    for (const pattern of patterns) {
+      const requiredText = [
+        pattern.title,
+        pattern.shortSummary,
+        pattern.interactionPrompt,
+      ];
+      const requiredLists = [
+        pattern.tags,
+        pattern.specAndTradeoffs.constraints,
+        pattern.specAndTradeoffs.decisions,
+        pattern.specAndTradeoffs.tradeoffs,
+        pattern.accessibilityNotes,
+      ];
+      if (
+        requiredText.some((value) => !value.trim()) ||
+        requiredLists.some(
+          (items) => items.length === 0 || items.some((item) => !item.trim()),
+        )
+      ) {
+        throw new Error(
+          `Pattern "${pattern.slug}" has missing required launch content.`,
+        );
+      }
+    }
     assertNoUnresolvedPlaceholders('review replay fixtures', reviewReplayFixtures);
   }
 
