@@ -62,10 +62,10 @@ with plausible-sounding content.
   `prefers-reduced-motion` support.
 - Lighthouse 100/100 across Performance, Accessibility, Best Practices, and SEO
   is a release target to measure, not a score to claim without evidence.
-- Typed TypeScript objects in `content/data/` are the source of truth for
-  structured site and portfolio data; `content/patterns/*.md` holds only
-  long-form teardown narratives. Interactive sandboxes remain in the
-  version-controlled Next.js components.
+- Typed exports in `content/data/portfolio.ts` are the source of truth for
+  structured site and portfolio data; `content/patterns/*.md` holds long-form
+  teardown narratives. Interactive sandboxes remain in the version-controlled
+  Next.js components.
 
 ## Architecture and code clarity
 

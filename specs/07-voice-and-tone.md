@@ -162,6 +162,10 @@ the placeholder into a published claim.
 - No throat-clearing, inflated claim, or abstract mission statement.
 - Use the dual positioning—Design Engineer and Creative Technologist—without
   making either feel like a side note.
+- Approved headline: **Design Engineer & Creative Technologist**.
+- Approved supporting line: **I design and build digital products, from UX
+  architecture through production front-end code.**
+- Omit the hero eyebrow.
 
 ### About section
 
@@ -190,6 +194,21 @@ the placeholder into a published claim.
   Include the keyboard affordance in the copy when it helps.
 - Keep button labels short and explicit: “Try again,” “Next step,” or “Clear
   filters,” not “Experience the magic.”
+- Approved titles and prompts for the planned demos:
+  - **Multi-filter combobox:** Filter a table with multiple selections.
+  - **Tactile state machine:** Switch between instant, delayed, and error states.
+  - **Directional stepper:** Move between steps and revisit completed ones.
+  - **AI review sandbox:** Review a sample interface, then apply or undo fixes.
+- These are original implementations; the combobox is inspired by products Kelly
+  previously worked on. Verify that each implementation matches its prompt
+  before publishing.
+
+### Skills
+
+- **Design systems & prototyping:** Design systems and tokens, accessibility,
+  AI-assisted prototyping.
+- **Front-end engineering:** Front-end architecture, React, TypeScript,
+  Next.js.
 
 ### `/patterns/[slug]` technical teardowns
 

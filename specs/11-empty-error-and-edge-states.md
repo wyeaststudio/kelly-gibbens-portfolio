@@ -39,7 +39,9 @@ Handle predictable friction with calm, intentional UI. Failure states should pre
 
 ### Touch and coarse pointer
 
-- For `@media (pointer: coarse)` or an equivalent capability check, render `CmykPlates` as a stable static composition; do not require touch-drag parallax.
+- For `@media (pointer: coarse)` or an equivalent capability check, render
+  `CmykPlates` as a stable static composition; disable pointer and spring plate
+  motion without removing scroll behavior or content under reduced motion.
 - Do not leave an essential action available only on `:hover`. Use focus/selected/active states that work on touch and keyboard. Apply hover-only decoration only inside a verified hover-capable/fine-pointer media query.
 - Keep interactive targets usable at mobile widths. Touch does not trigger hidden hover menus or sticky states that cannot be dismissed.
 
@@ -53,8 +55,10 @@ Handle predictable friction with calm, intentional UI. Failure states should pre
 
 ### Bento layout and state resilience
 
-- Each sandbox must remain understandable when data is empty, no filters match, an async action errors, a step is unavailable, or `IntersectionObserver` is absent.
-- `ScrollDataOverlay` reserves/overlays its action bar so expanded/collapsed states do not create CLS. If the observer is unavailable, keep controls available in a stable default state.
+- Each sandbox must remain understandable when data is empty, no filters match,
+  an async action errors, or a step is unavailable.
+- `AiReviewSandbox` must preserve already-streamed findings and applied fixes
+  across Stop, Drop, Error, and Replay recovery states.
 - Focus must remain visible and unobscured after state changes, error recovery, and responsive reflow.
 
 ## Explicitly out of scope

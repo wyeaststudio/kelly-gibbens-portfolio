@@ -7,7 +7,7 @@ Follow the repository-root [AGENTS.md](../AGENTS.md) as the always-on project co
 | Work item / phase | Attach |
 | --- | --- |
 | Any implementation, review, or handoff | `00-master-architecture.md` + `01-docs-and-standards.md` |
-| Typed structured content and Markdown teardown narratives | `02-agent-hybrid-content.md` |
+| Typed local portfolio content and review fixtures | `02-agent-hybrid-content.md` |
 | Figma MCP extraction, design tokens, print styles | `03-agent-figma-ui-tokens.md` |
 | Global System / Light / Dark theme control | `13-agent-theme-control.md` |
 | Telemetry HUD and CMYK hero | `04-agent-hero-components.md` |

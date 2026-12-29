@@ -1,14 +1,15 @@
-# Agent Spec 02 — Typed Content Data & Markdown Narratives
+# Agent Spec 02 — Typed Local Portfolio Content
 
 > **Project Constitution:** Follow the repository [AGENTS.md](../AGENTS.md) for
 > the boutique, zero-AI-slop, documentation-first, and scope mandates.
 
 ## Mission and hard scope
 
-Use typed TypeScript object modules for all structured site and portfolio data.
-Use Markdown files only for the long-form bodies of pattern teardown routes.
-Load both locally at build time; do not add a remote content service, content
-API, webhook, runtime revalidation, or editor interface.
+Use typed exports from `content/data/portfolio.ts` for structured site and
+portfolio content, and `content/patterns/*.md` for teardown narratives. Load
+the narratives at build time. Do not add a CMS, remote content service,
+content API, webhook, runtime revalidation, editor interface, or ISR
+invalidation.
 
 This phase owns the content contract and loader boundary. It does not own UI,
 route markup, CSS, or the interactive sandboxes.
@@ -17,45 +18,39 @@ route markup, CSS, or the interactive sandboxes.
 
 ```text
 content/
-  data/
-    siteSettings.ts
-    skillGroups.ts
-    experience.ts
-    patterns.ts
+  data/portfolio.ts
   patterns/
     combobox.md
     state-machine.md
     stepper.md
-    scroll-overlay.md
+    ai-review-streamer.md
 lib/
-  content/
-    types.ts
-    queries.ts
-    loader.ts
+  validatePortfolio.ts
+  reviewSchema.ts
 ```
 
-`content/data/` is the canonical source for structured values.
-`content/patterns/` contains only long-form teardown narrative bodies; it does
-not contain structured metadata. Do not create KDG Online experience data.
+`content/data/portfolio.ts` is the canonical source for structured values,
+experience, skills, pattern metadata, and review fixtures. Pattern narratives
+are authored separately as Markdown. Do not create KDG Online experience data.
 
 ## Structured TypeScript data contracts
 
-Define exported types in `lib/content/types.ts` and use them from the modules
-under `content/data/`. Use `satisfies` or equivalent compile-time checks so
-invalid shapes and registry keys fail TypeScript checks.
+Define exported types and typed portfolio objects in `content/data/portfolio.ts`. Use
+`satisfies` or equivalent compile-time checks so invalid shapes and registry
+keys fail TypeScript checks.
 
-### `content/data/siteSettings.ts`
+### `content/data/portfolio.ts` site settings
 
 Export one typed `siteSettings` object with `title`, `description`,
 `heroEyebrow`, `heroTitle`, `heroSummary`, optional public `contactEmail`,
 `links` (`label`, absolute HTTPS `url`, and `placement`), and `availability`
-(`status` and optional approved `message`). Availability must remain `[TODO]`
-until the owner confirms the wording/status. Include only verified public URLs
+(`status` and optional approved `message`). Use `not-stated` until the owner
+confirms the wording/status. Include only verified public URLs
 and contact details; keep `indexoblique.studio` and `wyeast.studio` as quiet
 footer links. The availability status type is
 `'available' | 'limited' | 'unavailable' | 'not-stated'`.
 
-### `content/data/skillGroups.ts`
+### `content/data/portfolio.ts` skill groups
 
 Export the ordered `skillGroups` collection. Each group has a stable key, title,
 order, and non-empty skills; each skill has a name and optional short
@@ -63,33 +58,32 @@ description. Do not add numeric ratings, percentages, or unsupported
 proficiency claims. Leave unverified names/descriptions as `[TODO]` until
 approved.
 
-### `content/data/experience.ts`
+### `content/data/portfolio.ts` experience
 
-Export typed experience entries for exactly these requested organizations:
-Wy'east Digital Studio, Nike, Driveway.com/Lithia, Cloubolt, NWEA, VML, and Red
-Fuse. Omit KDG Online.
+Export typed experience entries for Wy'east Digital Studio, Nike, Lithia Motors
+(Driveway.com), and CloudBolt Software. Export a compact
+`Earlier Experience (2015–2019)` group with `isCompact: true` covering NWEA,
+VML, and Redfuse Communications. Omit KDG Online.
 
 Each entry includes a stable key, approved organization label, role, verified
 `startDate`, `endDate` (`null` only for a confirmed current role), display/print
 `order`, categories, summary, and verified impact/responsibility bullets. Use
 `[TODO: ...]` for unknown dates, roles, organization details, and copy. Do not
 infer dates or employment relationships. Required unresolved placeholders fail
-the production build. Dates use `YYYY-MM`; do not infer month precision from
-year-only source material.
+the launch-readiness build. Dates use `YYYY-MM`; do not infer month precision
+from year-only source material.
 
-Existing docs spell these names `CloudBolt Software` and `Redfuse`; the request
-uses `Cloubolt` and `Red Fuse`. The requested `Driveway.com/Lithia` label also
-needs confirmation as a single display name versus a company relationship.
-Keep those labels marked `[TODO]` until confirmed.
+Use the canonical names in the approved resume drafts. Keep only genuinely
+unverified copy as `[TODO]`; do not preserve stale label variants.
 
-### `content/data/patterns.ts`
+### `content/data/portfolio.ts` patterns
 
 Export a typed pattern metadata collection with exactly one record per
 component key. Each record conforms to the typed contract:
 
 ```ts
 interface PatternMetadata {
-  slug: 'combobox' | 'state-machine' | 'stepper' | 'scroll-overlay'
+  slug: 'combobox' | 'state-machine' | 'stepper' | 'ai-review-streamer'
   category: 'interaction' | 'systems' | 'architecture'
   order: number
   title: string
@@ -131,82 +125,65 @@ type PatternComponentKey =
   | 'combobox'
   | 'state-machine'
   | 'stepper'
-  | 'scroll-overlay'
+  | 'ai-review-streamer'
 ```
 
 Require the metadata slug and component key to correspond:
 
-| `slug` | `componentKey` | Markdown body |
+| `slug` | `componentKey` | Local content record |
 | --- | --- | --- |
-| `combobox` | `combobox` | `content/patterns/combobox.md` |
-| `state-machine` | `state-machine` | `content/patterns/state-machine.md` |
-| `stepper` | `stepper` | `content/patterns/stepper.md` |
-| `scroll-overlay` | `scroll-overlay` | `content/patterns/scroll-overlay.md` |
+| `combobox` | `combobox` | `content/data/portfolio.ts` |
+| `state-machine` | `state-machine` | `content/data/portfolio.ts` |
+| `stepper` | `stepper` | `content/data/portfolio.ts` |
+| `ai-review-streamer` | `ai-review-streamer` | `content/data/portfolio.ts` |
 
 Use `[TODO: ...]` for unverified metadata. Do not invent pattern provenance,
 specifications, outcomes, or accessibility behavior.
 
-## Markdown narrative contract
-
-- Each `content/patterns/<slug>.md` file contains only the long-form narrative
-  for its matching typed metadata record. It has no YAML frontmatter and must
-  not duplicate structured fields such as title, tags, prompt, provenance, or
-  trade-off metadata.
-- The body supplies the long-form teardown explanation and implementation
-  narrative. Code examples are inert text; never evaluate or import Markdown
-  content as code.
-- The loader pairs a body to metadata using the exact slug/filename stem. A
-  missing body, extra Markdown file, duplicate metadata slug, filename/slug
-  mismatch, or metadata/component-key mismatch fails the build with an
-  actionable error naming the record and path/key.
-- Validate the pattern set against the four required slugs. Do not silently
-  omit a record or render a successful-looking empty teardown.
-
 ## Loader and route integration
 
-- `lib/content/types.ts` owns explicit types for site settings, skill groups,
-  experience entries, pattern metadata, and the component key union.
-- `lib/content/queries.ts` provides typed lookups for the site settings,
-  ordered skills, ordered experience, all pattern metadata, and one pattern by
-  validated slug.
-- `lib/content/loader.ts` reads the four known Markdown bodies, pairs them with
-  typed metadata, validates the exact slug/key/file sets, and exposes the
-  resulting static content. No runtime network access or credentials are
-  needed.
+- `content/data/portfolio.ts` owns explicit typed site settings, skill groups,
+  experience entries, pattern metadata, and replay fixtures.
+- Long-form teardowns live in `content/patterns/<slug>.md`, without frontmatter.
+  Pair and validate the files with metadata at build time; do not require a
+  remote content fetch.
 - `/patterns/[slug]` generates routes from validated metadata using
-  `generateStaticParams`; metadata and narrative are loaded together by slug.
-  An unknown slug uses the App Router not-found path.
+  `generateStaticParams`; pair metadata and teardown copy by slug. Await the
+  Promise-valued `params` object. An unknown slug uses the App Router not-found
+  path.
 - The career timeline and `@media print` resume use the same validated
-  `experience` and `siteSettings` TypeScript data.
-- Render Markdown safely. Any third-party Markdown parser/renderer requires
-  explicit dependency approval before installation; do not add a package as
-  part of this docs contract.
+  local experience and skills data.
 
 ## Environment and deployment
 
-- There are no content-service credentials, CMS environment variables,
-  webhook secrets, or content-specific runtime environment variables.
-- The deployment build includes the TypeScript data and Markdown narrative
-  files, type-checks structured modules, and validates every metadata/body
-  pairing before route generation. A content edit takes effect after a
-  successful deployment; there is no publish webhook or on-demand
-  revalidation.
+- Use only `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` for the review provider.
+  Do not add CMS credentials, webhook secrets, or content-runtime variables.
+- The production build validates structured records and Markdown pairing. Draft
+  placeholders and an empty replay fixture collection are allowed while demos
+  are in development, but must never be treated as launch-ready.
+- Before launch, run `PORTFOLIO_LAUNCH_CHECK=1 npm run build` to reject
+  unresolved placeholders and require at least one valid replay fixture.
+  This flag is a local build check, not an API credential.
+- Run `npm test` for the focused content-validation tests.
+- A content edit takes effect after a successful deployment; there is no
+  publish webhook or on-demand revalidation.
 - Keep any site-origin configuration only if the metadata/deployment contract
   still needs it; it is unrelated to content loading.
 
 ## Acceptance criteria
 
 - [ ] `siteSettings`, `skillGroups`, `experience`, and pattern metadata are
-      typed TypeScript modules under `content/data/`.
-- [ ] The experience records are exactly the seven requested organizations;
-      KDG Online is absent, and unverified values remain `[TODO]`.
+      typed exports under `content/data/portfolio.ts`.
+- [ ] The experience set includes Wy'east, Nike, Lithia/Driveway, CloudBolt,
+      and the compact Earlier Experience 2015–2019 group; KDG Online is absent.
 - [ ] Pattern metadata has all required fields and a type-checked
       `componentKey` from the exact four-key registry.
-- [ ] Four Markdown files contain narrative bodies only, with no frontmatter
-      or duplicated structured metadata.
-- [ ] Missing/duplicate slugs, missing/orphaned Markdown bodies, mismatched
-      filename/slug keys, mismatched component keys, invalid provenance, and
-      unresolved required `[TODO]` values fail the production build.
+- [ ] Each pattern has one paired teardown in `content/patterns/*.md`.
+- [ ] Missing/duplicate slugs, mismatched component keys, invalid provenance,
+      invalid replay fixtures, and missing/orphaned Markdown bodies fail the
+      production build.
+- [ ] The launch-readiness build fails on required `[TODO]` values and missing
+      replay fixtures.
 - [ ] The validated typed content layer exposes data for pattern routes, Bento
       cards, timeline, and print resume; consumer integration is verified in
       the owning UI and route-integration phases, not required to complete

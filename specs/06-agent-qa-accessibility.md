@@ -20,19 +20,22 @@ evidence, failures, and owner/action for each issue.
 ## Routes and baseline checks
 
 - Test `/`, at least one valid `/patterns/[slug]`, and an unknown pattern slug.
-- Confirm production build validates typed data and exact metadata/body pairing;
-  missing/duplicate slugs, missing/orphaned Markdown bodies, mismatched
-  filename/slug or component keys, invalid provenance, and unresolved required
-  `[TODO]` values must fail.
+- Confirm production build imports and validates the local
+  `content/data/portfolio.ts` content graph; missing/duplicate slugs, mismatched
+  component keys, invalid provenance, invalid replay fixtures, and missing or
+  orphaned Markdown bodies must fail. Before launch, run
+  `PORTFOLIO_LAUNCH_CHECK=1 npm run build`; unresolved required `[TODO]`
+  values and missing replay fixtures must fail.
 - Record browser/version, viewport, color scheme, reduced-motion setting, and production/development build.
 - Verify the System / Light / Dark selector with keyboard and screen reader: System follows the OS preference, Light/Dark choices apply on every public route and survive reloads in the current session, and a new session returns to System.
-- Run existing checks: `npm run lint`, `npm run typecheck`, `npm run build`. Do not substitute lint-only success for runtime/accessibility verification.
+- Run existing checks: `npm run lint` (`eslint .`), `tsc --noEmit`, and
+  `npm run build`.
 - Verify the home page contains exactly one page-level `<h1>`, a skip link that moves to `#main-content`, semantic landmarks, correct headings, descriptive metadata, and no horizontal overflow at narrow widths/zoom.
 
 ## Browser compatibility and fallback verification
 
 - Unless a feature spec requires a narrower matrix, test the latest stable desktop Chrome, Edge, Firefox, and Safari, plus Safari on iOS and Chrome on Android when those environments are available. Record exact browser/device versions; mark unavailable combinations untested rather than implying universal support.
-- For every optional CSS or JavaScript capability used, verify both its enhanced behavior and the fallback when the capability is unavailable or disabled. Include View Transitions, `IntersectionObserver`, `color-gamut: p3`, and blend-mode enhancements where used.
+- For every optional CSS or JavaScript capability used, verify both its enhanced behavior and the fallback when the capability is unavailable or disabled. Include View Transitions, `color-gamut: p3`, and blend-mode enhancements where used.
 - Confirm fallback behavior preserves semantic content, contrast, keyboard operation, and task completion without uncaught errors. A feature-detection check alone does not prove the fallback is usable.
 - Report partial support and browser-specific defects with a reproduction and affected browser/version. Do not add a polyfill or remove a target browser from the matrix without operator approval.
 
@@ -55,8 +58,10 @@ Test and record the expected/actual key behavior for:
 - Combobox: `ArrowUp`/`ArrowDown`, `Enter`/`Space`, `Escape`, `Tab`, clear/remove pill actions.
 - Latency selector/action: native radio/select/button behavior, no duplicate execution while pending.
 - Stepper: `Back`, `Next`, completed-node activation, `ArrowLeft`/`ArrowRight` within component scope, and post-step focus destination.
-- Scrollable mini-table/action overlay: keyboard focus entry and exit, scrolling, contextual controls.
-- Print trigger: keyboard activation of the labeled print/save-to-PDF dialog control.
+- AI review sandbox: Run Review, Stop, Live/Drop/Error, finding focus/hover,
+  Apply Fix, Cmd+Z, Undo, Reset, Replay, and retry recovery.
+- Static PDF: direct activation of `/Kelly_Gibbens_Resume.pdf`.
+- Print trigger: `Cmd+P` / `Ctrl+P` clean print-only resume content.
 - Teardown route: back link, demo controls, shortcut-table content, browser Back and direct URL navigation.
 
 Do not expect custom arrow-key handling to intercept keystrokes while focus is in editable fields.
@@ -74,7 +79,6 @@ Do not expect custom arrow-key handling to intercept keystrokes while focus is i
 - Emulate `prefers-reduced-motion: reduce`; verify parallax is disabled/simplified, CSS motion is removed or nonessential, and all state remains understandable.
 - Test a fine-pointer interaction and coarse-pointer/touch fallback for CMYK plates.
 - Check telemetry pause/cleanup when hidden/offscreen and ensure it does not update React state each frame.
-- Verify `IntersectionObserver` fallback behavior and that overlay collapse does not cause layout shift.
 - Test Bento-to-teardown transition with support enabled and disabled. Ensure the normal link/navigation still works and there are no duplicate shared-element names or motion-dependent content.
 
 ## Print verification
@@ -97,7 +101,7 @@ Attempt each task without coaching:
 2. Use the filterable table to narrow its contents and change its density.
 3. Trigger the tactile control in delayed mode, then identify what happens in its error mode.
 4. Advance the stepper and return to a completed step.
-5. Explore the scrollable data preview and find its contextual action.
+5. Run the AI review sandbox, inspect a finding, apply a fix, then undo/reset it.
 6. Choose a Bento example, open its full teardown, understand its stated trade-off, and return to the home page.
 7. Find relevant career experience and skills, and explain why one item is relevant to a senior design-engineering role.
 8. Open the resume print view and confirm it presents the intended resume content.

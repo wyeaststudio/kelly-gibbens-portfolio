@@ -10,13 +10,12 @@ The portfolio presents Kelly Gibbens as a **Design Engineer & Creative
 Technologist**: a product-focused engineer, with creative-development craft made
 visible through real, inspectable interactions.
 
-Represent 10+ years of enterprise front-end experience with the requested
-records Wy'east Digital Studio, Nike, Driveway.com/Lithia, Cloubolt, NWEA, VML,
-and Red Fuse. The content contract records unresolved name-spelling questions;
-do not publish those labels as final until confirmed. Do not invent role titles,
-dates, metrics, client work, or outcomes. Keep `indexoblique.studio` (creative
-coding lab) and `wyeast.studio` (solo freelance consultancy) as visually quiet
-footer links only.
+Represent 10+ years of enterprise front-end experience with Wy'east Digital
+Studio, Nike, Lithia Motors (Driveway.com), CloudBolt Software, and a compact
+Earlier Experience (2015–2019) group covering NWEA, VML, and Redfuse
+Communications. Omit KDG Online. Do not invent role titles, dates, metrics,
+client work, or outcomes. Keep `indexoblique.studio` and `wyeast.studio` as
+visually quiet footer links only.
 
 ## Agent preflight — required on every assignment
 
@@ -49,10 +48,10 @@ dependency exists because a later spec mentions it as an approved candidate.
 
 ## Site map
 
-| Route              | Responsibility                                                                                                                                                               |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Route              | Responsibility                                                                                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/`                | One-page portfolio: telemetry HUD and CMYK hero; About section; four playable B2B patterns in a 2×2 Bento Grid; filterable career timeline; three-column competency matrix; minimal footer. |
-| `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, typed pattern metadata, paired Markdown narrative, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link. |
+| `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, typed pattern metadata and teardown copy, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link.              |
 
 ### Page-level invariants
 
@@ -72,11 +71,11 @@ dependency exists because a later spec mentions it as an approved candidate.
   decorative preface above every section.
 - Use Server Components by default. Client Components are limited to
   browser-dependent or interactive leaves.
-- Typed objects in `content/data/` are the single source of truth for site
-  settings, skills, experience, and pattern metadata. Markdown files in
-  `content/patterns/` contain only long-form teardown narratives. `lib/content/`
-  validates and pairs pattern records with bodies at build time; routes do not
-  fetch remote content or use ISR invalidation.
+- Typed exports in `content/data/portfolio.ts` are the direct source of truth for site
+  settings, skills, experience, pattern metadata, and seeded review fixtures.
+  Server Components import the module directly; long-form teardown narratives
+  live in `content/patterns/*.md` and are loaded at build time. There is no
+  CMS, remote content fetch, ISR invalidation, or webhook dependency.
 - Interactive sandboxes and their data/state logic remain under `components/`.
 - The typed `experience` and `siteSettings` data are shared by the on-screen
   timeline and the print-resume view.
@@ -89,10 +88,15 @@ in `specs.md`. Current foundations include `app/layout.tsx`, `app/page.tsx`,
 
 ```text
 app/
+  template.tsx
   patterns/[slug]/page.tsx
   layout.tsx
   page.tsx
+  api/
+    review/route.ts
 components/
+  bento/
+    AiReviewSandbox.tsx
   experience/ExperienceTimeline.tsx
   experience/SkillMatrix.tsx
   hero/TelemetryHud.tsx
@@ -101,22 +105,18 @@ components/
   patterns/MultiFilterCombobox.tsx
   patterns/TactileStateMachine.tsx
   patterns/DirectionalStepper.tsx
-  patterns/ScrollDataOverlay.tsx
 content/
-  data/
-    siteSettings.ts
-    skillGroups.ts
-    experience.ts
-    patterns.ts
+  data/portfolio.ts
   patterns/
     combobox.md
     state-machine.md
     stepper.md
-    scroll-overlay.md
+    ai-review-streamer.md
 lib/
-  content/types.ts
-  content/queries.ts
-  content/loader.ts
+  validatePortfolio.ts
+  reviewSchema.ts
+public/
+  Kelly_Gibbens_Resume.pdf
 styles/
   globals.css
   print.css
@@ -168,7 +168,8 @@ the operator rather than overwriting existing work.
   interactive/browser API leaf. Keep client modules out of static sections and
   page shells.
 - No Framer Motion or other heavy animation libraries. Use CSS and native
-  browser APIs, with `transform`/`opacity` for animation.
+  browser APIs, with `transform`/`opacity` for animation or Newer Experimental
+  CSS when available on Safari, Chrome, and FireFox.
 - Never call React state setters in `pointermove`, `scroll`, or animation-frame
   loops. Coalesce work with `requestAnimationFrame`, update DOM refs/CSS custom
   properties directly, throttle diagnostic text, and cancel loops/listeners when
@@ -211,16 +212,14 @@ override it.
 
 - Do not add unverified career facts or place either secondary website outside
   the footer.
-- Treat Markdown as narrative data only. Validate required typed metadata,
-  unique slugs, and the pattern filename/slug contract at build time. Never
-  execute content from a Markdown body.
+- Validate required typed metadata and unique slugs at build time.
 
 ## Specification index
 
 - [01 — Docs and standards](./01-docs-and-standards.md): required research,
   installed versions, API guardrails, and official references.
-- [02 — Hybrid content data](./02-agent-hybrid-content.md): typed structured
-  records, Markdown narrative pairing, static loading, and fail-fast validation.
+- [02 — Hybrid content data](./02-agent-hybrid-content.md): typed local records,
+  static loading, and fail-fast validation.
 - [03 — Figma UI tokens agent](./03-agent-figma-ui-tokens.md): token extraction,
   Tailwind mapping, global styling, focus, and print.
 - [04 — Hero components agent](./04-agent-hero-components.md): live telemetry
@@ -235,8 +234,8 @@ override it.
 
 1. **Standards gate:** read this file and `01-docs-and-standards.md`; verify
    versions and docs before assigning any implementation.
-2. **Foundation alignment:** run `02` (hybrid content contract) and `03`
-   (Figma tokens) independently. Resolve data and token contracts before visual
+2. **Foundation alignment:** run `02` (hybrid content contract) and `03` (Figma
+   tokens) independently. Resolve data and token contracts before visual
    implementation.
 3. **Theme control:** implement the global System / Light / Dark selector after
    the semantic Light/Dark tokens are mapped.
@@ -249,9 +248,9 @@ override it.
    material; do not add unsupported claims.
 8. **Route/content integration:** the lead engineer integrates
    `/patterns/[slug]`, dynamic metadata, the Bento-to-stage transition, the
-   career timeline, skills, and footer from validated TypeScript data and paired
-   Markdown narratives. Use this master file, `specs.md`, and the relevant
-   scope specs; do not expand the agents’ strict scopes.
+   career timeline, skills, and footer from validated TypeScript data in
+   `content/data/portfolio.ts`. Use this master file, `specs.md`, and the relevant scope
+   specs; do not expand the agents’ strict scopes.
 9. **Release audit:** run `06` against the integrated production build. Fix or
    explicitly report blockers before release.
 
