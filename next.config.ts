@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import "./lib/content/loader";
 
 const nextConfig: NextConfig = {
   turbopack: {
