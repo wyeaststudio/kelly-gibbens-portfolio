@@ -1,0 +1,85 @@
+.hud {
+  width: fit-content;
+  max-width: 100%;
+  border-block-start: 1px solid var(--border);
+  border-block-end: 1px solid var(--border);
+  font-family: var(--type-mono-family);
+  font-size: var(--type-label-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 44px;
+  border-block-end: 1px solid var(--border);
+}
+
+.instrumentLabel {
+  color: var(--muted-foreground);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.metric {
+  display: grid;
+  grid-template-columns: auto;
+  gap: var(--space-0-5);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border-inline-end: 1px solid var(--border);
+}
+
+.metric:first-child {
+  padding-inline-start: 0;
+}
+
+.metric:last-child {
+  border-inline-end: 0;
+  padding-inline-end: 0;
+}
+
+.metric dt {
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.metric dd {
+  margin: 0;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .hud {
+    width: 100%;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric,
+  .metric:first-child,
+  .metric:last-child {
+    padding: var(--space-2);
+  }
+
+  .metric:nth-child(2n) {
+    border-inline-end: 0;
+  }
+
+  .metric:nth-child(n + 3) {
+    border-block-start: 1px solid var(--border);
+  }
+}
