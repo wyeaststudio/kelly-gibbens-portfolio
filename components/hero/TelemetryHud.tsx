@@ -58,6 +58,7 @@ export default function TelemetryHud() {
     let pointerFrame = 0;
     let pointerX = 0;
     let pointerY = 0;
+    let dprMedia: MediaQueryList | undefined;
 
     const p3Media = window.matchMedia('(color-gamut: p3)');
     const coarsePointer = window.matchMedia('(pointer: coarse)');
@@ -71,6 +72,13 @@ export default function TelemetryHud() {
       viewportValue!.textContent = `${window.innerWidth} × ${window.innerHeight}`;
       breakpointValue!.textContent = getBreakpoint(window.innerWidth);
       dprValue!.textContent = `${window.devicePixelRatio.toFixed(2)}×`;
+    }
+
+    function watchDpr() {
+      dprMedia?.removeEventListener('change', watchDpr);
+      dprValue!.textContent = `${window.devicePixelRatio.toFixed(2)}×`;
+      dprMedia = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+      dprMedia.addEventListener('change', watchDpr);
     }
 
     function queueViewportUpdate() {
@@ -157,6 +165,7 @@ export default function TelemetryHud() {
 
     updateViewport();
     updateP3();
+    watchDpr();
 
     window.addEventListener('resize', queueViewportUpdate);
     p3Media.addEventListener('change', updateP3);
@@ -179,6 +188,7 @@ export default function TelemetryHud() {
     return () => {
       window.removeEventListener('resize', queueViewportUpdate);
       p3Media.removeEventListener('change', updateP3);
+      dprMedia?.removeEventListener('change', watchDpr);
       document.removeEventListener(
         'visibilitychange',
         updateDocumentVisibility,
@@ -196,6 +206,7 @@ export default function TelemetryHud() {
     <div
       ref={rootRef}
       className={styles.hud}
+      role="group"
       aria-label="Live display telemetry"
     >
       <div className={styles.toolbar}>

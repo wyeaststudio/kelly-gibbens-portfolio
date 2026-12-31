@@ -6,7 +6,7 @@ export default function HomePage() {
     <main id="main-content" className="min-h-screen">
       <section
         aria-labelledby="home-title"
-        className="mx-auto grid min-h-screen max-w-7xl items-center gap-10 px-page py-section lg:grid-cols-[minmax(0,1fr)_minmax(320px,560px)]"
+        className="mx-auto grid min-h-screen max-w-7xl items-center gap-10 px-page py-section xl:grid-cols-[minmax(0,1fr)_minmax(320px,560px)]"
       >
         <div className="flex min-w-0 flex-col gap-6">
           <TelemetryHud />
