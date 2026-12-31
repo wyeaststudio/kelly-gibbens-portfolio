@@ -167,22 +167,6 @@ the placeholder into a published claim.
   architecture through production front-end code.**
 - Omit the hero eyebrow.
 
-### About section
-
-- Explain how Kelly moves from product discovery and wireframes through Figma
-  design tokens to front-end implementation. Use the skills list as source
-  material, not as a pasted inventory; the competencies section owns the full
-  skills matrix.
-- Keep claims tied to the supplied resume. Do not add outcomes, metrics, role
-  details, or employer relationships beyond the source.
-- Approved draft:
-
-  > For 10+ years, I’ve taken product work from discovery and wireframes through
-  > Figma design tokens into production TypeScript, React, and CSS. I’ve built
-  > composable design systems, multi-step onboarding wizards, and high-traffic
-  > workflows at Nike, Driveway.com, CloudBolt Software, and Wy'east Digital
-  > Studio, then iterated on them with direct user feedback.
-
 ### Bento card prompts and labels
 
 - Ultra-concise, action-oriented, and specific to the interaction.

@@ -27,7 +27,7 @@ featured answers, or inclusion in any engine.
   natural language grounded in approved source material. Keep visible copy,
   metadata, and structured data consistent.
 - Use a descriptive heading hierarchy and meaningful internal links so people
-  and crawlers can identify the home page, About section, career information,
+  and crawlers can identify the home page, career information,
   and pattern teardowns.
 - Keep public content consistent for people and crawlers. Do not use
   crawler-specific content, keyword stuffing, fabricated FAQs, or unsupported

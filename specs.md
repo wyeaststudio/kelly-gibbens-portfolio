@@ -45,7 +45,7 @@ restrained visual emphasis.
 
 | Route              | Purpose                                                                                                                                               |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | Single-page portfolio: telemetry HUD and CMYK hero, an About section, 2×2 playable B2B Bento Grid, filterable career timeline, competencies matrix, and minimal footer. |
+| `/`                | Single-page portfolio: telemetry HUD and CMYK hero, 2×2 playable B2B Bento Grid, filterable career timeline, competencies matrix, and minimal footer. |
 | `/patterns/[slug]` | Full-screen teardown of one pattern, including a live interactive stage and implementation/design rationale.                                          |
 
 Use the App Router. Prefer React Server Components for page shells, typed
@@ -60,11 +60,10 @@ a remote service or CMS at runtime.
 
 1. Skip-to-content link and site header/identity.
 2. Telemetry HUD and CMYK Hero.
-3. About section.
-4. 2×2 Playable B2B Bento Grid.
-5. Filterable Career Pedigree Timeline.
-6. Three-column Core Competencies Matrix.
-7. Minimal footer with quiet secondary links.
+3. 2×2 Playable B2B Bento Grid.
+4. Filterable Career Pedigree Timeline.
+5. Three-column Core Competencies Matrix.
+6. Minimal footer with quiet secondary links.
 
 The page is a single scrolling document with one descriptive `<h1>`. Use
 semantic landmarks and a predictable heading hierarchy. Bento cards may navigate
@@ -142,19 +141,6 @@ move to the destination immediately.
   at high zoom.
 - Use a static layered composition as the baseline so the hero works without
   JavaScript.
-
-### About
-
-- Place a concise, text-led About section immediately after the Hero and before
-  the Bento Grid.
-- Use the approved resume-derived copy in
-  [`specs/07-voice-and-tone.md`](./specs/07-voice-and-tone.md); do not add
-  unsupported claims or reproduce the full skills inventory here.
-- Use a semantic section with a descriptive heading. Keep it readable at narrow
-  widths and 200%/400% zoom.
-- Keep the section static and Server-rendered. Do not add a portrait, metrics,
-  employer logos, or interactive behavior without approved source material and
-  a defined need.
 
 ### 2×2 Playable B2B Bento Grid
 
@@ -355,25 +341,19 @@ Prompt 1 additional requirement: show the shared, labeled **System / Light /
 Dark** theme selector in the site header. The default System state follows the
 operating-system preference.
 
-### Prompt 2 — About Section
-
-```text
-Design a concise, text-led About section for Kelly Gibbens’s portfolio, placed directly after the Hero and before the Bento Grid. Use the existing Figma Design System and the approved copy in specs/07-voice-and-tone.md without rewriting it or adding claims. Establish a clear heading and readable text measure in a restrained editorial layout. Show desktop and mobile behavior, preserve strong contrast and visible focus, and verify reflow at high zoom. Do not add a portrait, metrics, employer logos, decorative cards, or other unsupported content.
-```
-
-### Prompt 3 — 2×2 B2B Bento Grid
+### Prompt 2 — 2×2 B2B Bento Grid
 
 ```text
 Design a responsive 2×2 “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio, using the attached Figma Design System. Each card should look like a believable enterprise product surface and link to a full pattern teardown. Card 1: a dense mock data table with a multi-filter combobox, removable filter pills, and Comfortable/Compact density toggle. Card 2: a tactile action button/card with Instant, 800ms, and Error modes plus pending/success/error states. Card 3: a directional multi-step flow with Back/Next, completed/current/upcoming nodes, and a progress rail. Card 4: a split Streaming AI Review sandbox with a mini UI card showing contrast, token-spacing, and focus/ARIA flaws, Run Review/Stop controls, Live/Drop/Error modes, streamed findings, Replay badge, target highlighting, token diffs, Apply Fix, Undo/Reset, and recovery banners. Show desktop two-column and mobile one-column layouts, keyboard affordance annotations, strong contrast, and reduced-motion alternatives.
 ```
 
-### Prompt 4 — Full-Screen `/patterns/[slug]` Teardown Route
+### Prompt 3 — Full-Screen `/patterns/[slug]` Teardown Route
 
 ```text
 Design the full-screen pattern teardown template for /patterns/[slug], consistent with the attached Figma Design System. Include a clear back link, pattern title/category, live demo stage, compact toolbar, and a desktop two-column reading layout with implementation narrative and a sticky “Spec & Trade-Offs” card. Include a keyboard/accessibility shortcuts table with `Cmd+Z` for AI review undo. Stack columns on mobile. Annotate React `<ViewTransition>` snapshots named by slug, normal link fallback, and browser Back/Forward behavior. Content must remain understandable with motion disabled. Include focus-visible, light/dark, reduced-motion, narrow viewport, and screen-reader annotations.
 ```
 
-### Prompt 5 — Experience Timeline & Footer
+### Prompt 4 — Experience Timeline & Footer
 
 ```text
 Design the career timeline, three-column competencies matrix, and minimal footer for Kelly Gibbens’s portfolio using the attached Figma Design System. Timeline records are Wy'east Digital Studio, Nike, Lithia Motors (Driveway.com), CloudBolt Software, and the compact Earlier Experience (2015–2019) group for NWEA, VML, and Redfuse Communications. Omit KDG Online. Include All, Interaction & Micro-UX, Systems & A11y, and Architecture filters, plus a direct Download PDF link to `/Kelly_Gibbens_Resume.pdf` and a print-view Easter egg. Create a three-column skills matrix that collapses on narrow screens and uses no unsupported proficiency meters. Keep the footer minimal and show `indexoblique.studio` and `wyeast.studio` only as quiet secondary links. Include desktop/mobile, empty/filter-result, focus-visible, dark/light, and print-oriented annotations with WCAG AA contrast.

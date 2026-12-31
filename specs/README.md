@@ -21,7 +21,7 @@ Follow the repository-root [AGENTS.md](../AGENTS.md) as the always-on project co
 | EARS acceptance criteria and QA translation | `12-acceptance-criteria-ears.md` |
 | `/patterns/[slug]`, career timeline, skills, footer integration | `00-master-architecture.md` + `01-docs-and-standards.md` + the relevant `02`–`05` contract(s); ask the operator to scope any work not explicitly covered by an agent spec. |
 
-Suggested execution: standards → Figma/content contracts → theme control → hero → About → Bento → copy/voice → route/content integration → QA. Content and Figma work may run independently after their prerequisites are available. QA runs only against an integrated build. The motion, SEO, edge-state, and EARS specs add cross-cutting acceptance detail to the phases routed by `08-agent-orchestration.md`; they do not authorize work outside the active phase.
+Suggested execution: standards → Figma/content contracts → theme control → hero → Bento → copy/voice → route/content integration → QA. Content and Figma work may run independently after their prerequisites are available. QA runs only against an integrated build. The motion, SEO, edge-state, and EARS specs add cross-cutting acceptance detail to the phases routed by `08-agent-orchestration.md`; they do not authorize work outside the active phase.
 
 ## Before starting
 
