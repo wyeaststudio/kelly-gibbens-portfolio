@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
-import ThemeControl from '../components/ThemeControl';
+import RouteThemeControl from '../components/RouteThemeControl';
 import '../styles/globals.css';
 import '../styles/print.css';
 
@@ -83,12 +83,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <header
-          className="mx-auto flex min-h-16 max-w-7xl items-center justify-end px-page"
-          data-print-hidden
-        >
-          <ThemeControl />
-        </header>
+        <RouteThemeControl />
         {children}
       </body>
     </html>

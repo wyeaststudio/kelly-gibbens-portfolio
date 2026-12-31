@@ -1,0 +1,56 @@
+.placeholder {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 560px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--foreground) 8%, transparent) 0 1px,
+      transparent 1px
+    )
+    0 0 / 8px 8px,
+    var(--card);
+}
+
+.plate {
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.82;
+  transform: translate3d(0, 0, 0);
+  mix-blend-mode: multiply;
+}
+
+.cyan {
+  inset-block-start: 8%;
+  inset-inline-start: 10%;
+  background: oklch(0.74 0.15 220);
+}
+
+.magenta {
+  inset-block-start: 8%;
+  inset-inline-end: 10%;
+  background: oklch(0.66 0.19 350);
+}
+
+.yellow {
+  inset-block-end: 8%;
+  inset-inline-start: 18%;
+  background: oklch(0.88 0.17 92);
+}
+
+.key {
+  inset-block-end: 8%;
+  inset-inline-end: 18%;
+  background: oklch(0.28 0.02 250);
+}
+
+@media (max-width: 639px) {
+  .placeholder {
+    width: 100%;
+  }
+}
