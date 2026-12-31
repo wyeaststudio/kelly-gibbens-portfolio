@@ -9,6 +9,9 @@ Add a global, accessible **System / Light / Dark** selector to the site header.
 System is the default and follows the operating-system color preference. An
 explicit Light or Dark selection applies immediately and lasts only for the
 current browser session, including reloads. A new session starts in System mode.
+Present the choices as icons in Light / System / Dark order in a liquid-glass
+control, with no visible text label. Retain accessible names for the control
+and each choice.
 
 Implement only the theme control and its connection to the existing semantic
 theme tokens. Do not redesign the header, invent colors, or modify unrelated
@@ -28,7 +31,9 @@ page interactions.
   or reduce contrast in either theme.
 - Keep the selection and rendered theme consistent across in-app navigation and
   reloads. Avoid a visible flash of the wrong theme while restoring the
-  current-session choice.
+  current-session choice. Restore it with a synchronous inline script in the
+  root layout's `<head>`, without waiting for Next.js client bundles.
+- Exclude the theme-control header from printing using `data-print-hidden`.
 - Preserve `forced-colors` behavior and do not make theme selection depend on
   motion or animation.
 

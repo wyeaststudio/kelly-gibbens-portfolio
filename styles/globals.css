@@ -226,6 +226,114 @@ a {
   outline-offset: 3px;
 }
 
+.theme-control {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.theme-control[data-ready='false'] {
+  visibility: hidden;
+}
+
+.theme-control__options {
+  display: flex;
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--shape-radius-full);
+  background: var(--card);
+  box-shadow: 0 4px 12px -8px var(--foreground);
+}
+
+@supports (backdrop-filter: blur(12px)) and (background: color-mix(in srgb, white, transparent)) {
+  .theme-control__options {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--card) 88%, transparent),
+      color-mix(in srgb, var(--background) 72%, transparent)
+    );
+    backdrop-filter: blur(12px) saturate(130%);
+    box-shadow:
+      inset 0 1px color-mix(in srgb, var(--card) 80%, transparent),
+      0 6px 16px -10px var(--foreground);
+  }
+}
+
+.theme-control__option {
+  position: relative;
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.theme-control__option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.theme-control__label {
+  display: inline-flex;
+  width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--shape-radius-full);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.theme-control__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-control__option input:checked + .theme-control__label {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+@supports (background: color-mix(in srgb, white, transparent)) {
+  .theme-control__option input:checked + .theme-control__label {
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--foreground) 90%, var(--background)),
+      var(--foreground)
+    );
+    box-shadow:
+      inset 0 1px color-mix(in srgb, var(--background) 30%, transparent),
+      0 3px 8px -4px var(--foreground);
+  }
+}
+
+.theme-control__option input:focus-visible + .theme-control__label {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .theme-control__options {
+    border-color: ButtonText;
+    background: Canvas;
+  }
+
+  .theme-control__option input:checked + .theme-control__label {
+    border-color: SelectedItem;
+    background: SelectedItem;
+    color: SelectedItemText;
+  }
+
+  .theme-control__option input:focus-visible + .theme-control__label {
+    outline-color: Highlight;
+  }
+}
+
 @media (forced-colors: active) {
   :focus-visible {
     outline-color: Highlight;

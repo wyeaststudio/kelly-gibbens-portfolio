@@ -1,7 +1,19 @@
 import type { Metadata, Viewport } from 'next';
 import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
+import ThemeControl from '../components/ThemeControl';
 import '../styles/globals.css';
 import '../styles/print.css';
+
+const themeBootstrap = `
+try {
+  const preference = window.sessionStorage.getItem('kelly-gibbens-theme');
+  if (preference === 'light' || preference === 'dark') {
+    document.documentElement.classList.add(preference);
+  }
+} catch (error) {
+  console.error('Unable to restore the current-session theme preference.', error);
+}
+`;
 
 const fraunces = Fraunces({
   variable: '--font-fraunces',
@@ -59,11 +71,24 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${fraunces.variable} ${instrumentSans.variable} ${ibmPlexMono.variable} min-h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          id="theme-preference"
+          dangerouslySetInnerHTML={{ __html: themeBootstrap }}
+        />
+      </head>
       <body className="min-h-screen bg-canvas font-sans text-ink">
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <header
+          className="mx-auto flex min-h-16 max-w-7xl items-center justify-end px-page"
+          data-print-hidden
+        >
+          <ThemeControl />
+        </header>
         {children}
       </body>
     </html>
