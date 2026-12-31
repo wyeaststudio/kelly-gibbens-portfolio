@@ -50,7 +50,7 @@ dependency exists because a later spec mentions it as an approved candidate.
 
 | Route              | Responsibility                                                                                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | One-page portfolio: telemetry HUD and CMYK hero; About section; four playable B2B patterns in a 2×2 Bento Grid; filterable career timeline; three-column competency matrix; minimal footer. |
+| `/`                | One-page portfolio: telemetry HUD and CMYK hero; four playable B2B patterns in a 2×2 Bento Grid; filterable career timeline; three-column competency matrix; minimal footer. |
 | `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, typed pattern metadata and teardown copy, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link.              |
 
 ### Page-level invariants
@@ -240,18 +240,16 @@ override it.
 3. **Theme control:** implement the global System / Light / Dark selector after
    the semantic Light/Dark tokens are mapped.
 4. **Hero:** implement `04` after tokens are confirmed.
-5. **About:** add the approved resume-derived section after the Hero and before
-   the Bento Grid.
-6. **Bento patterns:** implement `05` after the visual foundation is stable. The
+5. **Bento patterns:** implement `05` after the visual foundation is stable. The
    Bento agent must coordinate the shared-element name with the teardown route.
-7. **Copy and voice:** apply `07` to user-facing copy using verified source
+6. **Copy and voice:** apply `07` to user-facing copy using verified source
    material; do not add unsupported claims.
-8. **Route/content integration:** the lead engineer integrates
+7. **Route/content integration:** the lead engineer integrates
    `/patterns/[slug]`, dynamic metadata, the Bento-to-stage transition, the
    career timeline, skills, and footer from validated TypeScript data in
    `content/data/portfolio.ts`. Use this master file, `specs.md`, and the relevant scope
    specs; do not expand the agents’ strict scopes.
-9. **Release audit:** run `06` against the integrated production build. Fix or
+8. **Release audit:** run `06` against the integrated production build. Fix or
    explicitly report blockers before release.
 
 No phase is complete solely because code was generated. Require build/type
