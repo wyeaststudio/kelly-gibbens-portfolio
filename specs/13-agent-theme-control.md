@@ -31,7 +31,9 @@ page interactions.
   or reduce contrast in either theme.
 - Keep the selection and rendered theme consistent across in-app navigation and
   reloads. Avoid a visible flash of the wrong theme while restoring the
-  current-session choice.
+  current-session choice. Restore it with a synchronous inline script in the
+  root layout's `<head>`, without waiting for Next.js client bundles.
+- Exclude the theme-control header from printing using `data-print-hidden`.
 - Preserve `forced-colors` behavior and do not make theme selection depend on
   motion or animation.
 

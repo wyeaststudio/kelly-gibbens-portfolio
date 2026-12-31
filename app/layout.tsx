@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 import ThemeControl from '../components/ThemeControl';
 import '../styles/globals.css';
@@ -74,14 +73,20 @@ export default function RootLayout({
       className={`${fraunces.variable} ${instrumentSans.variable} ${ibmPlexMono.variable} min-h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          id="theme-preference"
+          dangerouslySetInnerHTML={{ __html: themeBootstrap }}
+        />
+      </head>
       <body className="min-h-screen bg-canvas font-sans text-ink">
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <Script id="theme-preference" strategy="beforeInteractive">
-          {themeBootstrap}
-        </Script>
-        <header className="mx-auto flex min-h-16 max-w-7xl items-center justify-end px-page">
+        <header
+          className="mx-auto flex min-h-16 max-w-7xl items-center justify-end px-page"
+          data-print-hidden
+        >
           <ThemeControl />
         </header>
         {children}
