@@ -180,10 +180,19 @@ targets.
 
 #### Cell 3 — `DirectionalStepper`
 
+- Model an account setup form with Profile, Organization, Preferences, and a
+  final Review step. Validate labeled required fields before advancing; show
+  associated errors and focus the error summary or first invalid field.
+- Summarize current answers on Review and allow users to return and edit them.
+  Revalidate edits before returning to Review.
+- Provide a mock Submit action with selectable success/error simulation,
+  pending feedback, duplicate-submit prevention, and retry without losing
+  answers. Do not send or store account data.
 - Provide **Back** and **Next** actions, clickable completed nodes, a progress
   rail animated with `scaleX`, and an SVG checkmark state animation.
-- Support `ArrowLeft`/`ArrowRight` when focus is within the stepper, without
-  hijacking those keys elsewhere. Keep `Tab` navigation predictable.
+- Support `ArrowLeft`/`ArrowRight` on step navigation controls without
+  overriding form-control keys or bypassing validation. Keep `Tab` navigation
+  predictable.
 - Completed nodes can be revisited; distinguish current, completed, and upcoming
   states using text/semantics as well as visuals.
 - On step change, move focus to an appropriate step heading or announce the new

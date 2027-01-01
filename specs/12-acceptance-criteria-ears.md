@@ -54,20 +54,37 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 
 ### `DirectionalStepper`
 
-- **STEP-01 — WHEN** Next is activated, **THE SYSTEM SHALL** advance one step unless already at the final step; **WHEN** Back is activated, **THE SYSTEM SHALL** move one step backward unless already at the first step.
-- **STEP-02 — WHEN** focus is within the stepper and not in an editable control, **THE SYSTEM SHALL** support `ArrowRight` for forward and `ArrowLeft` for backward navigation.
+- **STEP-01 — WHEN** Next is activated on a valid data-entry step, **THE SYSTEM SHALL** advance one step; **WHEN** Back is activated, **THE SYSTEM SHALL** move one step backward unless already at the first step.
+- **STEP-02 — WHEN** focus is on a step navigation control, **THE SYSTEM SHALL** support `ArrowRight` for forward and `ArrowLeft` for backward navigation without overriding form-control keys or bypassing validation.
 - **STEP-03 — WHEN** a completed node is activated, **THE SYSTEM SHALL** navigate to that completed step without marking a future step complete.
 - **STEP-04 — WHEN** the current step changes, **THE SYSTEM SHALL** update current/completed/upcoming semantics, accessible step text, and the progress rail value.
 - **STEP-05 — WHEN** reduced motion is requested, **THE SYSTEM SHALL** update content, rail, and checkmark state without animation and SHALL preserve the documented focus outcome.
+- **STEP-06 — WHEN** a required field is invalid and the user attempts to advance or submit, **THE SYSTEM SHALL** block progress, identify the field and error, and focus an error summary or the first invalid field.
+- **STEP-07 — WHEN** Review is reached, **THE SYSTEM SHALL** show the current Profile, Organization, and Preferences answers and allow returning to edit them; edited answers SHALL be revalidated before returning to Review.
+- **STEP-08 — WHEN** mock Submit is activated on Review, **THE SYSTEM SHALL** show pending status, prevent duplicate submissions, and show the selected simulated success or recoverable error result without sending or storing account data.
+- **STEP-09 — WHEN** the simulated submission fails, **THE SYSTEM SHALL** preserve entered answers and offer a retry; submission status and errors SHALL be announced politely.
 
-### `AiReviewSandbox`
+### `TokenInspector`
 
-- **AI-01 — WHEN** Run Review is activated, **THE SYSTEM SHALL** stream structured findings and expose a Live, Replay, Drop, or Error state as applicable.
-- **AI-02 — WHEN** rate limiting is reached, **THE SYSTEM SHALL** use deterministic Replay fixture data and visibly badge the result `Replay`.
-- **AI-03 — WHEN** Stop is activated, **THE SYSTEM SHALL** abort the live request with `AbortController` and preserve streamed findings.
-- **AI-04 — WHEN** a finding is hovered or keyboard-focused, **THE SYSTEM SHALL** set `data-active="true"` on its target and show a one-line token diff.
-- **AI-05 — WHEN** Apply Fix is activated, **THE SYSTEM SHALL** validate through `lib/reviewSchema.ts` before updating the preview and undo stack.
-- **AI-06 — WHEN** Drop or Error mode is selected, **THE SYSTEM SHALL** show recovery/retry controls without removing applied fixes.
+- **TOKEN-01 — WHEN** Light or Dark preview is selected, **THE SYSTEM SHALL** show the five live semantic token swatches for that theme without changing the global theme.
+- **TOKEN-02 — WHEN** the preview theme changes, **THE SYSTEM SHALL** report the computed `--foreground` on `--background` WCAG contrast ratio and normal-text AAA, AA, or Fail classification using unrounded thresholds.
+- **TOKEN-03 — WHEN** a token's copy control is activated by pointer or keyboard and copying succeeds, **THE SYSTEM SHALL** copy its CSS variable name, show `Copied`, and announce the name in an `aria-live="polite"` region.
+- **TOKEN-04 — IF** copying is unavailable or fails, **THEN THE SYSTEM SHALL** show and politely announce an actionable error and leave the variable name selectable.
+
+### `DensitySwitcher`
+
+- **DENSITY-01 — WHEN** Compact, Default, or Comfortable is selected by pointer or keyboard, **THE SYSTEM SHALL** update the record's spacing, typography, and secondary metadata visibility and expose the selected state.
+- **DENSITY-02 — WHEN** focus is in the segmented control, **THE SYSTEM SHALL** support arrow-key selection and normal Tab entry and exit.
+- **DENSITY-03 — WHEN** density changes at a fixed viewport, **THE SYSTEM SHALL** leave the card boundary and surrounding content at the same positions, including at narrow widths and 200%/400% zoom, without clipping record content.
+- **DENSITY-04 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** apply density and selected-state changes immediately.
+
+### `ScrollDataOverlay`
+
+- **OVERLAY-01 — WHEN** the viewport's top sentinel leaves view on downward scroll, **THE SYSTEM SHALL** collapse the expanded bar using an `IntersectionObserver` rooted in that viewport, without a scroll listener.
+- **OVERLAY-02 — WHEN** the top sentinel returns into view, **THE SYSTEM SHALL** expand the bar; activating the expanded bar's collapse control or the collapsed pill SHALL also change its state.
+- **OVERLAY-03 — WHEN** the bar changes state at a fixed viewport and scroll position, **THE SYSTEM SHALL** leave mock-row positions, card bounds, and surrounding content unchanged.
+- **OVERLAY-04 — WHEN** a keyboard user enters the labeled scroll region or operates either overlay state, **THE SYSTEM SHALL** allow keyboard scrolling and activation, show visible focus, and avoid hiding or stranding the focused control.
+- **OVERLAY-05 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** swap overlay states immediately without slide or morph; otherwise, transition only `transform` and `opacity`.
 
 ## Routes and View Transitions
 
@@ -87,12 +104,12 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 
 - **CONTENT-01 — WHEN** TypeScript checks the content modules, **THE SYSTEM
   SHALL** reject pattern metadata whose `componentKey` is not one of
-  `combobox`, `state-machine`, `stepper`, or `ai-review-streamer`.
+  `combobox`, `state-machine`, `stepper`, `token-inspector`,
+  `density-switcher`, or `scroll-data-overlay`.
 - **CONTENT-02 — WHEN** the production build validates pattern records, **THE
   SYSTEM SHALL** fail with an actionable error if a required slug or teardown
-  copy is missing, a slug/component key differs, or supplied replay fixture data
-  is invalid. The launch-readiness build SHALL also reject unresolved draft
-  content and missing replay fixtures.
+  copy is missing or a slug/component key differs. The launch-readiness build
+  SHALL also reject unresolved draft content.
 - **CONTENT-03 — WHEN** a valid pattern route is generated, **THE SYSTEM SHALL**
   render its typed metadata and teardown copy from the same validated slug.
 

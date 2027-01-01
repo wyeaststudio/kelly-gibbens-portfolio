@@ -50,11 +50,15 @@ dependency exists because a later spec mentions it as an approved candidate.
 
 | Route              | Responsibility                                                                                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | One-page portfolio: telemetry HUD and CMYK hero; four playable B2B patterns in a 2×2 Bento Grid; filterable career timeline; three-column competency matrix; minimal footer. |
+| `/`                | One-page portfolio: telemetry HUD and CMYK hero; six interactive B2B patterns in a responsive Bento grid; filterable career timeline; three-column competency matrix; minimal footer. |
 | `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, typed pattern metadata and teardown copy, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link.              |
 
 ### Page-level invariants
 
+- The Bento grid contains the multi-filter combobox, tactile state machine,
+  directional stepper, token and contrast inspector, density switcher, and
+  scroll data overlay. Each card links to its matching `/patterns/[slug]`
+  teardown.
 - App Router only; use `app/` routes and Route Handlers. Do not create Pages
   Router files.
 - Use one page-level `<h1>`, semantic landmarks, a skip link to the main
@@ -72,7 +76,7 @@ dependency exists because a later spec mentions it as an approved candidate.
 - Use Server Components by default. Client Components are limited to
   browser-dependent or interactive leaves.
 - Typed exports in `content/data/portfolio.ts` are the direct source of truth for site
-  settings, skills, experience, pattern metadata, and seeded review fixtures.
+  settings, skills, experience, and pattern metadata.
   Server Components import the module directly; long-form teardown narratives
   live in `content/patterns/*.md` and are loaded at build time. There is no
   CMS, remote content fetch, ISR invalidation, or webhook dependency.
@@ -92,11 +96,11 @@ app/
   patterns/[slug]/page.tsx
   layout.tsx
   page.tsx
-  api/
-    review/route.ts
 components/
   bento/
-    AiReviewSandbox.tsx
+    TokenInspector.tsx
+    DensitySwitcher.tsx
+    ScrollDataOverlay.tsx
   experience/ExperienceTimeline.tsx
   experience/SkillMatrix.tsx
   hero/TelemetryHud.tsx
@@ -111,10 +115,11 @@ content/
     combobox.md
     state-machine.md
     stepper.md
-    ai-review-streamer.md
+    token-inspector.md
+    density-switcher.md
+    scroll-data-overlay.md
 lib/
   validatePortfolio.ts
-  reviewSchema.ts
 public/
   Kelly_Gibbens_Resume.pdf
 styles/
@@ -134,7 +139,9 @@ The structured TypeScript contracts and Markdown pairing rules are defined in
 [`02 — Hybrid Content Data`](./02-agent-hybrid-content.md). TypeScript must
 reject invalid component registry keys; build-time validation must fail on
 missing or duplicate slugs, missing/orphaned Markdown bodies, and mismatched
-metadata/body keys. Resolve any other root-spec/current-code mismatch by asking
+metadata/body keys. The current content registry and `02` still describe the
+former AI review pattern; coordinate their migration to the six-cell lineup
+with the content owner before integrating the new routes. Resolve any other root-spec/current-code mismatch by asking
 the operator rather than overwriting existing work.
 
 ## Global non-negotiable constraints
@@ -224,7 +231,7 @@ override it.
   Tailwind mapping, global styling, focus, and print.
 - [04 — Hero components agent](./04-agent-hero-components.md): live telemetry
   and pointer-driven CMYK plates.
-- [05 — Bento sandboxes agent](./05-agent-bento-sandboxes.md): cards, four
+- [05 — Bento sandboxes agent](./05-agent-bento-sandboxes.md): cards, six
   demos, keyboard behavior, and transition-name contract.
 - [06 — QA/accessibility agent](./06-agent-qa-accessibility.md): functional,
   assistive-tech, print, motion, and Lighthouse verification.
