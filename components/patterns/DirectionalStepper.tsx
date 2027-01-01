@@ -69,16 +69,22 @@ export default function DirectionalStepper() {
     changeStep(step + 1);
   }
 
-  function handleNavigationKey(event: KeyboardEvent<HTMLElement>) {
-    if (!(event.target instanceof HTMLButtonElement) || pending ||
-      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.key === 'ArrowRight' && step < 3) {
+  function handleNavigationKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (pending || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'ArrowRight' && index < steps.length - 1) {
       event.preventDefault();
-      moveForward();
-    } else if (event.key === 'ArrowLeft' && step > 0) {
+      if (index === step) {
+        moveForward();
+      } else if (index + 1 === step) {
+        headingRef.current?.focus();
+      } else {
+        setError(null);
+        changeStep(index + 1);
+      }
+    } else if (event.key === 'ArrowLeft' && index > 0) {
       event.preventDefault();
       setError(null);
-      changeStep(step - 1);
+      changeStep(index - 1);
     }
   }
 
@@ -179,7 +185,7 @@ export default function DirectionalStepper() {
   return (
     <div className="flex min-w-0 flex-col gap-4 text-body">
       <p>Use fictional details. Nothing is sent or saved.</p>
-      <nav aria-label="Account setup steps" onKeyDown={handleNavigationKey}>
+      <nav aria-label="Account setup steps">
         <ol className="grid grid-cols-4 gap-1">
           {steps.map((label, index) => {
             const state = index < step ? 'Completed' : index === step ? 'Current' : 'Upcoming';
@@ -187,6 +193,7 @@ export default function DirectionalStepper() {
               <li key={label} className="min-w-0">
                 <button type="button" disabled={pending || index > step} aria-current={index === step ? 'step' : undefined}
                   onClick={() => { setError(null); changeStep(index); }}
+                  onKeyDown={(event) => handleNavigationKey(event, index)}
                   className="flex min-h-11 w-full flex-col items-start gap-1 rounded-sm text-left disabled:cursor-not-allowed">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full border border-foreground" aria-hidden="true">
                     {index < step ? <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"><path d="m3 8 3 3 7-7" /></svg> : index + 1}
