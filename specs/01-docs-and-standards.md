@@ -97,7 +97,7 @@ Use the current official page and any version selector/changelog it links to; th
 ### Hybrid content layer
 
 - Typed exports in `content/data/portfolio.ts` own site settings, skill groups,
-  experience entries, pattern metadata, and replay fixtures. Long-form teardown
+  experience entries and pattern metadata. Long-form teardown
   narratives live in `content/patterns/*.md`; pair them with metadata at build
   time. There is no CMS or remote content fetch.
 - TypeScript checks required fields and the finite pattern component-key union.
@@ -125,3 +125,6 @@ Use the current official page and any version selector/changelog it links to; th
 ## Dependency decision log
 
 The task agent must include any proposed new package, exact version, reason, and relevant official documentation in its approval request. Do not update this table in place of asking the operator.
+
+- `react-markdown` `10.1.0`: approved for server-rendering local pattern
+  narratives as Markdown data. Reference: [react-markdown 10.1.0](https://github.com/remarkjs/react-markdown/tree/10.1.0).

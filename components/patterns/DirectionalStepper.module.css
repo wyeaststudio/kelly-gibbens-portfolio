@@ -1,0 +1,44 @@
+.rail {
+  transition: transform var(--motion-duration-state, 220ms)
+    var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.enterForward,
+.enterBackward,
+.exitForward,
+.exitBackward {
+  animation-duration: var(--motion-duration-state, 220ms);
+  animation-timing-function: var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  animation-fill-mode: both;
+}
+
+.enterForward { animation-name: enterForward; }
+.enterBackward { animation-name: enterBackward; }
+.exitForward { animation-name: exitForward; }
+.exitBackward { animation-name: exitBackward; }
+
+@keyframes enterForward {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes enterBackward {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes exitForward {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-12px); }
+}
+
+@keyframes exitBackward {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail { transition: none; }
+  .enterForward, .enterBackward { animation: none; }
+  .outgoing { display: none; }
+}

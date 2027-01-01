@@ -21,7 +21,7 @@ collaborators.
 - Keep the portfolio itself fast, legible, keyboard-operable, and inspectable in
   the public Next.js codebase.
 - Use typed exports in `content/data/portfolio.ts` as the source of truth for site
-  settings, skills, pattern metadata, experience, and replay fixtures. Keep
+  settings, skills, pattern metadata, and experience. Keep
   long-form teardown narratives in `content/patterns/*.md`.
 - Support SEO, GEO, and AEO with accurate metadata, crawlable semantic content,
   and verified structured data. Follow
@@ -45,7 +45,7 @@ restrained visual emphasis.
 
 | Route              | Purpose                                                                                                                                               |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | Single-page portfolio: telemetry HUD and CMYK hero, 2×2 playable B2B Bento Grid, filterable career timeline, competencies matrix, and minimal footer. |
+| `/`                | Single-page portfolio: telemetry HUD and CMYK hero, six playable B2B Bento cells, filterable career timeline, competencies matrix, and minimal footer. |
 | `/patterns/[slug]` | Full-screen teardown of one pattern, including a live interactive stage and implementation/design rationale.                                          |
 
 Use the App Router. Prefer React Server Components for page shells, typed
@@ -60,7 +60,7 @@ a remote service or CMS at runtime.
 
 1. Skip-to-content link and site header/identity.
 2. Telemetry HUD and CMYK Hero.
-3. 2×2 Playable B2B Bento Grid.
+3. Six-cell Playable B2B Bento Grid.
 4. Filterable Career Pedigree Timeline.
 5. Three-column Core Competencies Matrix.
 6. Minimal footer with quiet secondary links.
@@ -142,24 +142,26 @@ move to the destination immediately.
 - Use a static layered composition as the baseline so the hero works without
   JavaScript.
 
-### 2×2 Playable B2B Bento Grid
+### Playable B2B Bento Grid
 
-Use four clearly labeled, independently operable examples. Each cell should
+Use six clearly labeled, independently operable examples. Arrange them in one
+column on mobile and two on tablet and desktop. Each cell should
 include a short statement of the problem it demonstrates and a link to its full
 teardown. Controls must have visible focus, accessible names, and usable touch
 targets.
 
 #### Cell 1 — `MultiFilterCombobox`
 
-- Present a dense mock data table with instant filtering across realistic
-  fields.
+- Present a fictional user table with online/offline status, instant name
+  search, and role/status filters. Match any selection within a category and
+  combine categories.
 - Support multi-select filters shown as removable pills, and a **Comfortable /
   Compact** density toggle.
 - Implement combobox/listbox semantics using an established accessible pattern:
   text entry, announced result count, highlighted option, selected state, and
   clear/remove controls.
-- Keyboard behavior: `ArrowUp`/`ArrowDown` navigate options; `Enter` or `Space`
-  selects; `Escape` closes the popup (and preserves the typed query unless
+- Keyboard behavior: `ArrowUp`/`ArrowDown` navigate options; `Enter` selects
+  and Space remains available for typing; `Escape` closes the popup (and preserves the typed query unless
   explicitly cleared); `Tab` follows normal document order.
 - Keep filtering local and deterministic. The example must still communicate its
   table data and current filters to screen readers.
@@ -180,10 +182,19 @@ targets.
 
 #### Cell 3 — `DirectionalStepper`
 
+- Model an account setup form with Profile, Organization, Preferences, and a
+  final Review step. Validate labeled required fields before advancing; show
+  associated errors and focus the error summary or first invalid field.
+- Summarize current answers on Review and allow users to return and edit them.
+  Revalidate edits before returning to Review.
+- Provide a mock Submit action with selectable success/error simulation,
+  pending feedback, duplicate-submit prevention, and retry without losing
+  answers. Do not send or store account data.
 - Provide **Back** and **Next** actions, clickable completed nodes, a progress
   rail animated with `scaleX`, and an SVG checkmark state animation.
-- Support `ArrowLeft`/`ArrowRight` when focus is within the stepper, without
-  hijacking those keys elsewhere. Keep `Tab` navigation predictable.
+- Support `ArrowLeft`/`ArrowRight` on step navigation controls without
+  overriding form-control keys or bypassing validation. Keep `Tab` navigation
+  predictable.
 - Completed nodes can be revisited; distinguish current, completed, and upcoming
   states using text/semantics as well as visuals.
 - On step change, move focus to an appropriate step heading or announce the new
@@ -192,20 +203,16 @@ targets.
 - Honor reduced motion; the progress state must be correct even when animation
   is removed.
 
-#### Cell 4 — `AiReviewSandbox`
+#### Cells 4–6 — Design system and scroll demos
 
-- Show a compact split sandbox: a seeded mini UI card beside Run Review / Stop
-  and Live / Drop / Error segmented controls.
-- Stream findings from `app/api/review/route.ts` using the Vercel AI SDK,
-  structured output, Zod validation, and lightweight per-IP limiting.
-- Use deterministic `content/data/portfolio.ts` fixtures for a visible `Replay` fallback
-  when rate-limited.
-- Stop with `AbortController` while preserving streamed findings. Finding
-  hover/focus highlights the target in the mini card with `data-active="true"`
-  and a one-line token diff.
-- Apply Fix patches only after strict Zod allowlisting, update the live preview
-  immediately, and maintain a `useState` undo stack for Cmd+Z, Undo, and Reset.
-- Keep applied fixes across Drop/Error recovery and retry banners.
+- `TokenInspector` previews live Light/Dark tokens and contrast, with accessible
+  copy feedback.
+- `DensitySwitcher` changes a mock record's density without shifting content
+  outside the card.
+- `ScrollDataOverlay` collapses a fictional campaign card when its scroll
+  viewport's top sentinel leaves view and expands it on return or manual activation.
+- Follow the interaction and accessibility contracts in
+  [`specs/05-agent-bento-sandboxes.md`](./specs/05-agent-bento-sandboxes.md).
 
 ### Full-screen teardown template — `/patterns/[slug]`
 
@@ -307,7 +314,7 @@ targets.
 ## 3. Hybrid local-data specification
 
 Typed exports in `content/data/portfolio.ts` are the source of truth for site
-settings, skills, experience, pattern metadata, and AI review fixtures. Pair
+settings, skills, experience, and pattern metadata. Pair
 long-form `content/patterns/*.md` narratives with those records at build time.
 No CMS, remote content fetch, ISR invalidation, or webhook is used.
 
@@ -317,8 +324,9 @@ Experience records are Wy'east Digital Studio, Nike, Lithia Motors
 Communications. Omit KDG Online.
 
 The pattern component-key registry is restricted to `combobox`,
-`state-machine`, `stepper`, or `ai-review-streamer`; each slug must match its
-component key. Keep unverified copy marked `[TODO]`; do not publish unresolved
+`state-machine`, `stepper`, `token-inspector`, `density-switcher`, or
+`scroll-data-overlay`; each slug must match its component key. All six
+implementations are original. Keep unverified copy marked `[TODO]`; do not publish unresolved
 required placeholders.
 
 The timeline and `@media print` resume read local experience/skills data.
@@ -341,16 +349,16 @@ Prompt 1 additional requirement: show the shared, labeled **System / Light /
 Dark** theme selector in the site header. The default System state follows the
 operating-system preference.
 
-### Prompt 2 — 2×2 B2B Bento Grid
+### Prompt 2 — Six-cell B2B Bento Grid
 
 ```text
-Design a responsive 2×2 “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio, using the attached Figma Design System. Each card should look like a believable enterprise product surface and link to a full pattern teardown. Card 1: a dense mock data table with a multi-filter combobox, removable filter pills, and Comfortable/Compact density toggle. Card 2: a tactile action button/card with Instant, 800ms, and Error modes plus pending/success/error states. Card 3: a directional multi-step flow with Back/Next, completed/current/upcoming nodes, and a progress rail. Card 4: a split Streaming AI Review sandbox with a mini UI card showing contrast, token-spacing, and focus/ARIA flaws, Run Review/Stop controls, Live/Drop/Error modes, streamed findings, Replay badge, target highlighting, token diffs, Apply Fix, Undo/Reset, and recovery banners. Show desktop two-column and mobile one-column layouts, keyboard affordance annotations, strong contrast, and reduced-motion alternatives.
+Design a responsive six-cell “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio using the attached Figma Design System. Include a multi-filter combobox, tactile state machine, account setup stepper with review, token and contrast inspector, density switcher, and scroll data overlay. Each card links to its full pattern teardown. Show one column on mobile and two on tablet and desktop; annotate keyboard behavior, contrast, and reduced-motion alternatives.
 ```
 
 ### Prompt 3 — Full-Screen `/patterns/[slug]` Teardown Route
 
 ```text
-Design the full-screen pattern teardown template for /patterns/[slug], consistent with the attached Figma Design System. Include a clear back link, pattern title/category, live demo stage, compact toolbar, and a desktop two-column reading layout with implementation narrative and a sticky “Spec & Trade-Offs” card. Include a keyboard/accessibility shortcuts table with `Cmd+Z` for AI review undo. Stack columns on mobile. Annotate React `<ViewTransition>` snapshots named by slug, normal link fallback, and browser Back/Forward behavior. Content must remain understandable with motion disabled. Include focus-visible, light/dark, reduced-motion, narrow viewport, and screen-reader annotations.
+Design the full-screen pattern teardown template for /patterns/[slug], consistent with the attached Figma Design System. Include a clear back link, pattern title/category, live demo stage, compact toolbar, and a desktop two-column reading layout with implementation narrative and a sticky “Spec & Trade-Offs” card. Include a keyboard/accessibility shortcuts table for the implemented demo. Stack columns on mobile. Annotate React `<ViewTransition>` snapshots named by slug, normal link fallback, and browser Back/Forward behavior. Content must remain understandable with motion disabled. Include focus-visible, light/dark, reduced-motion, narrow viewport, and screen-reader annotations.
 ```
 
 ### Prompt 4 — Experience Timeline & Footer
@@ -369,16 +377,15 @@ Design the career timeline, three-column competencies matrix, and minimal footer
 │   ├── patterns/
 │   │   └── [slug]/
 │   │       └── page.tsx
-│   ├── api/
-│   │   └── review/
-│   │       └── route.ts
 │   ├── layout.tsx
 │   ├── page.tsx
 │   ├── template.tsx
 │   └── globals.css
 ├── components/
 │   ├── bento/
-│   │   └── AiReviewSandbox.tsx
+│   │   ├── TokenInspector.tsx
+│   │   ├── DensitySwitcher.tsx
+│   │   └── ScrollDataOverlay.tsx
 │   ├── experience/
 │   │   ├── CareerTimeline.tsx
 │   │   └── SkillsMatrix.tsx
@@ -400,10 +407,11 @@ Design the career timeline, three-column competencies matrix, and minimal footer
 │       ├── combobox.md
 │       ├── state-machine.md
 │       ├── stepper.md
-│       └── ai-review-streamer.md
+│       ├── token-inspector.md
+│       ├── density-switcher.md
+│       └── scroll-data-overlay.md
 ├── lib/
-│   ├── validatePortfolio.ts
-│   └── reviewSchema.ts
+│   └── validatePortfolio.ts
 ├── styles/
 │   └── print.css
 ├── public/
@@ -419,15 +427,7 @@ records directly from `content/data/portfolio.ts` in Server Components.
 
 ### Environment
 
-No CMS or content-specific environment variables are required. The
-`app/api/review/route.ts` provider requires one of `ANTHROPIC_API_KEY` or
-`GEMINI_API_KEY`.
-
-```dotenv
-ANTHROPIC_API_KEY=
-# or
-GEMINI_API_KEY=
-```
+No CMS or content-specific environment variables are required.
 
 Set the production site URL in the deployment environment and the local URL
 for development only if the metadata implementation needs it. Never commit
@@ -470,10 +470,9 @@ with project settings.
 - [ ] Production routes use typed `content/data/portfolio.ts` records and paired
       Markdown narratives, with useful not-found states.
 - [ ] Typecheck/build fail on invalid structured types or component keys,
-      missing/duplicate slugs, invalid provenance, invalid replay fixtures, and
+      missing/duplicate slugs, invalid provenance, and
       missing/orphaned narratives. Before launch,
-      `PORTFOLIO_LAUNCH_CHECK=1 npm run build` rejects unfinished required copy
-      and missing replay fixtures.
+      `PORTFOLIO_LAUNCH_CHECK=1 npm run build` rejects unfinished required copy.
 - [ ] Home page has exactly one `<h1>`, a skip link, semantic landmarks,
       descriptive metadata, and a valid canonical URL.
 - [ ] All interactions work using keyboard alone, including combobox, filters,
@@ -495,7 +494,7 @@ with project settings.
       `specs/06-agent-qa-accessibility.md` on the final release candidate,
       records task outcomes and finding dispositions, and makes the launch
       decision before go-live.
-- [ ] A typed-data or review-fixture change appears after a successful
+- [ ] A typed-data change appears after a successful
       deployment; no
       remote content service, webhook, or on-demand revalidation is required.
 - [ ] No content-service credentials or webhook secrets are present in source,

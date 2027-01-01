@@ -70,6 +70,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${instrumentSans.variable} ${ibmPlexMono.variable} min-h-full antialiased`}
       suppressHydrationWarning
     >

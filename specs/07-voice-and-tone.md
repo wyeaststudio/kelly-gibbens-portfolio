@@ -178,11 +178,12 @@ the placeholder into a published claim.
   Include the keyboard affordance in the copy when it helps.
 - Keep button labels short and explicit: “Try again,” “Next step,” or “Clear
   filters,” not “Experience the magic.”
-- Approved titles and prompts for the planned demos:
-  - **Multi-filter combobox:** Filter a table with multiple selections.
-  - **Tactile state machine:** Switch between instant, delayed, and error states.
-  - **Directional stepper:** Move between steps and revisit completed ones.
-  - **AI review sandbox:** Review a sample interface, then apply or undo fixes.
+- Titles and prompts live in `content/data/portfolio.ts`. Describe each demo
+  in plain language rather than using its internal component name as the public
+  title.
+- Write titles for an experienced product audience. Use familiar product and
+  engineering terms when they add precision; avoid vague or patronizing
+  simplification.
 - These are original implementations; the combobox is inspired by products Kelly
   previously worked on. Verify that each implementation matches its prompt
   before publishing.

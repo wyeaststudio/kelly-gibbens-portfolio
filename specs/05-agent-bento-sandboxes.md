@@ -4,7 +4,7 @@
 
 ## Mission and hard scope
 
-Build `BentoCard.tsx` and four self-contained, inspectable sandboxes under
+Build `BentoCard.tsx` and six self-contained, inspectable sandboxes under
 `components/patterns/` and `components/bento/`. Deliver realistic interactions
 that remain usable with keyboard, screen reader, touch, reduced motion, and no
 animation support.
@@ -23,22 +23,23 @@ animation support.
 - `components/patterns/MultiFilterCombobox.tsx`
 - `components/patterns/TactileStateMachine.tsx`
 - `components/patterns/DirectionalStepper.tsx`
-- `components/bento/AiReviewSandbox.tsx`
+- `components/bento/TokenInspector.tsx`
+- `components/bento/DensitySwitcher.tsx`
+- `components/bento/ScrollDataOverlay.tsx`
 - Local CSS module(s) only when component-local styling is needed.
 
 ## Shared interaction contract
 
 - Prefer separate `'use client'` leaves for local interaction. Keep static labels, surrounding page sections, and route shell server-rendered.
-- The other three examples use deterministic local mock data. The AI review
-sandbox uses `app/api/review/route.ts` only for live review requests and
-`content/data/portfolio.ts` fixtures for deterministic Replay fallback.
+- Use deterministic local data where a demo needs sample content.
 - Use native HTML controls where appropriate, semantic tables, labels, and buttons. Provide visible focus, accessible names, usable touch targets, and `aria-live="polite"` only for meaningful state/result changes.
-- No React state updates from pointer/scroll/RAF loops. Keep AI review async
-  state updates discrete and outside scroll/pointer listeners.
+- No React state updates from pointer/scroll/RAF loops.
 - Use CSS-only `transform`/`opacity` motion; honor `prefers-reduced-motion`. Motion is never required for state comprehension or task completion.
 
 ## Bento cards and route transition contract
 
+- Arrange six cells in one column on mobile and two columns on tablet and
+  desktop.
 - Each card has a concise title, problem statement, demo, and real link to its canonical `/patterns/[slug]` route.
 - Nested controls inside a card must have independent, usable hit targets.
   Activating a child control must not unexpectedly activate the surrounding
@@ -51,14 +52,19 @@ sandbox uses `app/api/review/route.ts` only for live review requests and
   teardown stage. Add `app/template.tsx` wrapping route transitions with
   `<ViewTransition default="none">`, keyed by pathname.
 - Coordinate the exact slug/name mapping with the route integration owner. Do not add `view-transition-name` broadly to every card, causing duplicate names.
+- Coordinate the `token-inspector`, `density-switcher`, and
+  `scroll-data-overlay` slugs with the route owner.
 
 ## Sandbox behavior
 
 ### 1. `MultiFilterCombobox`
 
-- Provide a dense, deterministic mock table with instant local filtering, multi-select options, removable selected pills, and a **Comfortable / Compact** density toggle.
+- Provide a deterministic table of fictional users with online/offline status.
+  Search names and filter by role and status; selections within one category
+  match any selected value, while categories combine. Include removable selected
+  pills and a **Comfortable / Compact** density toggle.
 - Use a coherent combobox/listbox pattern with `aria-expanded`, `aria-controls`, active descendant/highlight, selected state, and announced result count. Keep IDs unique and popup labels programmatically connected.
-- `ArrowUp`/`ArrowDown` navigate options; `Enter` or `Space` selects; `Escape` closes without clearing the query unless explicitly requested; `Tab` follows normal document order. Do not trap focus or steal browser shortcuts.
+- `ArrowUp`/`ArrowDown` navigate options; `Enter` selects; `Escape` closes without clearing the query unless explicitly requested; `Tab` follows normal document order. Space remains available for text entry. Do not trap focus or steal browser shortcuts.
 - Announce only meaningful result updates. Ensure no-results, selected, and clear-filter states are understandable without color.
 
 ### 2. `TactileStateMachine`
@@ -69,39 +75,99 @@ sandbox uses `app/api/review/route.ts` only for live review requests and
 
 ### 3. `DirectionalStepper`
 
+- Present a mock account setup form with Profile, Organization, Preferences,
+  and a final Review step. Require a display name, organization name, and
+  Compact / Comfortable interface density. Review summarizes the current
+  answers and lets users return to edit them.
+- Validate required fields before advancing or submitting. Show field-specific
+  errors connected to the inputs and direct focus to an error summary or the
+  first invalid field. Revalidate edits before allowing a return to Review.
+- On Review, provide a labeled success/error simulation control and a mock
+  Submit action. Show pending, success, and recoverable error states; prevent
+  duplicate submissions while pending and preserve answers for retry. The demo
+  must not send, store, or require real account data.
 - Implement **Back**/**Next**, clickable completed nodes, current/completed/upcoming semantics, a `scaleX` rail, and SVG checkmark state.
-- Support `ArrowLeft`/`ArrowRight` only when focus is within the stepper and only when the focused context is not an input/editable control. Preserve normal `Tab` sequence.
-- Document a consistent focus strategy on step changes: either focus the new step heading or keep focus on the activated control and announce the new step. Do not cause unexplained focus loss.
+- Support `ArrowLeft`/`ArrowRight` on step navigation controls without
+  overriding arrow keys in form fields or segmented controls. Forward keyboard
+  navigation must pass the same validation as Next. Preserve normal `Tab`
+  sequence.
+- Focus the new step heading on step changes; focus the invalid field when validation blocks progress. Keep focus on Submit during submission status changes.
+- Announce submission status and errors politely; retain focus or move it to
+  the status in a documented, predictable way.
 - Motion may animate the rail/check, but the state must be visible and correct with reduced motion.
 
-### 4. `AiReviewSandbox`
+### 4. `TokenInspector`
 
-- Render a compact split sandbox: a seeded mini UI card with three intentional
-  flaws (contrast, token spacing, and focus/ARIA) beside Run Review / Stop and
-  a segmented Live / Drop / Error mode control.
-- Power live streaming with `app/api/review/route.ts`, Claude or Gemini through
-  the Vercel AI SDK, structured output, and a Zod schema. Apply lightweight
-  per-IP rate limiting.
-  When rate-limited, use deterministic fixture data from `content/data/portfolio.ts`
-  and visibly badge the result as `Replay`.
-- `Stop` uses `AbortController` and preserves already-streamed findings.
-- Hover or keyboard focus on a finding sets `data-active="true"` on its target
-  element and shows a one-line token diff.
-- `Apply Fix` validates patches through strict Zod allowlisting in
-  `lib/reviewSchema.ts`, updates the live preview immediately, and pushes the
-  patch onto a `useState` undo stack. Support `Cmd+Z`, `Undo`, and `Reset`.
-- Drop and Error modes preserve applied fixes and show an inline
-  recovery/retry banner.
+- Show swatches for the live `--background`, `--foreground`, `--border`,
+  `--muted`, and `--ring` tokens in a card-scoped Light/Dark preview. Read the
+  actual Gibbens theme values; do not duplicate or invent palette values.
+  Switching the preview must not change the site's global theme.
+- Accept an initial preview theme as a prop; keep subsequent preview and copy
+  feedback state local to the card. Coordinate with the token owner if scoped
+  access to both themes requires changes outside this spec's file ownership.
+- Display the computed WCAG contrast ratio for `--foreground` against
+  `--background` and label normal-text results AAA (at least 7:1), AA (at
+  least 4.5:1), or Fail. Apply thresholds before rounding the displayed ratio.
+  Account for the source tokens' `oklch()` colors when computing relative
+  luminance; if a value cannot be resolved, report that rather than a guessed
+  ratio or conformance label.
+- Make each variable name a keyboard-operable copy button. On success, show
+  `Copied` and announce the copied name via `aria-live="polite"`. If clipboard
+  access is unavailable or fails, show and announce an actionable error; keep
+  the variable name selectable.
+- Label the preview control and expose its selected state; preserve visible focus
+  and normal Tab navigation.
+
+### 5. `DensitySwitcher`
+
+- Render one fictional candidate record with a labeled Compact / Default /
+  Comfortable segmented control. Accept an initial density as a prop; keep
+  subsequent selection state local to the card.
+- Use `--row-py` and `--text-scale` to control spacing and typography, including
+  line-height and secondary metadata visibility. Keep essential record content
+  available in every mode.
+- Use native radio-group keyboard behavior: Tab enters or leaves the group;
+  arrow keys change the selected mode. Expose the selected state, visible focus,
+  and accessible labels.
+- Reserve space for all density states so changing modes does not move the card
+  boundary or surrounding content at a fixed viewport. Do not clip content at
+  narrow widths or 200%/400% zoom.
+
+### 6. `ScrollDataOverlay`
+
+- Show deterministic mock rows in a keyboard-scrollable viewport labeled with
+  `role="region"` and `aria-label`. Overlay a fictional campaign card with an
+  illustration and a link to sample details inside the demo. Place it in an
+  isolated sticky or absolute overlay layer; its state changes must not move
+  rows, the card boundary, or surrounding content.
+- Observe a top sentinel inside the viewport using `IntersectionObserver` with
+  the viewport as its root. Collapse the expanded card when the sentinel leaves
+  view as the user scrolls down; expand it when the sentinel returns at the top.
+  Do not use a `scroll` listener to drive the effect.
+- Allow the user to collapse the expanded card and expand the collapsed pill by
+  pointer or keyboard. Keep manual state until the sentinel next crosses the
+  viewport boundary. Use labeled controls with visible focus; defer an automatic
+  collapse while focus remains inside the card content, and apply it when focus
+  leaves the overlay unless a later crossing or manual action supersedes it.
+- Keep mock rows and overlay actions usable without motion. Animate only
+  `transform` and `opacity`; switch immediately under reduced motion. If
+  `IntersectionObserver` is unavailable, keep the card expanded initially,
+  explain that automatic collapse is unavailable, and retain manual controls.
 
 ## Acceptance criteria
 
-- [ ] Four cards are individually labeled and link to their approved route slugs.
+- [ ] Six cards are individually labeled and link to their approved route slugs.
 - [ ] Nested interactive controls have independent hit targets and do not
       trigger the card link; focus can enter and leave each card without a trap.
 - [ ] Combobox keyboard flows, pills, density mode, empty results, and announcement behavior pass manual keyboard/screen-reader checks.
 - [ ] Tactile state covers instant/pending/delayed/error/retry, prevents duplicate activation, and reports busy status.
-- [ ] Stepper keyboard directions, completed-node navigation, focus outcome, accessible state, and reduced motion are verified.
-- [ ] AI review streaming, Replay fallback, stop preservation, patch validation,
-      undo/reset, and Drop/Error recovery all pass keyboard and screen-reader checks.
+- [ ] Stepper validation, review/edit, mock success/error/retry, keyboard
+      navigation, focus outcome, accessible state, and reduced motion are verified.
+- [ ] Token preview uses live theme values, reports the correct normal-text
+      contrast result, and supports copy success and failure with announcements.
+- [ ] Density selection works by keyboard and pointer; all modes preserve
+      content and leave the card boundary and surrounding content stationary.
+- [ ] Overlay sentinel, manual controls, keyboard access, stable layout, and
+      reduced-motion behavior are verified.
 - [ ] Matching view-transition names are coordinated with the teardown stage; standard links work with motion disabled/unsupported.
 - [ ] No heavy animation or UI package is added. Lint, typecheck, and build pass.

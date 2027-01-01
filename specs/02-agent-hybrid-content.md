@@ -23,14 +23,15 @@ content/
     combobox.md
     state-machine.md
     stepper.md
-    ai-review-streamer.md
+    token-inspector.md
+    density-switcher.md
+    scroll-data-overlay.md
 lib/
   validatePortfolio.ts
-  reviewSchema.ts
 ```
 
 `content/data/portfolio.ts` is the canonical source for structured values,
-experience, skills, pattern metadata, and review fixtures. Pattern narratives
+experience, skills, and pattern metadata. Pattern narratives
 are authored separately as Markdown. Do not create KDG Online experience data.
 
 ## Structured TypeScript data contracts
@@ -83,7 +84,8 @@ component key. Each record conforms to the typed contract:
 
 ```ts
 interface PatternMetadata {
-  slug: 'combobox' | 'state-machine' | 'stepper' | 'ai-review-streamer'
+  slug: 'combobox' | 'state-machine' | 'stepper'
+    | 'token-inspector' | 'density-switcher' | 'scroll-data-overlay'
   category: 'interaction' | 'systems' | 'architecture'
   order: number
   title: string
@@ -91,7 +93,7 @@ interface PatternMetadata {
   shortSummary: string
   interactionPrompt: string
   tags: readonly string[]
-  provenance: 'original' | 'recreation'
+  provenance: 'original'
   specAndTradeoffs: {
     constraints: readonly string[]
     decisions: readonly string[]
@@ -111,8 +113,7 @@ In addition, each record contains:
   context.
 - `shortSummary` is verified and concise; `interactionPrompt` is a specific
   instruction for the Bento interaction.
-- `tags` are approved strings. Do not imply original authorship for a
-  recreation.
+- `tags` are approved strings. All six demos are original implementations.
 - `specAndTradeoffs` contains documented constraints, decisions, and
   trade-offs; `accessibilityNotes` describe verified behavior.
 - `componentKey` is a code-owned registry key, never a path or imported module
@@ -125,7 +126,9 @@ type PatternComponentKey =
   | 'combobox'
   | 'state-machine'
   | 'stepper'
-  | 'ai-review-streamer'
+  | 'token-inspector'
+  | 'density-switcher'
+  | 'scroll-data-overlay'
 ```
 
 Require the metadata slug and component key to correspond:
@@ -135,18 +138,22 @@ Require the metadata slug and component key to correspond:
 | `combobox` | `combobox` | `content/data/portfolio.ts` |
 | `state-machine` | `state-machine` | `content/data/portfolio.ts` |
 | `stepper` | `stepper` | `content/data/portfolio.ts` |
-| `ai-review-streamer` | `ai-review-streamer` | `content/data/portfolio.ts` |
+| `token-inspector` | `token-inspector` | `content/data/portfolio.ts` |
+| `density-switcher` | `density-switcher` | `content/data/portfolio.ts` |
+| `scroll-data-overlay` | `scroll-data-overlay` | `content/data/portfolio.ts` |
 
-Use `[TODO: ...]` for unverified metadata. Do not invent pattern provenance,
-specifications, outcomes, or accessibility behavior.
+Use `[TODO: ...]` for unverified metadata. Do not invent specifications,
+outcomes, or accessibility behavior.
 
 ## Loader and route integration
 
 - `content/data/portfolio.ts` owns explicit typed site settings, skill groups,
-  experience entries, pattern metadata, and replay fixtures.
+  experience entries, and pattern metadata.
 - Long-form teardowns live in `content/patterns/<slug>.md`, without frontmatter.
   Pair and validate the files with metadata at build time; do not require a
   remote content fetch.
+- Render the narratives as Markdown data with the approved `react-markdown`
+  `10.1.0` dependency; do not execute Markdown as code.
 - `/patterns/[slug]` generates routes from validated metadata using
   `generateStaticParams`; pair metadata and teardown copy by slug. Await the
   Promise-valued `params` object. An unknown slug uses the App Router not-found
@@ -156,13 +163,12 @@ specifications, outcomes, or accessibility behavior.
 
 ## Environment and deployment
 
-- Use only `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` for the review provider.
-  Do not add CMS credentials, webhook secrets, or content-runtime variables.
+- Do not add CMS credentials, webhook secrets, or content-runtime variables.
 - The production build validates structured records and Markdown pairing. Draft
-  placeholders and an empty replay fixture collection are allowed while demos
-  are in development, but must never be treated as launch-ready.
+  placeholders are allowed while demos are in development, but must never be
+  treated as launch-ready.
 - Before launch, run `PORTFOLIO_LAUNCH_CHECK=1 npm run build` to reject
-  unresolved placeholders and require at least one valid replay fixture.
+  unresolved placeholders.
   This flag is a local build check, not an API credential.
 - Run `npm test` for the focused content-validation tests.
 - A content edit takes effect after a successful deployment; there is no
@@ -177,13 +183,11 @@ specifications, outcomes, or accessibility behavior.
 - [ ] The experience set includes Wy'east, Nike, Lithia/Driveway, CloudBolt,
       and the compact Earlier Experience 2015–2019 group; KDG Online is absent.
 - [ ] Pattern metadata has all required fields and a type-checked
-      `componentKey` from the exact four-key registry.
+      `componentKey` from the exact six-key registry and original provenance.
 - [ ] Each pattern has one paired teardown in `content/patterns/*.md`.
 - [ ] Missing/duplicate slugs, mismatched component keys, invalid provenance,
-      invalid replay fixtures, and missing/orphaned Markdown bodies fail the
-      production build.
-- [ ] The launch-readiness build fails on required `[TODO]` values and missing
-      replay fixtures.
+      and missing/orphaned Markdown bodies fail the production build.
+- [ ] The launch-readiness build fails on required `[TODO]` values.
 - [ ] The validated typed content layer exposes data for pattern routes, Bento
       cards, timeline, and print resume; consumer integration is verified in
       the owning UI and route-integration phases, not required to complete

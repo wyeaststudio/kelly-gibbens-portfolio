@@ -45,7 +45,9 @@ export type PatternComponentKey =
   | 'combobox'
   | 'state-machine'
   | 'stepper'
-  | 'ai-review-streamer';
+  | 'token-inspector'
+  | 'density-switcher'
+  | 'scroll-data-overlay';
 
 export interface PatternMetadata {
   slug: PatternComponentKey;
@@ -56,7 +58,7 @@ export interface PatternMetadata {
   shortSummary: string;
   interactionPrompt: string;
   tags: readonly string[];
-  provenance: 'original' | 'recreation';
+  provenance: 'original';
   specAndTradeoffs: {
     constraints: readonly string[];
     decisions: readonly string[];
@@ -227,81 +229,137 @@ export const patterns = [
     slug: 'combobox',
     category: 'interaction',
     order: 1,
-    title: 'Multi-filter combobox',
+    title: 'Search and Filter Users by data',
     eyebrow: '',
-    shortSummary: '[TODO: approved short summary]',
-    interactionPrompt: 'Filter a table with multiple selections.',
-    tags: ['[TODO: approved tag]'],
+    shortSummary: 'Search sample users by name, role, and online status.',
+    interactionPrompt: 'Search by name, or choose role and status filters.',
+    tags: ['Filtering', 'Keyboard'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['[TODO: documented constraint]'],
-      decisions: ['[TODO: documented decision]'],
-      tradeoffs: ['[TODO: documented tradeoff]'],
+      constraints: ['Name search and selected filters need to work together.'],
+      decisions: ['Match any selection within a filter group and combine the role and status groups.'],
+      tradeoffs: ['The small, local dataset does not demonstrate server-side filtering or large result sets.'],
     },
-    accessibilityNotes: ['[TODO: verified accessibility behavior]'],
+    accessibilityNotes: ['Use the arrow keys and Enter to choose filters; Escape closes the list.'],
     componentKey: 'combobox',
   },
   {
     slug: 'state-machine',
     category: 'systems',
     order: 2,
-    title: 'Tactile state machine',
+    title: 'Save states and recovery',
     eyebrow: '',
-    shortSummary: '[TODO: approved short summary]',
-    interactionPrompt: 'Switch between instant, delayed, and error states.',
-    tags: ['[TODO: approved tag]'],
+    shortSummary: 'A simulated save with instant, delayed, and error responses.',
+    interactionPrompt: 'Choose a response, then simulate a save.',
+    tags: ['Feedback', 'Interaction'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['[TODO: documented constraint]'],
-      decisions: ['[TODO: documented decision]'],
-      tradeoffs: ['[TODO: documented tradeoff]'],
+      constraints: ['A pending save must not start a second simulation.'],
+      decisions: ['Keep status messages separate from the button animation.'],
+      tradeoffs: ['The response is simulated; no request is sent and no data is saved.'],
     },
-    accessibilityNotes: ['[TODO: verified accessibility behavior]'],
+    accessibilityNotes: ['Status changes use a live region, and reduced motion removes the press animation.'],
     componentKey: 'state-machine',
   },
   {
     slug: 'stepper',
     category: 'interaction',
     order: 3,
-    title: 'Directional stepper',
+    title: 'Guided Account setup',
     eyebrow: '',
-    shortSummary: '[TODO: approved short summary]',
-    interactionPrompt: 'Move between steps and revisit completed ones.',
-    tags: ['[TODO: approved tag]'],
+    shortSummary: 'A sample account setup with validation, review, and retry.',
+    interactionPrompt: 'Complete each step, then review and submit the simulation.',
+    tags: ['Forms', 'Validation'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['[TODO: documented constraint]'],
-      decisions: ['[TODO: documented decision]'],
-      tradeoffs: ['[TODO: documented tradeoff]'],
+      constraints: ['Required fields must be valid before moving forward.'],
+      decisions: ['Return focus to the step heading after navigation or to the field that needs attention.'],
+      tradeoffs: ['The submission is simulated; the form does not create an account.'],
     },
-    accessibilityNotes: ['[TODO: verified accessibility behavior]'],
+    accessibilityNotes: ['Step controls support arrow keys; form fields keep their normal keyboard behavior.'],
     componentKey: 'stepper',
   },
   {
-    slug: 'ai-review-streamer',
+    slug: 'token-inspector',
     category: 'systems',
     order: 4,
-    title: 'AI review sandbox',
+    title: 'Theme tokens and text contrast',
     eyebrow: '',
-    shortSummary: '[TODO: approved short summary]',
-    interactionPrompt: 'Review a sample interface, then apply or undo fixes.',
-    tags: ['[TODO: approved tag]'],
+    shortSummary: 'Preview light and dark colors, check text contrast, and copy token names.',
+    interactionPrompt: 'Switch the preview theme or copy a token name.',
+    tags: ['Color', 'Design tokens'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['[TODO: documented constraint]'],
-      decisions: ['[TODO: documented decision]'],
-      tradeoffs: ['[TODO: documented tradeoff]'],
+      constraints: ['The preview must not change the site-wide theme.'],
+      decisions: ['Read the preview colors from the theme variables before calculating contrast.'],
+      tradeoffs: ['The contrast check covers foreground on background, not every color combination.'],
     },
-    accessibilityNotes: ['[TODO: verified accessibility behavior]'],
-    componentKey: 'ai-review-streamer',
+    accessibilityNotes: ['Copy and contrast feedback use live regions; token names can be selected if copying fails.'],
+    componentKey: 'token-inspector',
+  },
+  {
+    slug: 'density-switcher',
+    category: 'interaction',
+    order: 5,
+    title: 'Adjusting record density',
+    eyebrow: '',
+    shortSummary: 'Compare three ways to display the same sample candidate.',
+    interactionPrompt: 'Switch between compact, default, and comfortable.',
+    tags: ['Layout', 'Density'],
+    provenance: 'original',
+    specAndTradeoffs: {
+      constraints: ['Changing density should not move the surrounding card.'],
+      decisions: ['Reserve space for all three versions of the record.'],
+      tradeoffs: ['The reserved space stays in place even when the compact record needs less room.'],
+    },
+    accessibilityNotes: ['Native radio controls support keyboard selection; only the chosen record is exposed.'],
+    componentKey: 'density-switcher',
+  },
+  {
+    slug: 'scroll-data-overlay',
+    category: 'interaction',
+    order: 6,
+    title: 'Sticky Toast Campaign',
+    eyebrow: '',
+    shortSummary: 'A sample campaign card collapses as you scroll through a feed.',
+    interactionPrompt: 'Scroll the feed or use the campaign control.',
+    tags: ['Scrolling', 'Interaction'],
+    provenance: 'original',
+    specAndTradeoffs: {
+      constraints: ['The overlay must not move the feed or hide a focused link when it changes.'],
+      decisions: ['Watch a sentinel at the top of the feed and keep a manual toggle available.'],
+      tradeoffs: ['Without IntersectionObserver, the card only changes through the manual control.'],
+    },
+    accessibilityNotes: ['The feed can be scrolled with a keyboard; automatic collapse waits while its link has focus.'],
+    componentKey: 'scroll-data-overlay',
   },
 ] satisfies readonly PatternMetadata[];
 
-export interface ReviewReplayFixture {
-  id: string;
-  target: string;
-  finding: string;
-  tokenDiff: string;
-}
-
-export const reviewReplayFixtures: readonly ReviewReplayFixture[] = [];
+export const patternKeyboardShortcuts = {
+  combobox: [
+    { keys: 'Up / Down', action: 'Move through the filter options.' },
+    { keys: 'Enter', action: 'Select or remove the highlighted filter.' },
+    { keys: 'Escape', action: 'Close the filter list without clearing the search.' },
+  ],
+  'state-machine': [
+    { keys: 'Arrow keys', action: 'Choose a simulated response in the radio group.' },
+    { keys: 'Enter / Space', action: 'Run or retry the simulation.' },
+  ],
+  stepper: [
+    { keys: 'Left / Right', action: 'Move between steps from the step navigation; forward movement requires valid fields.' },
+    { keys: 'Enter / Space', action: 'Activate a step or form action.' },
+  ],
+  'token-inspector': [
+    { keys: 'Arrow keys', action: 'Choose a preview theme in the radio group.' },
+    { keys: 'Enter / Space', action: 'Copy the selected token name.' },
+  ],
+  'density-switcher': [
+    { keys: 'Arrow keys', action: 'Choose a density in the radio group.' },
+    { keys: 'Tab', action: 'Enter or leave the density control.' },
+  ],
+  'scroll-data-overlay': [
+    { keys: 'Arrow keys / Page Up / Page Down', action: 'Scroll when the sample feed has focus.' },
+    { keys: 'Enter / Space', action: 'Expand or collapse the campaign with its control.' },
+    { keys: 'Enter', action: 'Open the campaign details link.' },
+  ],
+} satisfies Record<PatternComponentKey, readonly { keys: string; action: string }[]>;
