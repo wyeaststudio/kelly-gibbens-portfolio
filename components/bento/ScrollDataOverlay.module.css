@@ -1,0 +1,139 @@
+.frame {
+  display: grid;
+  grid-template-rows: minmax(18rem, auto);
+  isolation: isolate;
+  min-width: 0;
+}
+
+.viewport {
+  grid-area: 1 / 1;
+  height: 0;
+  min-height: 100%;
+  min-width: 0;
+  overflow: auto;
+  border: 1px solid var(--foreground);
+  border-radius: var(--shape-radius-md);
+  background: var(--background);
+}
+
+.sentinel {
+  height: 1px;
+}
+
+.entries li {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.overlay {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  width: calc(100% - var(--space-6));
+  margin: var(--space-3);
+  pointer-events: none;
+}
+
+.campaign {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-16) var(--space-3) var(--space-3);
+  border: 1px solid var(--foreground);
+  border-radius: var(--shape-radius-md);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.spacer {
+  width: calc(100% - var(--space-6));
+  margin: var(--space-3);
+  visibility: hidden;
+}
+
+.artwork {
+  flex: 0 0 4rem;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--shape-radius-sm);
+}
+
+.campaignCopy {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.campaignLink {
+  justify-self: start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  pointer-events: auto;
+}
+
+.panel {
+  transform-origin: bottom right;
+  transition: transform var(--motion-duration-state, 220ms)
+      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    opacity var(--motion-duration-state, 220ms)
+      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.overlay[data-expanded="false"] .panel {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+.overlay[data-expanded="false"] .campaignLink {
+  pointer-events: none;
+}
+
+.toggle {
+  position: absolute;
+  z-index: 1;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--foreground);
+  border-radius: var(--shape-radius-full);
+  background: var(--card);
+  color: var(--card-foreground);
+  pointer-events: auto;
+}
+
+.overlay[data-expanded="false"] .toggle {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+
+  .overlay[data-expanded="false"] .panel {
+    transform: none;
+  }
+}

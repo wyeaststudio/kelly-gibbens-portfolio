@@ -209,8 +209,8 @@ targets.
   copy feedback.
 - `DensitySwitcher` changes a mock record's density without shifting content
   outside the card.
-- `ScrollDataOverlay` collapses an action bar when its scroll viewport's top
-  sentinel leaves view and expands it on return or manual activation.
+- `ScrollDataOverlay` collapses a fictional campaign card when its scroll
+  viewport's top sentinel leaves view and expands it on return or manual activation.
 - Follow the interaction and accessibility contracts in
   [`specs/05-agent-bento-sandboxes.md`](./specs/05-agent-bento-sandboxes.md).
 

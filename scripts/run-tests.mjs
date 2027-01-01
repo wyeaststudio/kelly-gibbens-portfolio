@@ -39,6 +39,7 @@ try {
     'tests/stepperData.test.ts',
     'tests/tokenContrast.test.ts',
     'tests/densitySwitcher.test.tsx',
+    'tests/scrollDataOverlay.test.tsx',
     '--module', 'commonjs',
     '--target', 'es2022',
     '--types', 'node,next',
@@ -53,6 +54,10 @@ try {
       path.join(root, 'components', 'bento', 'DensitySwitcher.module.css'),
       path.join(output, 'components', 'bento', 'DensitySwitcher.module.css'),
     );
+    copyFileSync(
+      path.join(root, 'components', 'bento', 'ScrollDataOverlay.module.css'),
+      path.join(output, 'components', 'bento', 'ScrollDataOverlay.module.css'),
+    );
     run([
       '--test',
       path.join(output, 'tests', 'validatePortfolio.test.js'),
@@ -62,6 +67,7 @@ try {
       path.join(output, 'tests', 'stepperData.test.js'),
       path.join(output, 'tests', 'tokenContrast.test.js'),
       path.join(output, 'tests', 'densitySwitcher.test.js'),
+      path.join(output, 'tests', 'scrollDataOverlay.test.js'),
     ]);
   }
 } finally {

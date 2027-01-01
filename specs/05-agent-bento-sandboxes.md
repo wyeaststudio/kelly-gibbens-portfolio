@@ -136,21 +136,23 @@ animation support.
 ### 6. `ScrollDataOverlay`
 
 - Show deterministic mock rows in a keyboard-scrollable viewport labeled with
-  `role="region"` and `aria-label`. Place the contextual action bar in an
+  `role="region"` and `aria-label`. Overlay a fictional campaign card with an
+  illustration and a link to sample details inside the demo. Place it in an
   isolated sticky or absolute overlay layer; its state changes must not move
   rows, the card boundary, or surrounding content.
 - Observe a top sentinel inside the viewport using `IntersectionObserver` with
-  the viewport as its root. Collapse the expanded bar when the sentinel leaves
+  the viewport as its root. Collapse the expanded card when the sentinel leaves
   view as the user scrolls down; expand it when the sentinel returns at the top.
   Do not use a `scroll` listener to drive the effect.
-- Allow the user to collapse the expanded bar and expand the collapsed pill by
+- Allow the user to collapse the expanded card and expand the collapsed pill by
   pointer or keyboard. Keep manual state until the sentinel next crosses the
-  viewport boundary. Use labeled controls with visible focus; do not hide or
-  strand a focused control during automatic changes.
+  viewport boundary. Use labeled controls with visible focus; defer an automatic
+  collapse while focus remains inside the card content, and apply it when focus
+  leaves the overlay unless a later crossing or manual action supersedes it.
 - Keep mock rows and overlay actions usable without motion. Animate only
   `transform` and `opacity`; switch immediately under reduced motion. If
-  `IntersectionObserver` is unavailable, ask the operator to approve a
-  fallback before changing the scroll-triggered behavior.
+  `IntersectionObserver` is unavailable, keep the card expanded initially,
+  explain that automatic collapse is unavailable, and retain manual controls.
 
 ## Acceptance criteria
 
