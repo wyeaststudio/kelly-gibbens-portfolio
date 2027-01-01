@@ -82,7 +82,7 @@ export default function MultiFilterCombobox() {
     <div className="flex min-w-0 flex-col gap-4 text-body">
       <div className="grid gap-3">
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-search`} className="font-medium">Search users</label>
+          <label htmlFor={`${id}-search`} className="font-medium">Search sample users</label>
           <input
             ref={searchRef}
             id={`${id}-search`}
@@ -114,7 +114,7 @@ export default function MultiFilterCombobox() {
               </div>
             )}
             <button type="button" onClick={clearAll} className="min-h-11 px-2 underline">
-              Clear all
+              Clear filters
             </button>
           </div>
         )}
@@ -246,7 +246,7 @@ export default function MultiFilterCombobox() {
             ))}
             {visibleUsers.length === 0 && (
               <tr>
-                <td colSpan={3} className="px-1 py-3">No users match. Change the search or filters.</td>
+                <td colSpan={3} className="px-1 py-3">No users match. Change your search or filters.</td>
               </tr>
             )}
           </tbody>

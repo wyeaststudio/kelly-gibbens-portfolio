@@ -6,7 +6,7 @@ import styles from './TactileStateMachine.module.css';
 
 const modes: readonly { value: LatencyMode; label: string }[] = [
   { value: 'instant', label: 'Instant' },
-  { value: 'delayed', label: '800ms' },
+  { value: 'delayed', label: '800 ms' },
   { value: 'error', label: 'Error' },
 ];
 
@@ -14,7 +14,7 @@ const messages = {
   idle: 'Ready to simulate. No data will be saved.',
   pending: 'Simulating save...',
   success: 'Simulation complete. No data was saved.',
-  error: 'Simulated save failed. Choose Instant or 800ms, then retry.',
+  error: 'Simulated save failed. Choose the instant or 800 ms response, then retry.',
 } as const;
 
 export default function TactileStateMachine() {

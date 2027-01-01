@@ -1,6 +1,6 @@
 The same fictional candidate appears in compact, default, and comfortable
-layouts. Switch between them to compare spacing, type size, and the details
-shown.
+layouts. Switch between them to compare spacing, type size, and which details
+are shown.
 
 ## How it works
 

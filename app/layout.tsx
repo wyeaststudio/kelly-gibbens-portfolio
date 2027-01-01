@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: '%s | Kelly Gibbens',
   },
   description:
-    'Kelly Gibbens is a Design Engineer and Creative Technologist building thoughtful, accessible digital products.',
+    'Kelly Gibbens builds accessible digital products across UX architecture, design systems, and front-end engineering.',
   alternates: {
     canonical: '/',
   },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     siteName: 'Kelly Gibbens',
     title: 'Kelly Gibbens — Design Engineer & Creative Technologist',
     description:
-      'Thoughtful, accessible digital products shaped by enterprise experience and creative technology.',
+      'Accessible digital products across UX architecture, design systems, and front-end engineering.',
   },
 };
 

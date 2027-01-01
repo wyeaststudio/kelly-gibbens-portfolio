@@ -1,6 +1,6 @@
-A fictional campaign sits over a sample feed. Scroll down and the card
-collapses; return to the top and it expands. The campaign control also works
-without scrolling, and its link opens details inside the demo.
+A fictional campaign card sits over a sample feed. Scroll down to collapse it;
+return to the top to expand it. The campaign control also works without
+scrolling, and its link opens details inside the demo.
 
 ## How it works
 

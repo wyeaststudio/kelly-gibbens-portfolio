@@ -1,6 +1,6 @@
-This sample setup asks for a display name, an organization, and a density
-preference. A review step brings the answers together before a simulated
-submission. Use fictional details; the form doesn't send or save them.
+This account setup sample collects a display name, an organization, and a
+density preference. Review your answers before submitting the simulation. Use
+fictional details; the form doesn't send or save them.
 
 ## How it works
 
