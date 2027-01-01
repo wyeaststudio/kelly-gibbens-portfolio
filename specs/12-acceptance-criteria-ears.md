@@ -38,7 +38,7 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 ### `MultiFilterCombobox`
 
 - **FILTER-01 — WHEN** text is entered, **THE SYSTEM SHALL** filter the local mock rows/options and expose the current result count in a concise polite announcement.
-- **FILTER-02 — WHEN** focus is within the open combobox, **THE SYSTEM SHALL** use `ArrowUp`/`ArrowDown` to move the active option and `Enter` or `Space` to select it.
+- **FILTER-02 — WHEN** focus is within the open combobox, **THE SYSTEM SHALL** use `ArrowUp`/`ArrowDown` to move the active option and `Enter` to select it while preserving Space for text entry.
 - **FILTER-03 — WHEN** `Escape` is pressed while the popup is open, **THE SYSTEM SHALL** close the popup without clearing the query unless the user explicitly activates clear.
 - **FILTER-04 — WHEN** a selected pill’s remove control is activated, **THE SYSTEM SHALL** remove only that filter and update results and selected state.
 - **FILTER-05 — WHEN** Comfortable or Compact density is selected, **THE SYSTEM SHALL** update row spacing while preserving the same semantic table content and keyboard access.

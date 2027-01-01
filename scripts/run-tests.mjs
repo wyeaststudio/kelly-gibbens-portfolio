@@ -34,6 +34,7 @@ try {
     require.resolve('typescript/bin/tsc'),
     'tests/validatePortfolio.test.ts',
     'tests/bentoShell.test.tsx',
+    'tests/multiFilterCombobox.test.tsx',
     '--module', 'commonjs',
     '--target', 'es2022',
     '--types', 'node',
@@ -48,6 +49,7 @@ try {
       '--test',
       path.join(output, 'tests', 'validatePortfolio.test.js'),
       path.join(output, 'tests', 'bentoShell.test.js'),
+      path.join(output, 'tests', 'multiFilterCombobox.test.js'),
     ]);
   }
 } finally {

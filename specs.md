@@ -152,15 +152,16 @@ targets.
 
 #### Cell 1 — `MultiFilterCombobox`
 
-- Present a dense mock data table with instant filtering across realistic
-  fields.
+- Present a fictional user table with online/offline status, instant name
+  search, and role/status filters. Match any selection within a category and
+  combine categories.
 - Support multi-select filters shown as removable pills, and a **Comfortable /
   Compact** density toggle.
 - Implement combobox/listbox semantics using an established accessible pattern:
   text entry, announced result count, highlighted option, selected state, and
   clear/remove controls.
-- Keyboard behavior: `ArrowUp`/`ArrowDown` navigate options; `Enter` or `Space`
-  selects; `Escape` closes the popup (and preserves the typed query unless
+- Keyboard behavior: `ArrowUp`/`ArrowDown` navigate options; `Enter` selects
+  and Space remains available for typing; `Escape` closes the popup (and preserves the typed query unless
   explicitly cleared); `Tab` follows normal document order.
 - Keep filtering local and deterministic. The example must still communicate its
   table data and current filters to screen readers.

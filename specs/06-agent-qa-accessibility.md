@@ -55,7 +55,7 @@ evidence, failures, and owner/action for each issue.
 Test and record the expected/actual key behavior for:
 
 - Skip link and normal page navigation: `Tab`, `Shift+Tab`, `Enter`.
-- Combobox: `ArrowUp`/`ArrowDown`, `Enter`/`Space`, `Escape`, `Tab`, clear/remove pill actions.
+- Combobox: `ArrowUp`/`ArrowDown`, `Enter`, Space for text entry, `Escape`, `Tab`, clear/remove pill actions.
 - Latency selector/action: native radio/select/button behavior, no duplicate execution while pending.
 - Stepper: `Back`, `Next`, completed-node activation, `ArrowLeft`/`ArrowRight` within component scope, and post-step focus destination.
 - Token inspector: theme preview, variable copy, and success/failure feedback.

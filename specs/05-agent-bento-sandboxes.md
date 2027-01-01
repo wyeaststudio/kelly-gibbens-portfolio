@@ -59,9 +59,12 @@ animation support.
 
 ### 1. `MultiFilterCombobox`
 
-- Provide a dense, deterministic mock table with instant local filtering, multi-select options, removable selected pills, and a **Comfortable / Compact** density toggle.
+- Provide a deterministic table of fictional users with online/offline status.
+  Search names and filter by role and status; selections within one category
+  match any selected value, while categories combine. Include removable selected
+  pills and a **Comfortable / Compact** density toggle.
 - Use a coherent combobox/listbox pattern with `aria-expanded`, `aria-controls`, active descendant/highlight, selected state, and announced result count. Keep IDs unique and popup labels programmatically connected.
-- `ArrowUp`/`ArrowDown` navigate options; `Enter` or `Space` selects; `Escape` closes without clearing the query unless explicitly requested; `Tab` follows normal document order. Do not trap focus or steal browser shortcuts.
+- `ArrowUp`/`ArrowDown` navigate options; `Enter` selects; `Escape` closes without clearing the query unless explicitly requested; `Tab` follows normal document order. Space remains available for text entry. Do not trap focus or steal browser shortcuts.
 - Announce only meaningful result updates. Ensure no-results, selected, and clear-filter states are understandable without color.
 
 ### 2. `TactileStateMachine`
