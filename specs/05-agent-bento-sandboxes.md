@@ -38,8 +38,8 @@ animation support.
 
 ## Bento cards and route transition contract
 
-- Arrange six cells in one column on mobile, two columns on tablet, and either
-  three columns by two rows or two columns by three rows on desktop.
+- Arrange six cells in one column on mobile and two columns on tablet and
+  desktop.
 - Each card has a concise title, problem statement, demo, and real link to its canonical `/patterns/[slug]` route.
 - Nested controls inside a card must have independent, usable hit targets.
   Activating a child control must not unexpectedly activate the surrounding

@@ -10,7 +10,16 @@ const require = createRequire(import.meta.url);
 const output = mkdtempSync(path.join(tmpdir(), 'portfolio-tests-'));
 
 function run(args) {
-  const result = spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
+  const result = spawnSync(process.execPath, args, {
+    cwd: root,
+    stdio: 'inherit',
+    env: {
+      ...process.env,
+      NODE_PATH: [path.join(root, 'node_modules'), process.env.NODE_PATH]
+        .filter(Boolean)
+        .join(path.delimiter),
+    },
+  });
   if (result.error) throw result.error;
   if (result.signal) throw new Error(`Test command terminated by ${result.signal}.`);
   if (result.status !== 0) {
@@ -24,16 +33,22 @@ try {
   const compiled = run([
     require.resolve('typescript/bin/tsc'),
     'tests/validatePortfolio.test.ts',
+    'tests/bentoShell.test.tsx',
     '--module', 'commonjs',
     '--target', 'es2022',
     '--types', 'node',
     '--moduleResolution', 'node',
+    '--jsx', 'react-jsx',
     '--outDir', output,
     '--esModuleInterop',
     '--skipLibCheck',
   ]);
   if (compiled) {
-    run(['--test', path.join(output, 'tests', 'validatePortfolio.test.js')]);
+    run([
+      '--test',
+      path.join(output, 'tests', 'validatePortfolio.test.js'),
+      path.join(output, 'tests', 'bentoShell.test.js'),
+    ]);
   }
 } finally {
   rmSync(output, { recursive: true, force: true });

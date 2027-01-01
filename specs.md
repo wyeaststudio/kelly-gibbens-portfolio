@@ -145,7 +145,7 @@ move to the destination immediately.
 ### Playable B2B Bento Grid
 
 Use six clearly labeled, independently operable examples. Arrange them in one
-column on mobile, two on tablet, and two or three on desktop. Each cell should
+column on mobile and two on tablet and desktop. Each cell should
 include a short statement of the problem it demonstrates and a link to its full
 teardown. Controls must have visible focus, accessible names, and usable touch
 targets.
@@ -351,7 +351,7 @@ operating-system preference.
 ### Prompt 2 — Six-cell B2B Bento Grid
 
 ```text
-Design a responsive six-cell “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio using the attached Figma Design System. Include a multi-filter combobox, tactile state machine, account setup stepper with review, token and contrast inspector, density switcher, and scroll data overlay. Each card links to its full pattern teardown. Show one column on mobile, two on tablet, and two or three on desktop; annotate keyboard behavior, contrast, and reduced-motion alternatives.
+Design a responsive six-cell “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio using the attached Figma Design System. Include a multi-filter combobox, tactile state machine, account setup stepper with review, token and contrast inspector, density switcher, and scroll data overlay. Each card links to its full pattern teardown. Show one column on mobile and two on tablet and desktop; annotate keyboard behavior, contrast, and reduced-motion alternatives.
 ```
 
 ### Prompt 3 — Full-Screen `/patterns/[slug]` Teardown Route
