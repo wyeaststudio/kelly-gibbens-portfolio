@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -38,9 +38,10 @@ try {
     'tests/tactileState.test.ts',
     'tests/stepperData.test.ts',
     'tests/tokenContrast.test.ts',
+    'tests/densitySwitcher.test.tsx',
     '--module', 'commonjs',
     '--target', 'es2022',
-    '--types', 'node',
+    '--types', 'node,next',
     '--moduleResolution', 'node',
     '--jsx', 'react-jsx',
     '--outDir', output,
@@ -48,6 +49,10 @@ try {
     '--skipLibCheck',
   ]);
   if (compiled) {
+    copyFileSync(
+      path.join(root, 'components', 'bento', 'DensitySwitcher.module.css'),
+      path.join(output, 'components', 'bento', 'DensitySwitcher.module.css'),
+    );
     run([
       '--test',
       path.join(output, 'tests', 'validatePortfolio.test.js'),
@@ -56,6 +61,7 @@ try {
       path.join(output, 'tests', 'tactileState.test.js'),
       path.join(output, 'tests', 'stepperData.test.js'),
       path.join(output, 'tests', 'tokenContrast.test.js'),
+      path.join(output, 'tests', 'densitySwitcher.test.js'),
     ]);
   }
 } finally {

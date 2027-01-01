@@ -120,7 +120,7 @@ animation support.
 
 ### 5. `DensitySwitcher`
 
-- Render one deterministic B2B record with a labeled Compact / Default /
+- Render one fictional candidate record with a labeled Compact / Default /
   Comfortable segmented control. Accept an initial density as a prop; keep
   subsequent selection state local to the card.
 - Use `--row-py` and `--text-scale` to control spacing and typography, including
