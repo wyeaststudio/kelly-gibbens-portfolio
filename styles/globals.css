@@ -351,6 +351,17 @@ a {
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(.pattern-morph) {
+  animation-duration: var(--motion-duration-route, 340ms);
+  animation-timing-function: var(--motion-ease-route, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -369,5 +380,11 @@ a {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(.pattern-morph),
+  ::view-transition-old(.pattern-morph),
+  ::view-transition-new(.pattern-morph) {
+    animation: none !important;
   }
 }

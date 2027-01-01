@@ -1,5 +1,9 @@
 import CmykPlates from '../components/hero/CmykPlates';
 import TelemetryHud from '../components/hero/TelemetryHud';
+import BentoCard from '../components/patterns/BentoCard';
+import BentoGrid from '../components/patterns/BentoGrid';
+import PatternDemo from '../components/patterns/PatternDemo';
+import { patterns } from '../content/data/portfolio';
 
 export default function HomePage() {
   return (
@@ -21,6 +25,16 @@ export default function HomePage() {
           </p>
         </div>
         <CmykPlates />
+      </section>
+      <section id="patterns" aria-labelledby="patterns-title" className="mx-auto max-w-7xl px-page py-section">
+        <h2 id="patterns-title" className="mb-8 font-display text-h1 font-semibold">Interactive patterns</h2>
+        <BentoGrid>
+          {[...patterns].sort((a, b) => a.order - b.order).map((pattern) => (
+            <BentoCard key={pattern.slug} pattern={pattern}>
+              <PatternDemo componentKey={pattern.componentKey} />
+            </BentoCard>
+          ))}
+        </BentoGrid>
       </section>
     </main>
   );

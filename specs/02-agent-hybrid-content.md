@@ -152,6 +152,8 @@ outcomes, or accessibility behavior.
 - Long-form teardowns live in `content/patterns/<slug>.md`, without frontmatter.
   Pair and validate the files with metadata at build time; do not require a
   remote content fetch.
+- Render the narratives as Markdown data with the approved `react-markdown`
+  `10.1.0` dependency; do not execute Markdown as code.
 - `/patterns/[slug]` generates routes from validated metadata using
   `generateStaticParams`; pair metadata and teardown copy by slug. Await the
   Promise-valued `params` object. An unknown slug uses the App Router not-found

@@ -334,3 +334,32 @@ export const patterns = [
     componentKey: 'scroll-data-overlay',
   },
 ] satisfies readonly PatternMetadata[];
+
+export const patternKeyboardShortcuts = {
+  combobox: [
+    { keys: 'Up / Down', action: 'Move through the filter options.' },
+    { keys: 'Enter', action: 'Select or remove the highlighted filter.' },
+    { keys: 'Escape', action: 'Close the filter list without clearing the search.' },
+  ],
+  'state-machine': [
+    { keys: 'Arrow keys', action: 'Choose a simulated response in the radio group.' },
+    { keys: 'Enter / Space', action: 'Run or retry the simulation.' },
+  ],
+  stepper: [
+    { keys: 'Left / Right', action: 'Move between steps from the step navigation; forward movement requires valid fields.' },
+    { keys: 'Enter / Space', action: 'Activate a step or form action.' },
+  ],
+  'token-inspector': [
+    { keys: 'Arrow keys', action: 'Choose a preview theme in the radio group.' },
+    { keys: 'Enter / Space', action: 'Copy the selected token name.' },
+  ],
+  'density-switcher': [
+    { keys: 'Arrow keys', action: 'Choose a density in the radio group.' },
+    { keys: 'Tab', action: 'Enter or leave the density control.' },
+  ],
+  'scroll-data-overlay': [
+    { keys: 'Arrow keys / Page Up / Page Down', action: 'Scroll when the sample feed has focus.' },
+    { keys: 'Enter / Space', action: 'Expand or collapse the campaign with its control.' },
+    { keys: 'Enter', action: 'Open the campaign details link.' },
+  ],
+} satisfies Record<PatternComponentKey, readonly { keys: string; action: string }[]>;

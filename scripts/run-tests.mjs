@@ -40,6 +40,7 @@ try {
     'tests/tokenContrast.test.ts',
     'tests/densitySwitcher.test.tsx',
     'tests/scrollDataOverlay.test.tsx',
+    'tests/patternContent.test.ts',
     '--module', 'commonjs',
     '--target', 'es2022',
     '--types', 'node,next',
@@ -68,6 +69,7 @@ try {
       path.join(output, 'tests', 'tokenContrast.test.js'),
       path.join(output, 'tests', 'densitySwitcher.test.js'),
       path.join(output, 'tests', 'scrollDataOverlay.test.js'),
+      path.join(output, 'tests', 'patternContent.test.js'),
     ]);
   }
 } finally {

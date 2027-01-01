@@ -125,3 +125,6 @@ Use the current official page and any version selector/changelog it links to; th
 ## Dependency decision log
 
 The task agent must include any proposed new package, exact version, reason, and relevant official documentation in its approval request. Do not update this table in place of asking the operator.
+
+- `react-markdown` `10.1.0`: approved for server-rendering local pattern
+  narratives as Markdown data. Reference: [react-markdown 10.1.0](https://github.com/remarkjs/react-markdown/tree/10.1.0).

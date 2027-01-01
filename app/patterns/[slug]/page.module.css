@@ -1,0 +1,53 @@
+.narrative {
+  overflow-wrap: anywhere;
+}
+
+.narrative > * + * {
+  margin-top: var(--space-4);
+}
+
+.narrative h2,
+.narrative h3 {
+  margin-top: var(--space-10);
+  font-weight: 600;
+}
+
+.narrative h2 {
+  font-size: var(--type-heading-2-size);
+}
+
+.narrative h3 {
+  font-size: var(--type-heading-3-size);
+}
+
+.narrative a {
+  text-decoration: underline;
+}
+
+.narrative ul,
+.narrative ol {
+  padding-left: var(--space-6);
+}
+
+.narrative ul {
+  list-style: disc;
+}
+
+.narrative ol {
+  list-style: decimal;
+}
+
+.narrative pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--shape-radius-md);
+}
+
+@media (min-width: 64rem) and (min-height: 48rem) {
+  .tradeoffs {
+    position: sticky;
+    top: var(--space-6);
+    align-self: start;
+  }
+}

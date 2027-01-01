@@ -8,6 +8,7 @@ const pattern = {
   slug: 'combobox',
   title: 'Example pattern',
   shortSummary: 'An example problem.',
+  interactionPrompt: 'Try the example.',
 } as const;
 
 test('card keeps the demo control separate from its teardown link', () => {
@@ -19,6 +20,7 @@ test('card keeps the demo control separate from its teardown link', () => {
 
   assert.match(html, /<h3[^>]*>Example pattern<\/h3>/);
   assert.match(html, /<p[^>]*>An example problem\.<\/p>/);
+  assert.match(html, /<p[^>]*>Try the example\.<\/p>/);
   assert.match(html, /<button type="button">Example control<\/button>/);
   assert.match(html, /<a[^>]*href="\/patterns\/combobox"[^>]*>View Example pattern<\/a>/);
   assert.doesNotMatch(html, /<a\b[^>]*>[^]*<button\b/);
