@@ -76,8 +76,9 @@ animation support.
 ### 3. `DirectionalStepper`
 
 - Present a mock account setup form with Profile, Organization, Preferences,
-  and a final Review step. Each data-entry step has labeled required fields;
-  Review summarizes the current answers and lets users return to edit them.
+  and a final Review step. Require a display name, organization name, and
+  Compact / Comfortable interface density. Review summarizes the current
+  answers and lets users return to edit them.
 - Validate required fields before advancing or submitting. Show field-specific
   errors connected to the inputs and direct focus to an error summary or the
   first invalid field. Revalidate edits before allowing a return to Review.
@@ -90,7 +91,7 @@ animation support.
   overriding arrow keys in form fields or segmented controls. Forward keyboard
   navigation must pass the same validation as Next. Preserve normal `Tab`
   sequence.
-- Document a consistent focus strategy on step changes: either focus the new step heading or keep focus on the activated control and announce the new step. Do not cause unexplained focus loss.
+- Focus the new step heading on step changes; focus the invalid field when validation blocks progress. Keep focus on Submit during submission status changes.
 - Announce submission status and errors politely; retain focus or move it to
   the status in a documented, predictable way.
 - Motion may animate the rail/check, but the state must be visible and correct with reduced motion.

@@ -36,6 +36,7 @@ try {
     'tests/bentoShell.test.tsx',
     'tests/multiFilterCombobox.test.tsx',
     'tests/tactileState.test.ts',
+    'tests/stepperData.test.ts',
     '--module', 'commonjs',
     '--target', 'es2022',
     '--types', 'node',
@@ -52,6 +53,7 @@ try {
       path.join(output, 'tests', 'bentoShell.test.js'),
       path.join(output, 'tests', 'multiFilterCombobox.test.js'),
       path.join(output, 'tests', 'tactileState.test.js'),
+      path.join(output, 'tests', 'stepperData.test.js'),
     ]);
   }
 } finally {
