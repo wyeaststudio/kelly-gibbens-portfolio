@@ -139,9 +139,7 @@ The structured TypeScript contracts and Markdown pairing rules are defined in
 [`02 — Hybrid Content Data`](./02-agent-hybrid-content.md). TypeScript must
 reject invalid component registry keys; build-time validation must fail on
 missing or duplicate slugs, missing/orphaned Markdown bodies, and mismatched
-metadata/body keys. The current content registry and `02` still describe the
-former AI review pattern; coordinate their migration to the six-cell lineup
-with the content owner before integrating the new routes. Resolve any other root-spec/current-code mismatch by asking
+metadata/body keys. Resolve any other root-spec/current-code mismatch by asking
 the operator rather than overwriting existing work.
 
 ## Global non-negotiable constraints

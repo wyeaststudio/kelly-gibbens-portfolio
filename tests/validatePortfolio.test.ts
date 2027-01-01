@@ -7,7 +7,6 @@ import {
   earlierExperience,
   experience,
   patterns,
-  reviewReplayFixtures,
   siteSettings,
   skillGroups,
 } from '../content/data/portfolio';
@@ -19,7 +18,6 @@ const portfolio = {
   experience,
   earlierExperience,
   patterns,
-  reviewReplayFixtures,
 };
 
 test('draft content passes structural checks but not the launch gate', () => {
@@ -40,7 +38,7 @@ test('structural checks reject mismatched pattern component keys', () => {
   );
 });
 
-test('launch validation requires a replay fixture once metadata is complete', () => {
+test('launch validation accepts completed metadata without AI replay fixtures', () => {
   const completedPatterns = patterns.map((pattern) => ({
     ...pattern,
     shortSummary: 'Example summary',
@@ -54,21 +52,16 @@ test('launch validation requires a replay fixture once metadata is complete', ()
   }));
   const completedPortfolio = { ...portfolio, patterns: completedPatterns };
 
-  assert.throws(
-    () => validatePortfolio(completedPortfolio, true),
-    /At least one approved review replay fixture is required/,
-  );
-  assert.doesNotThrow(() =>
-    validatePortfolio(
-      {
-        ...completedPortfolio,
-        reviewReplayFixtures: [
-          { id: 'example', target: 'card', finding: 'Example', tokenDiff: 'Example' },
-        ],
-      },
-      true,
-    ),
-  );
+  assert.doesNotThrow(() => validatePortfolio(completedPortfolio, true));
+});
+
+test('structural checks require each new pattern', () => {
+  for (const slug of ['token-inspector', 'density-switcher', 'scroll-data-overlay']) {
+    assert.throws(
+      () => validatePortfolio({ ...portfolio, patterns: patterns.filter((pattern) => pattern.slug !== slug) }),
+      /exactly 6 records/,
+    );
+  }
 });
 
 test('narratives must match the registry even in draft builds', () => {

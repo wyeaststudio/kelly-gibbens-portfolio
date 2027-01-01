@@ -182,7 +182,9 @@ the placeholder into a published claim.
   - **Multi-filter combobox:** Filter a table with multiple selections.
   - **Tactile state machine:** Switch between instant, delayed, and error states.
   - **Directional stepper:** Move between steps and revisit completed ones.
-  - **AI review sandbox:** Review a sample interface, then apply or undo fixes.
+  - **Token and contrast inspector:** Compare theme tokens and copy variable names.
+  - **Density switcher:** Switch between compact, default, and comfortable density.
+  - **Scroll data overlay:** Scroll the data viewport or toggle the action bar.
 - These are original implementations; the combobox is inspired by products Kelly
   previously worked on. Verify that each implementation matches its prompt
   before publishing.

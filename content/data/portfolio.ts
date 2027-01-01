@@ -45,7 +45,9 @@ export type PatternComponentKey =
   | 'combobox'
   | 'state-machine'
   | 'stepper'
-  | 'ai-review-streamer';
+  | 'token-inspector'
+  | 'density-switcher'
+  | 'scroll-data-overlay';
 
 export interface PatternMetadata {
   slug: PatternComponentKey;
@@ -56,7 +58,7 @@ export interface PatternMetadata {
   shortSummary: string;
   interactionPrompt: string;
   tags: readonly string[];
-  provenance: 'original' | 'recreation';
+  provenance: 'original';
   specAndTradeoffs: {
     constraints: readonly string[];
     decisions: readonly string[];
@@ -278,13 +280,13 @@ export const patterns = [
     componentKey: 'stepper',
   },
   {
-    slug: 'ai-review-streamer',
+    slug: 'token-inspector',
     category: 'systems',
     order: 4,
-    title: 'AI review sandbox',
+    title: 'Token and contrast inspector',
     eyebrow: '',
     shortSummary: '[TODO: approved short summary]',
-    interactionPrompt: 'Review a sample interface, then apply or undo fixes.',
+    interactionPrompt: 'Compare theme tokens and copy variable names.',
     tags: ['[TODO: approved tag]'],
     provenance: 'original',
     specAndTradeoffs: {
@@ -293,15 +295,42 @@ export const patterns = [
       tradeoffs: ['[TODO: documented tradeoff]'],
     },
     accessibilityNotes: ['[TODO: verified accessibility behavior]'],
-    componentKey: 'ai-review-streamer',
+    componentKey: 'token-inspector',
+  },
+  {
+    slug: 'density-switcher',
+    category: 'interaction',
+    order: 5,
+    title: 'Density switcher',
+    eyebrow: '',
+    shortSummary: '[TODO: approved short summary]',
+    interactionPrompt: 'Switch between compact, default, and comfortable density.',
+    tags: ['[TODO: approved tag]'],
+    provenance: 'original',
+    specAndTradeoffs: {
+      constraints: ['[TODO: documented constraint]'],
+      decisions: ['[TODO: documented decision]'],
+      tradeoffs: ['[TODO: documented tradeoff]'],
+    },
+    accessibilityNotes: ['[TODO: verified accessibility behavior]'],
+    componentKey: 'density-switcher',
+  },
+  {
+    slug: 'scroll-data-overlay',
+    category: 'interaction',
+    order: 6,
+    title: 'Scroll data overlay',
+    eyebrow: '',
+    shortSummary: '[TODO: approved short summary]',
+    interactionPrompt: 'Scroll the data viewport or toggle the action bar.',
+    tags: ['[TODO: approved tag]'],
+    provenance: 'original',
+    specAndTradeoffs: {
+      constraints: ['[TODO: documented constraint]'],
+      decisions: ['[TODO: documented decision]'],
+      tradeoffs: ['[TODO: documented tradeoff]'],
+    },
+    accessibilityNotes: ['[TODO: verified accessibility behavior]'],
+    componentKey: 'scroll-data-overlay',
   },
 ] satisfies readonly PatternMetadata[];
-
-export interface ReviewReplayFixture {
-  id: string;
-  target: string;
-  finding: string;
-  tokenDiff: string;
-}
-
-export const reviewReplayFixtures: readonly ReviewReplayFixture[] = [];

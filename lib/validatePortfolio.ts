@@ -4,7 +4,6 @@ import {
   earlierExperience,
   experience,
   patterns,
-  reviewReplayFixtures,
   siteSettings,
   skillGroups,
 } from '../content/data/portfolio';
@@ -12,7 +11,6 @@ import type {
   ExperienceEntry,
   PatternComponentKey,
   PatternMetadata,
-  ReviewReplayFixture,
   SiteSettings,
   SkillGroup,
 } from '../content/data/portfolio';
@@ -21,7 +19,9 @@ const REQUIRED_SLUGS: readonly PatternComponentKey[] = [
   'combobox',
   'state-machine',
   'stepper',
-  'ai-review-streamer',
+  'token-inspector',
+  'density-switcher',
+  'scroll-data-overlay',
 ];
 
 function collectStrings(value: unknown): readonly string[] {
@@ -74,7 +74,7 @@ function validatePatterns(patterns: readonly PatternMetadata[]): void {
 
   if (patterns.length !== REQUIRED_SLUGS.length) {
     throw new Error(
-      `Pattern metadata must contain exactly four records; found ${patterns.length}.`,
+      `Pattern metadata must contain exactly ${REQUIRED_SLUGS.length} records; found ${patterns.length}.`,
     );
   }
 
@@ -121,7 +121,7 @@ function validatePatterns(patterns: readonly PatternMetadata[]): void {
 
     const provenance: unknown = pattern.provenance;
 
-    if (provenance !== 'original' && provenance !== 'recreation') {
+    if (provenance !== 'original') {
       throw new Error(
         `Pattern "${pattern.slug}" has invalid provenance "${pattern.provenance}".`,
       );
@@ -242,7 +242,6 @@ interface PortfolioData {
   experience: readonly ExperienceEntry[];
   earlierExperience: { isCompact: boolean; entries: readonly ExperienceEntry[] };
   patterns: readonly PatternMetadata[];
-  reviewReplayFixtures: readonly ReviewReplayFixture[];
 }
 
 export function validatePortfolio(
@@ -252,7 +251,6 @@ export function validatePortfolio(
     experience,
     earlierExperience,
     patterns,
-    reviewReplayFixtures,
   }: PortfolioData,
   launchReady = false,
 ): void {
@@ -286,7 +284,6 @@ export function validatePortfolio(
         );
       }
     }
-    assertNoUnresolvedPlaceholders('review replay fixtures', reviewReplayFixtures);
   }
 
   for (const link of siteSettings.links) {
@@ -324,24 +321,6 @@ export function validatePortfolio(
   validateExperience(experience, earlierExperience);
   validatePatterns(patterns);
 
-  if (launchReady && reviewReplayFixtures.length === 0) {
-    throw new Error('At least one approved review replay fixture is required.');
-  }
-  assertUnique(
-    reviewReplayFixtures.map((fixture) => fixture.id),
-    'review fixture id',
-    'content/data/portfolio.ts',
-  );
-  for (const fixture of reviewReplayFixtures) {
-    if (
-      !fixture.id.trim() ||
-      !fixture.target.trim() ||
-      !fixture.finding.trim() ||
-      !fixture.tokenDiff.trim()
-    ) {
-      throw new Error('Review replay fixtures must have a nonempty id, target, finding, and token diff.');
-    }
-  }
 }
 
 export function validatePatternBodies(
@@ -380,7 +359,6 @@ export function validatePublishedPortfolio(launchReady = false): void {
       experience,
       earlierExperience,
       patterns,
-      reviewReplayFixtures,
     },
     launchReady,
   );

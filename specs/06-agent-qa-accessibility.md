@@ -22,10 +22,10 @@ evidence, failures, and owner/action for each issue.
 - Test `/`, at least one valid `/patterns/[slug]`, and an unknown pattern slug.
 - Confirm production build imports and validates the local
   `content/data/portfolio.ts` content graph; missing/duplicate slugs, mismatched
-  component keys, invalid provenance, invalid replay fixtures, and missing or
+  component keys, invalid provenance, and missing or
   orphaned Markdown bodies must fail. Before launch, run
   `PORTFOLIO_LAUNCH_CHECK=1 npm run build`; unresolved required `[TODO]`
-  values and missing replay fixtures must fail.
+  values must fail.
 - Record browser/version, viewport, color scheme, reduced-motion setting, and production/development build.
 - Verify the System / Light / Dark selector with keyboard and screen reader: System follows the OS preference, Light/Dark choices apply on every public route and survive reloads in the current session, and a new session returns to System.
 - Run existing checks: `npm run lint` (`eslint .`), `tsc --noEmit`, and
@@ -58,8 +58,9 @@ Test and record the expected/actual key behavior for:
 - Combobox: `ArrowUp`/`ArrowDown`, `Enter`/`Space`, `Escape`, `Tab`, clear/remove pill actions.
 - Latency selector/action: native radio/select/button behavior, no duplicate execution while pending.
 - Stepper: `Back`, `Next`, completed-node activation, `ArrowLeft`/`ArrowRight` within component scope, and post-step focus destination.
-- AI review sandbox: Run Review, Stop, Live/Drop/Error, finding focus/hover,
-  Apply Fix, Cmd+Z, Undo, Reset, Replay, and retry recovery.
+- Token inspector: theme preview, variable copy, and success/failure feedback.
+- Density switcher: segmented selection and stable card bounds.
+- Scroll data overlay: keyboard scrolling, collapse/expand, and visible focus.
 - Static PDF: direct activation of `/Kelly_Gibbens_Resume.pdf`.
 - Print trigger: `Cmd+P` / `Ctrl+P` clean print-only resume content.
 - Teardown route: back link, demo controls, shortcut-table content, browser Back and direct URL navigation.
@@ -101,7 +102,7 @@ Attempt each task without coaching:
 2. Use the filterable table to narrow its contents and change its density.
 3. Trigger the tactile control in delayed mode, then identify what happens in its error mode.
 4. Advance the stepper and return to a completed step.
-5. Run the AI review sandbox, inspect a finding, apply a fix, then undo/reset it.
+5. Compare and copy a token, change the record density, and use the scroll data overlay.
 6. Choose a Bento example, open its full teardown, understand its stated trade-off, and return to the home page.
 7. Find relevant career experience and skills, and explain why one item is relevant to a senior design-engineering role.
 8. Open the resume print view and confirm it presents the intended resume content.

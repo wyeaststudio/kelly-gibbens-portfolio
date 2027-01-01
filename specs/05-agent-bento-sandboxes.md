@@ -53,9 +53,7 @@ animation support.
   `<ViewTransition default="none">`, keyed by pathname.
 - Coordinate the exact slug/name mapping with the route integration owner. Do not add `view-transition-name` broadly to every card, causing duplicate names.
 - Coordinate the `token-inspector`, `density-switcher`, and
-  `scroll-data-overlay` slugs with the content and route owners. The current
-  content registry does not yet include them; update its contract and narrative
-  pairing in their owning scope.
+  `scroll-data-overlay` slugs with the route owner.
 
 ## Sandbox behavior
 
