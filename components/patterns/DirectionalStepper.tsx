@@ -160,7 +160,7 @@ export default function DirectionalStepper() {
         )}
         {panelStep === 3 && (
           <>
-            <dl className="grid gap-2">
+            <dl className="grid gap-2 wrap-anywhere">
               <div><dt className="font-medium">Display name</dt><dd>{values.displayName}</dd></div>
               <div><dt className="font-medium">Organization</dt><dd>{values.organization}</dd></div>
               <div><dt className="font-medium">Interface density</dt><dd>{values.density}</dd></div>
