@@ -114,7 +114,7 @@ export default function MultiFilterCombobox() {
               </div>
             )}
             <button type="button" onClick={clearAll} className="min-h-11 px-2 underline">
-              Clear all
+              Clear filters
             </button>
           </div>
         )}
