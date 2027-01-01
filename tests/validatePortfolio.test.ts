@@ -20,9 +20,17 @@ const portfolio = {
   patterns,
 };
 
-test('draft content passes structural checks but not the launch gate', () => {
+test('draft metadata passes structural checks but not the launch gate', () => {
+  const draftPatterns = patterns.map((pattern) =>
+    pattern.slug === 'combobox'
+      ? { ...pattern, shortSummary: '[TODO: Review summary]' }
+      : pattern,
+  );
+  const draftPortfolio = { ...portfolio, patterns: draftPatterns };
+
   assert.doesNotThrow(() => validatePortfolio(portfolio));
-  assert.throws(() => validatePortfolio(portfolio, true), /unresolved required placeholders/);
+  assert.doesNotThrow(() => validatePortfolio(draftPortfolio));
+  assert.throws(() => validatePortfolio(draftPortfolio, true), /unresolved required placeholders/);
 });
 
 test('structural checks reject mismatched pattern component keys', () => {
