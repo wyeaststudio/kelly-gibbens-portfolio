@@ -1,5 +1,3 @@
-[TODO: Owner review of draft copy and title.]
-
 Choose an instant response, an 800ms delay, or an error, then simulate a save.
 Nothing is sent or saved.
 

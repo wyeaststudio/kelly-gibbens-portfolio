@@ -178,9 +178,9 @@ the placeholder into a published claim.
   Include the keyboard affordance in the copy when it helps.
 - Keep button labels short and explicit: “Try again,” “Next step,” or “Clear
   filters,” not “Experience the magic.”
-- Draft titles and prompts live in `content/data/portfolio.ts` and are subject
-  to owner review. Describe each demo in plain language rather than using its
-  internal component name as the public title.
+- Titles and prompts live in `content/data/portfolio.ts`. Describe each demo
+  in plain language rather than using its internal component name as the public
+  title.
 - Write titles for an experienced product audience. Use familiar product and
   engineering terms when they add precision; avoid vague or patronizing
   simplification.

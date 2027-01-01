@@ -1,5 +1,3 @@
-[TODO: Owner review of draft copy and title.]
-
 A fictional campaign sits over a sample feed. Scroll down and the card
 collapses; return to the top and it expands. The campaign control also works
 without scrolling, and its link opens details inside the demo.

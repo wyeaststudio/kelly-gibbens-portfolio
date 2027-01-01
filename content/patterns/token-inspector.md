@@ -1,5 +1,3 @@
-[TODO: Owner review of draft copy and title.]
-
 Switch between light and dark previews to inspect five theme variables. The
 preview is separate from the site's theme control, so changing one doesn't
 change the other.

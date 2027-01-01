@@ -1,5 +1,3 @@
-[TODO: Owner review of draft copy and title.]
-
 The same fictional candidate appears in compact, default, and comfortable
 layouts. Switch between them to compare spacing, type size, and the details
 shown.

@@ -1,5 +1,3 @@
-[TODO: Owner review of draft copy and title.]
-
 Search the sample users by name, then narrow the table by role or online status.
 Selections within a group match any chosen value; the role and status groups
 work together.
