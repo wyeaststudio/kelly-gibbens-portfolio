@@ -1,11 +1,11 @@
-Choose an instant response, an 800ms delay, or an error, then simulate a save.
-Nothing is sent or saved.
+Choose an immediate response, an 800 ms delay, or a simulated error, then run
+the save simulation. Nothing is sent or saved.
 
 ## How it works
 
-The delayed response shows a pending state and prevents another simulation from
-starting. A status message describes the result without relying on the button's
-press animation. After an error, choose a successful response and retry.
+The delay shows a pending state and prevents another simulation from starting.
+A status message reports the result separately from the button animation. After
+an error, choose an immediate or delayed response and retry.
 
 ## What this leaves out
 
