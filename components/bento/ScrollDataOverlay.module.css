@@ -162,14 +162,6 @@
   transform: none;
 }
 
-.overlay[data-expanded="false"] .toggle:hover .plus {
-  transform: scale(1.08);
-}
-
-.overlay[data-expanded="false"] .toggle:active .plus {
-  transform: scale(0.94);
-}
-
 .overlay[data-expanded="false"] .panel {
   clip-path: inset(calc(100% - 3.5rem) 0 0 calc(100% - 3.5rem) round 1.75rem);
   opacity: 0;
@@ -209,5 +201,13 @@
   .plus {
     transition: transform 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
       opacity 250ms linear;
+  }
+
+  .overlay[data-expanded="false"] .toggle:hover .plus {
+    transform: scale(1.08);
+  }
+
+  .overlay[data-expanded="false"] .toggle:active .plus {
+    transform: scale(0.94);
   }
 }
