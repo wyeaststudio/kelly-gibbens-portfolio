@@ -21,7 +21,7 @@ content/
   data/portfolio.ts
   patterns/
     combobox.md
-    state-machine.md
+    select-cards.md
     stepper.md
     scroll-data-overlay.md
 lib/
@@ -82,7 +82,7 @@ component key. Each record conforms to the typed contract:
 
 ```ts
 interface PatternMetadata {
-  slug: 'combobox' | 'state-machine' | 'stepper'
+  slug: 'combobox' | 'select-cards' | 'stepper'
     | 'scroll-data-overlay'
   category: 'interaction' | 'systems' | 'architecture'
   order: number
@@ -122,7 +122,7 @@ The component registry key union is exactly:
 ```ts
 type PatternComponentKey =
   | 'combobox'
-  | 'state-machine'
+  | 'select-cards'
   | 'stepper'
   | 'scroll-data-overlay'
 ```
@@ -132,7 +132,7 @@ Require the metadata slug and component key to correspond:
 | `slug` | `componentKey` | Local content record |
 | --- | --- | --- |
 | `combobox` | `combobox` | `content/data/portfolio.ts` |
-| `state-machine` | `state-machine` | `content/data/portfolio.ts` |
+| `select-cards` | `select-cards` | `content/data/portfolio.ts` |
 | `stepper` | `stepper` | `content/data/portfolio.ts` |
 | `scroll-data-overlay` | `scroll-data-overlay` | `content/data/portfolio.ts` |
 

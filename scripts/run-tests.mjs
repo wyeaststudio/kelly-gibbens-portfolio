@@ -35,7 +35,7 @@ try {
     'tests/validatePortfolio.test.ts',
     'tests/bentoShell.test.tsx',
     'tests/multiFilterCombobox.test.tsx',
-    'tests/tactileState.test.ts',
+    'tests/selectCards.test.tsx',
     'tests/stepperData.test.ts',
     'tests/scrollDataOverlay.test.tsx',
     'tests/patternContent.test.ts',
@@ -55,6 +55,10 @@ try {
       path.join(output, 'components', 'patterns', 'MultiFilterCombobox.module.css'),
     );
     copyFileSync(
+      path.join(root, 'components', 'patterns', 'SelectCards.module.css'),
+      path.join(output, 'components', 'patterns', 'SelectCards.module.css'),
+    );
+    copyFileSync(
       path.join(root, 'components', 'bento', 'ScrollDataOverlay.module.css'),
       path.join(output, 'components', 'bento', 'ScrollDataOverlay.module.css'),
     );
@@ -63,7 +67,7 @@ try {
       path.join(output, 'tests', 'validatePortfolio.test.js'),
       path.join(output, 'tests', 'bentoShell.test.js'),
       path.join(output, 'tests', 'multiFilterCombobox.test.js'),
-      path.join(output, 'tests', 'tactileState.test.js'),
+      path.join(output, 'tests', 'selectCards.test.js'),
       path.join(output, 'tests', 'stepperData.test.js'),
       path.join(output, 'tests', 'scrollDataOverlay.test.js'),
       path.join(output, 'tests', 'patternContent.test.js'),

@@ -44,13 +44,15 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 - **FILTER-05 — WHEN** Comfortable or Compact density is selected, **THE SYSTEM SHALL** update row spacing while preserving the same semantic table content and keyboard access.
 - **FILTER-06 — IF** no rows match, **THEN THE SYSTEM SHALL** show a clear empty result state and retain access to clear or revise filters.
 
-### `TactileStateMachine`
+### `SelectCards`
 
-- **TACTILE-01 — WHEN** the action is activated in Instant mode, **THE SYSTEM SHALL** transition to a visible success state without artificial delay.
-- **TACTILE-02 — WHEN** the action is activated in 800ms mode, **THE SYSTEM SHALL** expose pending state immediately, set `aria-busy="true"` on the affected region, and expose a concise polite status.
-- **TACTILE-03 — WHILE** an action is pending, **THE SYSTEM SHALL** prevent duplicate activation.
-- **TACTILE-04 — WHEN** the action is activated in Error mode, **THE SYSTEM SHALL** expose a recoverable error and a clearly labeled retry/reset path.
-- **TACTILE-05 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** apply press/release and state changes immediately while retaining all pending, success, error, and ARIA behavior.
+- **SELECT-01 — WHEN** single mode is active and a card is picked, **THE SYSTEM SHALL** replace any earlier pick.
+- **SELECT-02 — WHEN** multiple mode is active and a card is activated, **THE SYSTEM SHALL** add or remove that card from the selection.
+- **SELECT-03 — WHEN** the mode changes from multiple to single, **THE SYSTEM SHALL** keep only the most recent pick.
+- **SELECT-04 — WHEN** the card size changes, **THE SYSTEM SHALL** preserve the selection.
+- **SELECT-05 — WHEN** the selection changes, **THE SYSTEM SHALL** report it in a polite status.
+- **SELECT-06 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** apply selection and size changes immediately.
+- **SELECT-07 — WHEN** `Tab` or `Shift+Tab` is pressed, **THE SYSTEM SHALL** move focus one card at a time; **WHEN** `Enter` or `Space` is pressed on a card, **THE SYSTEM SHALL** pick it.
 
 ### `DirectionalStepper`
 
@@ -91,7 +93,7 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 
 - **CONTENT-01 — WHEN** TypeScript checks the content modules, **THE SYSTEM
   SHALL** reject pattern metadata whose `componentKey` is not one of
-  `combobox`, `state-machine`, `stepper`, or `scroll-data-overlay`.
+  `combobox`, `select-cards`, `stepper`, or `scroll-data-overlay`.
 - **CONTENT-02 — WHEN** the production build validates pattern records, **THE
   SYSTEM SHALL** fail with an actionable error if a required slug or teardown
   copy is missing or a slug/component key differs. The launch-readiness build

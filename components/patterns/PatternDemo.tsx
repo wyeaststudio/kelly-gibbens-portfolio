@@ -3,11 +3,11 @@ import ScrollDataOverlay from '../bento/ScrollDataOverlay';
 import type { PatternComponentKey } from '../../content/data/portfolio';
 import DirectionalStepper from './DirectionalStepper';
 import MultiFilterCombobox from './MultiFilterCombobox';
-import TactileStateMachine from './TactileStateMachine';
+import SelectCards from './SelectCards';
 
 const demos = {
   combobox: () => <MultiFilterCombobox />,
-  'state-machine': () => <TactileStateMachine />,
+  'select-cards': () => <SelectCards />,
   stepper: () => <DirectionalStepper />,
   'scroll-data-overlay': () => <ScrollDataOverlay />,
 } satisfies Record<PatternComponentKey, () => ReactNode>;

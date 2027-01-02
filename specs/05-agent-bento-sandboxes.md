@@ -21,7 +21,7 @@ animation support.
 
 - `components/patterns/BentoCard.tsx`
 - `components/patterns/MultiFilterCombobox.tsx`
-- `components/patterns/TactileStateMachine.tsx`
+- `components/patterns/SelectCards.tsx`
 - `components/patterns/DirectionalStepper.tsx`
 - `components/bento/ScrollDataOverlay.tsx`
 - Local CSS module(s) only when component-local styling is needed.
@@ -64,11 +64,19 @@ animation support.
 - `ArrowUp`/`ArrowDown` navigate options; `Enter` selects; `Escape` closes without clearing the query unless explicitly requested; `Tab` follows normal document order. Space remains available for text entry. Do not trap focus or steal browser shortcuts.
 - Announce only meaningful result updates. Ensure no-results, selected, and clear-filter states are understandable without color.
 
-### 2. `TactileStateMachine`
+### 2. `SelectCards`
 
-- Demonstrate idle, pending, success, and recoverable error for an action. A labeled latency selector provides **Instant**, **800ms**, and **Error** modes.
-- Set `aria-busy="true"` on the affected region only while pending; provide a concise `aria-live="polite"` status. Disable duplicate requests while pending and provide an explicit retry/reset path.
-- Use a CSS spring-press effect on the button/card via transform, with reduced-motion behavior and no dependency.
+- Offer four fictional workspace add-ons as selectable cards, with a **Single /
+  Multiple** selection toggle and a **Full / Condensed** card size toggle.
+- Use native radio inputs in single mode and checkboxes in multiple mode, with
+  the whole card as the label. Switching to single keeps the most recent pick.
+- Every card is its own `Tab` stop, and `Enter` or `Space` picks it. Card radios
+  share no `name`, so they expose their position with `aria-posinset` and
+  `aria-setsize`.
+- Full cards show an icon, title, and description. Condensed cards stack and
+  show only the control and title.
+- Announce the current selection politely. Selected state must not depend on
+  color alone.
 
 ### 3. `DirectionalStepper`
 
@@ -120,7 +128,8 @@ animation support.
 - [ ] Nested interactive controls have independent hit targets and do not
       trigger the card link; focus can enter and leave each card without a trap.
 - [ ] Combobox keyboard flows, pills, density mode, empty results, and announcement behavior pass manual keyboard/screen-reader checks.
-- [ ] Tactile state covers instant/pending/delayed/error/retry, prevents duplicate activation, and reports busy status.
+- [ ] Select cards cover single and multiple selection, the most-recent-pick
+      rule, both card sizes, keyboard use, and reduced motion.
 - [ ] Stepper validation, review/edit, mock success/error/retry, keyboard
       navigation, focus outcome, accessible state, and reduced motion are verified.
 - [ ] Overlay sentinel, manual controls, keyboard access, stable layout, and

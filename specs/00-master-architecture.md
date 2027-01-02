@@ -55,7 +55,7 @@ dependency exists because a later spec mentions it as an approved candidate.
 
 ### Page-level invariants
 
-- The Bento grid contains the multi-filter combobox, tactile state machine,
+- The Bento grid contains the multi-filter combobox, select cards,
   directional stepper, and scroll data overlay. Each card links to its matching `/patterns/[slug]`
   teardown.
 - App Router only; use `app/` routes and Route Handlers. Do not create Pages
@@ -104,13 +104,13 @@ components/
   hero/CmykPlates.tsx
   patterns/BentoCard.tsx
   patterns/MultiFilterCombobox.tsx
-  patterns/TactileStateMachine.tsx
+  patterns/SelectCards.tsx
   patterns/DirectionalStepper.tsx
 content/
   data/portfolio.ts
   patterns/
     combobox.md
-    state-machine.md
+    select-cards.md
     stepper.md
     scroll-data-overlay.md
 lib/

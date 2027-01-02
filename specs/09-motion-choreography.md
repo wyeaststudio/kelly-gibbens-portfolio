@@ -56,12 +56,17 @@ These durations are upper bounds, not a requirement to animate every property. A
   transition is an exception to the rule against animating padding. Apply the
   change immediately when reduced motion is requested.
 
-### `TactileStateMachine`
+### `SelectCards`
 
-- Press-in: `translate3d(0, 2px, 0) scale(0.99)` over `120ms` with `--motion-ease-standard`.
-- Release: return exactly to rest over `220ms` with `--motion-ease-elastic`. Do not add a second overshoot or bounce.
-- Pending/success/error state changes use the `220ms` state token at most; communicate status immediately in text/ARIA rather than waiting for motion.
-- Keep focus ring visible and independent from the press transform.
+- Cards lift `2px` on hover and press to `scale(0.98)`. A picked control pops
+  once with `--motion-ease-elastic`.
+- Selecting a card draws a `2px` `--accent` outline around it over `400ms`, and
+  deselecting retracts it. The background doesn't change. This animates
+  `stroke-dashoffset`, an exception to the transform and opacity rule.
+- Changing card size opens or closes the icon and description over `250ms`.
+  This animates grid rows and padding, an exception to the transform and opacity
+  rule.
+- Reduced motion applies every change immediately.
 
 ### `ScrollDataOverlay`
 
@@ -117,7 +122,7 @@ When `(prefers-reduced-motion: reduce)` matches, apply the fallback in this tabl
 | `TelemetryHud` | Metrics may update at a low, throttled cadence; no animated digits, ticker, or live-region announcements. |
 | `CmykPlates` | Render the static layered plates at neutral offsets. Disable pointer parallax, elastic settle, and transition interpolation. |
 | `MultiFilterCombobox` | Filtering and selection update immediately. No animated popup, pill travel, row fade, or count tween. |
-| `TactileStateMachine` | Apply press/release and state immediately with no scale, bounce, or transition; pending latency remains functional and text/ARIA status remains immediate. |
+| `SelectCards` | Apply selection and card size changes immediately with no lift, press, pop, or transition. |
 | `DirectionalStepper` | Swap the step content immediately; update progress/check state without rail/check animation. Keep focus and announcements unchanged. |
 | `ScrollDataOverlay` | Swap expanded and collapsed states immediately; preserve focus and manual controls. |
 | Bento-to-pattern route | Use normal navigation or an instantaneous transition; do not delay or hide destination content. |

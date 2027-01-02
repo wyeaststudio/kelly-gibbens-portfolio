@@ -43,7 +43,7 @@ export interface ExperienceEntry {
 
 export type PatternComponentKey =
   | 'combobox'
-  | 'state-machine'
+  | 'select-cards'
   | 'stepper'
   | 'scroll-data-overlay';
 
@@ -261,22 +261,43 @@ export const patterns = [
     componentKey: 'combobox',
   },
   {
-    slug: 'state-machine',
+    slug: 'select-cards',
     category: 'systems',
     order: 2,
-    title: 'Save states and recovery',
+    title: 'Select cards',
     eyebrow: '',
-    shortSummary: 'A simulated save with immediate, delayed, and error responses.',
-    interactionPrompt: 'Choose a response, then run the save simulation.',
-    tags: ['Feedback', 'Interaction'],
+    shortSummary: 'Pick one add-on or several, with full or condensed cards.',
+    interactionPrompt: 'Choose a selection mode and card size, then pick your add-ons.',
+    tags: ['Selection', 'Forms'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['A pending save must not start a second simulation.'],
-      decisions: ['Keep status messages separate from the button animation.'],
-      tradeoffs: ['The response is simulated; no request is sent and no data is saved.'],
+      constraints: [
+        'Single and multiple selection have to share one set of cards.',
+        'The whole card is the target, and it still has to behave like a form control.',
+      ],
+      decisions: [
+        'Each card wraps a native radio or checkbox, with its own Tab stop and Enter added to pick it.',
+        'Switching from multiple to single keeps your most recent pick.',
+        'Condensed cards keep the control and title. Full cards add an icon and description.',
+        'Selection draws an outline in the accent color instead of filling the card.',
+        'The radio or checkbox updates right away. The outline catches up over 0.4 seconds.',
+      ],
+      tradeoffs: [
+        'Going to single drops the other picks. Switching back doesn’t restore them.',
+        'A native radio group is one Tab stop with arrow keys. Here, every card is a stop, so tabbing past takes longer.',
+        'Condensed cards hide the description, so the title has to carry the choice.',
+        'Opening and closing cards animates layout, which costs more than a transform.',
+        'An outline is quieter than a filled card, so the checked control still has work to do.',
+        'Tracing the outline repaints the card edge while it runs. A fade would be cheaper.',
+        'The add-ons are made up, and nothing is saved.',
+      ],
     },
-    accessibilityNotes: ['Status changes use a live region, and reduced motion removes the press animation.'],
-    componentKey: 'state-machine',
+    accessibilityNotes: [
+      'Single mode uses radio buttons and multiple mode uses checkboxes. The selected state doesn’t rely on color alone.',
+      'Keyboard focus gets its own ring outside the card, separate from the selection outline.',
+      'With reduced motion on, cards change size and selection without animating.',
+    ],
+    componentKey: 'select-cards',
   },
   {
     slug: 'stepper',
@@ -323,9 +344,10 @@ export const patternKeyboardShortcuts = {
     { keys: 'Escape', action: 'Close the filter list without clearing the search.' },
     { keys: 'Enter / Space', action: 'Change the sort when a column header has focus.' },
   ],
-  'state-machine': [
-    { keys: 'Arrow keys', action: 'Choose a simulated response in the radio group.' },
-    { keys: 'Enter / Space', action: 'Run or retry the simulation.' },
+  'select-cards': [
+    { keys: 'Tab / Shift + Tab', action: 'Move between the toggle groups and from card to card.' },
+    { keys: 'Enter / Space', action: 'Pick the focused card. In multiple mode, press again to remove it.' },
+    { keys: 'Arrow keys', action: 'Change the selection mode or card size when a toggle has focus.' },
   ],
   stepper: [
     { keys: 'Left / Right', action: 'Move between steps from the step navigation; forward movement requires valid fields.' },

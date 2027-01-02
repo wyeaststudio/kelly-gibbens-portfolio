@@ -17,7 +17,7 @@ import type {
 
 const REQUIRED_SLUGS: readonly PatternComponentKey[] = [
   'combobox',
-  'state-machine',
+  'select-cards',
   'stepper',
   'scroll-data-overlay',
 ];

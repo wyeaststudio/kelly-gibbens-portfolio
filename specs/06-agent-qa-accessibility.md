@@ -98,7 +98,7 @@ Attempt each task without coaching:
 
 1. From the opening screen, explain what Kelly does and what kind of work the portfolio presents.
 2. Use the filterable table to narrow its contents and change its density.
-3. Trigger the tactile control in delayed mode, then identify what happens in its error mode.
+3. Switch the select cards to multiple, pick two, then switch back to single and say which stayed.
 4. Advance the stepper and return to a completed step.
 5. Compare and copy a token, change the record density, and use the scroll data overlay.
 6. Choose a Bento example, open its full teardown, understand its stated trade-off, and return to the home page.
