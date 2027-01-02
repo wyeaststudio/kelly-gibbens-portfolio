@@ -230,16 +230,34 @@ export const patterns = [
     order: 1,
     title: 'Filter a list of users',
     eyebrow: '',
-    shortSummary: 'Search users by name and filter by role or online status.',
-    interactionPrompt: 'Search by name, then add role or online status filters.',
+    shortSummary: 'Search, filter, and sort a list of users.',
+    interactionPrompt: 'Search by name, add role or status filters, or sort a column.',
     tags: ['Filtering', 'Keyboard'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['Name search and selected filters need to work together.'],
-      decisions: ['Match any selection within a filter group and combine the role and status groups.'],
-      tradeoffs: ['The small, local dataset does not demonstrate server-side filtering or large result sets.'],
+      constraints: [
+        'Search, filters, and sorting have to work together. Clearing filters leaves the sort alone.',
+        'A filtered-out row can still be fading, but it can’t be clicked, focused, or read by a screen reader.',
+      ],
+      decisions: [
+        'Filters match any selection within a group. Role and status then narrow each other.',
+        'A column header goes ascending, descending, then back to the original order.',
+        'Rows stay in the page when filtered out, so they can fade both ways.',
+        'CSS handles the fades and the browser’s Web Animations API slides sorted rows. There’s no animation library.',
+      ],
+      tradeoffs: [
+        'A fading row holds its space until it’s gone, then the rows below jump up.',
+        'Easing row density animates padding, so the table lays out again on each frame.',
+        'Keeping every row in the page is fine for eight sample users. It isn’t a plan for thousands.',
+        'You can sort one column at a time.',
+        'Everything runs locally, so this doesn’t show server-side filtering or sorting.',
+      ],
     },
-    accessibilityNotes: ['Use the arrow keys and Enter to choose filters; Escape closes the list.'],
+    accessibilityNotes: [
+      'Use the arrow keys and Enter to choose filters; Escape closes the list.',
+      'Column headers are buttons. The current sort is set on the column and announced with the user count.',
+      'With reduced motion on, rows filter, sort, and change density without animating.',
+    ],
     componentKey: 'combobox',
   },
   {
@@ -303,6 +321,7 @@ export const patternKeyboardShortcuts = {
     { keys: 'Up / Down', action: 'Move through the filter options.' },
     { keys: 'Enter', action: 'Select or remove the highlighted filter.' },
     { keys: 'Escape', action: 'Close the filter list without clearing the search.' },
+    { keys: 'Enter / Space', action: 'Change the sort when a column header has focus.' },
   ],
   'state-machine': [
     { keys: 'Arrow keys', action: 'Choose a simulated response in the radio group.' },

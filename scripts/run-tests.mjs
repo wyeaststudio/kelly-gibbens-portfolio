@@ -51,6 +51,10 @@ try {
   ]);
   if (compiled) {
     copyFileSync(
+      path.join(root, 'components', 'patterns', 'MultiFilterCombobox.module.css'),
+      path.join(output, 'components', 'patterns', 'MultiFilterCombobox.module.css'),
+    );
+    copyFileSync(
       path.join(root, 'components', 'bento', 'ScrollDataOverlay.module.css'),
       path.join(output, 'components', 'bento', 'ScrollDataOverlay.module.css'),
     );

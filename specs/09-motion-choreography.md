@@ -36,6 +36,26 @@ These durations are upper bounds, not a requirement to animate every property. A
 - Use distinct but restrained depth multipliers for C/M/Y/K plates; no plate should travel more than `24px` at the largest supported hero size. Scale the maximum down on narrow viewports.
 - No inertia loop, accumulating drift, or extra spring library. The CSS easing is the spring-like settle; it must not change plate dimensions or move text.
 
+### `MultiFilterCombobox`
+
+- Animate the filter popup with a short opacity and transform transition.
+  Closing removes it from interaction and the accessibility tree immediately.
+- Use restrained focus, option, selection, and pill feedback without delaying
+  search results or moving surrounding content through animation.
+- Filtered-out user rows fade over `250ms` before leaving the visual layout;
+  restored rows fade in over `250ms` using `@starting-style`.
+  Their result count and accessibility state update immediately. This
+  user-requested duration is an exception to the standard state timing.
+  Without discrete display transitions, remove rows immediately; do the same
+  when reduced motion is requested.
+- Each column header sorts ascending, descending, then restores the original
+  order. Rows slide to their new positions over `250ms` with a transform-only
+  Web Animations API animation, and the sort arrow rotates to match. Reorder
+  immediately when reduced motion is requested.
+- Row density changes ease the cell padding over `250ms`. This user-requested
+  transition is an exception to the rule against animating padding. Apply the
+  change immediately when reduced motion is requested.
+
 ### `TactileStateMachine`
 
 - Press-in: `translate3d(0, 2px, 0) scale(0.99)` over `120ms` with `--motion-ease-standard`.

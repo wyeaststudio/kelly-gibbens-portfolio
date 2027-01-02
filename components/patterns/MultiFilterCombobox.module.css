@@ -1,0 +1,162 @@
+.searchIcon,
+.chevron {
+  position: absolute;
+  top: 50%;
+  width: 1.125rem;
+  height: 1.125rem;
+  pointer-events: none;
+  color: var(--muted-foreground);
+  transition: transform var(--motion-duration-state, 220ms)
+      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    opacity var(--motion-duration-state, 220ms)
+      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.searchIcon {
+  left: 0.75rem;
+  z-index: 1;
+  opacity: 0.7;
+  transform: translateY(-50%);
+}
+
+.searchField:focus-within .searchIcon {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.chevron {
+  right: 0.75rem;
+  transform: translateY(-50%);
+}
+
+.chevron[data-open="true"] {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.dropdown {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top center;
+  transition: opacity var(--motion-duration-state, 220ms)
+      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    transform var(--motion-duration-state, 220ms)
+      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    visibility 0s linear var(--motion-duration-state, 220ms);
+}
+
+.dropdown[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition-delay: 0s;
+}
+
+.optionText,
+.checkmark {
+  transition: transform var(--motion-duration-press, 120ms)
+      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    opacity var(--motion-duration-press, 120ms)
+      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+[role="option"]:hover .optionText,
+[role="option"][data-active="true"] .optionText {
+  transform: translateX(3px);
+}
+
+.checkmark {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+[aria-selected="true"] .checkmark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.filterPill {
+  animation: pillEnter var(--motion-duration-state, 220ms)
+    var(--motion-ease-enter, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.sortArrow {
+  display: inline-block;
+  opacity: 0.35;
+  transition: transform 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    opacity 250ms linear;
+}
+
+.sortButton:hover .sortArrow,
+.sortButton:focus-visible .sortArrow {
+  opacity: 0.7;
+}
+
+.sortButton .sortArrow[data-direction] {
+  opacity: 1;
+}
+
+.sortArrow[data-direction="descending"] {
+  transform: rotate(180deg);
+}
+
+.userRow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .userRow > * {
+    transition: padding-block 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  }
+}
+
+.userRow[hidden] {
+  display: none;
+  opacity: 0;
+}
+
+@supports (transition-behavior: allow-discrete) {
+  @media (prefers-reduced-motion: no-preference) {
+    .userRow {
+      transition: opacity 250ms linear, display 250ms allow-discrete;
+    }
+
+    /* Restored rows have no previous style to fade from after display: none. */
+    @starting-style {
+      .userRow:not([hidden]) {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+@keyframes pillEnter {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchIcon,
+  .chevron,
+  .dropdown,
+  .optionText,
+  .checkmark,
+  .sortArrow {
+    transition: none;
+  }
+
+  .searchField:focus-within .searchIcon {
+    transform: translateY(-50%);
+  }
+
+  [role="option"]:hover .optionText,
+  [role="option"][data-active="true"] .optionText {
+    transform: none;
+  }
+
+  .filterPill {
+    animation: none;
+  }
+}

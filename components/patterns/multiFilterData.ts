@@ -31,6 +31,20 @@ export const options = [
 export type Filter = (typeof options)[number];
 export type FilterId = Filter['id'];
 
+export type SortColumn = 'name' | 'role' | 'status';
+export type Sort = {
+  column: SortColumn;
+  direction: 'ascending' | 'descending';
+} | null;
+
+export function sortUsers(records: readonly MockUser[], sort: Sort): readonly MockUser[] {
+  if (!sort) return records;
+  const order = sort.direction === 'ascending' ? 1 : -1;
+  return [...records].sort(
+    (first, second) => order * first[sort.column].localeCompare(second[sort.column]),
+  );
+}
+
 export function filterUsers(
   records: readonly MockUser[],
   query: string,
