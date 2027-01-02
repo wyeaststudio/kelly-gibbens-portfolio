@@ -343,11 +343,27 @@ export const patterns = [
     tags: ['Scrolling', 'Interaction'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['The overlay must not move the feed or hide a focused link when it changes.'],
-      decisions: ['Watch a sentinel at the top of the feed and make the whole card the manual toggle.'],
-      tradeoffs: ['Without IntersectionObserver, the card only changes when you select it.'],
+      constraints: ['The card must not move the feed rows or hide a focused control when it changes.'],
+      decisions: [
+        'Watch a marker at the top of the feed to collapse and expand the card.',
+        'Make the whole card the toggle and drop the separate collapse button.',
+        'Shrink the card into a + circle over 250ms.',
+        'Keep the card inside the feed as a sticky element, so scrolling works over it.',
+        'Add an X that fades the card out.',
+        'Press the card in while it’s held and spin the X on dismissal.',
+      ],
+      tradeoffs: [
+        'A dismissed card only returns after Reset demo or a reload. The home page preview has no reset button.',
+        'The card text can’t be selected with a pointer because clicks go to the toggle.',
+        'Without IntersectionObserver, the card only changes when you select it.',
+      ],
     },
-    accessibilityNotes: ['The feed can be scrolled with a keyboard; automatic collapse waits while focus is on the link or the dismiss button.'],
+    accessibilityNotes: [
+      'The feed, card, link, and X all work from a keyboard.',
+      'Automatic collapse waits while focus is on the link or the X.',
+      'Dismissing the card moves focus to the feed and announces that it’s gone.',
+      'With reduced motion on, the card changes without shrinking, pressing, or spinning.',
+    ],
     componentKey: 'scroll-data-overlay',
   },
 ] satisfies readonly PatternMetadata[];
