@@ -311,10 +311,25 @@ export const patterns = [
     provenance: 'original',
     specAndTradeoffs: {
       constraints: ['Required fields must be valid before moving forward.'],
-      decisions: ['Return focus to the step heading after navigation or to the field that needs attention.'],
-      tradeoffs: ['The submission is simulated; the form does not create an account.'],
+      decisions: [
+        'Return focus to the step heading after navigation or to the field that needs attention.',
+        'Fade the steps you haven’t reached instead of labeling them Current or Upcoming.',
+        'Mark an invalid field with a red border, a message, and a short shake.',
+        'Use a lighter red for error text in dark mode, where the original was too faint to read comfortably.',
+        'Put the spinner inside Submit and report the result in a message that clears after five seconds.',
+      ],
+      tradeoffs: [
+        'Faded steps are quieter, and harder to read until you reach them.',
+        'The failure instructions leave with the message. Only the Retry submission label stays on screen.',
+        'Dark mode needs its own error text color alongside the border color.',
+        'The submission is simulated; the form does not create an account.',
+      ],
     },
-    accessibilityNotes: ['Step controls support arrow keys; form fields keep their normal keyboard behavior.'],
+    accessibilityNotes: [
+      'Step controls support arrow keys; form fields keep their normal keyboard behavior.',
+      'Screen readers get the current step and the submission result without relying on the fade or the corner message.',
+      'With reduced motion on, fields don’t shake and buttons don’t move. The spinner and corner message hold still.',
+    ],
     componentKey: 'stepper',
   },
   {
