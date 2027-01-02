@@ -19,8 +19,6 @@ const REQUIRED_SLUGS: readonly PatternComponentKey[] = [
   'combobox',
   'state-machine',
   'stepper',
-  'token-inspector',
-  'density-switcher',
   'scroll-data-overlay',
 ];
 

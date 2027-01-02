@@ -57,8 +57,6 @@ Handle predictable friction with calm, intentional UI. Failure states should pre
 
 - Each sandbox must remain understandable when data is empty, no filters match,
   an async action errors, or a step is unavailable.
-- `TokenInspector` must report clipboard failure and leave variable names
-  selectable; it must not show a guessed contrast ratio.
 - Focus must remain visible and unobscured after state changes, error recovery, and responsive reflow.
 
 ## Explicitly out of scope

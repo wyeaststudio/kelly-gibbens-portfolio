@@ -11,7 +11,7 @@ Follow the repository-root [AGENTS.md](../AGENTS.md) as the always-on project co
 | Figma MCP extraction, design tokens, print styles | `03-agent-figma-ui-tokens.md` |
 | Global System / Light / Dark theme control | `13-agent-theme-control.md` |
 | Telemetry HUD and CMYK hero | `04-agent-hero-components.md` |
-| Bento cards and six interactive demos | `05-agent-bento-sandboxes.md` |
+| Bento cards and four interactive demos | `05-agent-bento-sandboxes.md` |
 | Integrated accessibility, print, motion, Lighthouse audit | `06-agent-qa-accessibility.md` |
 | Copy and voice pass | `07-voice-and-tone.md` |
 | Phase routing, model tiers, token budgets | `08-agent-orchestration.md` |

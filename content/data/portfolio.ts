@@ -45,8 +45,6 @@ export type PatternComponentKey =
   | 'combobox'
   | 'state-machine'
   | 'stepper'
-  | 'token-inspector'
-  | 'density-switcher'
   | 'scroll-data-overlay';
 
 export interface PatternMetadata {
@@ -281,45 +279,9 @@ export const patterns = [
     componentKey: 'stepper',
   },
   {
-    slug: 'token-inspector',
-    category: 'systems',
-    order: 4,
-    title: 'Theme tokens and text contrast',
-    eyebrow: '',
-    shortSummary: 'Preview light and dark colors, check text contrast, and copy token names.',
-    interactionPrompt: 'Switch the preview between light and dark, or copy a token name.',
-    tags: ['Color', 'Design tokens'],
-    provenance: 'original',
-    specAndTradeoffs: {
-      constraints: ['The preview must not change the site-wide theme.'],
-      decisions: ['Read the preview colors from the theme variables before calculating contrast.'],
-      tradeoffs: ['The contrast check covers foreground on background, not every color combination.'],
-    },
-    accessibilityNotes: ['Copy and contrast feedback use live regions; token names can be selected if copying fails.'],
-    componentKey: 'token-inspector',
-  },
-  {
-    slug: 'density-switcher',
-    category: 'interaction',
-    order: 5,
-    title: 'Record density',
-    eyebrow: '',
-    shortSummary: 'Compare compact, default, and comfortable layouts for a sample candidate.',
-    interactionPrompt: 'Switch between compact, default, and comfortable.',
-    tags: ['Layout', 'Density'],
-    provenance: 'original',
-    specAndTradeoffs: {
-      constraints: ['Changing density should not move the surrounding card.'],
-      decisions: ['Reserve space for all three versions of the record.'],
-      tradeoffs: ['The reserved space stays in place even when the compact record needs less room.'],
-    },
-    accessibilityNotes: ['Native radio controls support keyboard selection; only the chosen record is exposed.'],
-    componentKey: 'density-switcher',
-  },
-  {
     slug: 'scroll-data-overlay',
     category: 'interaction',
-    order: 6,
+    order: 4,
     title: 'Sticky campaign card',
     eyebrow: '',
     shortSummary: 'A sample campaign card collapses as you scroll through a feed.',
@@ -349,14 +311,6 @@ export const patternKeyboardShortcuts = {
   stepper: [
     { keys: 'Left / Right', action: 'Move between steps from the step navigation; forward movement requires valid fields.' },
     { keys: 'Enter / Space', action: 'Activate a step or form action.' },
-  ],
-  'token-inspector': [
-    { keys: 'Arrow keys', action: 'Choose a preview theme in the radio group.' },
-    { keys: 'Enter / Space', action: 'Copy the selected token name.' },
-  ],
-  'density-switcher': [
-    { keys: 'Arrow keys', action: 'Choose a density in the radio group.' },
-    { keys: 'Tab', action: 'Enter or leave the density control.' },
   ],
   'scroll-data-overlay': [
     { keys: 'Arrow keys / Page Up / Page Down', action: 'Scroll when the sample feed has focus.' },

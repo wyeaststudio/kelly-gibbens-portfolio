@@ -43,14 +43,6 @@ These durations are upper bounds, not a requirement to animate every property. A
 - Pending/success/error state changes use the `220ms` state token at most; communicate status immediately in text/ARIA rather than waiting for motion.
 - Keep focus ring visible and independent from the press transform.
 
-### `TokenInspector` and `DensitySwitcher`
-
-- Use the state timing token for restrained opacity/transform feedback on the
-  preview and selected-segment indicators; apply token colors and density
-  spacing/type changes immediately rather than animating layout properties.
-- Keep each card's boundary and surrounding content stationary during density
-  changes. Under reduced motion, apply all changes immediately.
-
 ### `ScrollDataOverlay`
 
 - Use `--motion-duration-state` and `--motion-ease-standard` for the
@@ -107,8 +99,6 @@ When `(prefers-reduced-motion: reduce)` matches, apply the fallback in this tabl
 | `MultiFilterCombobox` | Filtering and selection update immediately. No animated popup, pill travel, row fade, or count tween. |
 | `TactileStateMachine` | Apply press/release and state immediately with no scale, bounce, or transition; pending latency remains functional and text/ARIA status remains immediate. |
 | `DirectionalStepper` | Swap the step content immediately; update progress/check state without rail/check animation. Keep focus and announcements unchanged. |
-| `TokenInspector` | Switch preview and copy feedback immediately; preserve focus and announcements. |
-| `DensitySwitcher` | Apply density and selected state immediately; preserve keyboard behavior and card bounds. |
 | `ScrollDataOverlay` | Swap expanded and collapsed states immediately; preserve focus and manual controls. |
 | Bento-to-pattern route | Use normal navigation or an instantaneous transition; do not delay or hide destination content. |
 | In-page section navigation | Move to the fragment destination immediately; preserve focus and browser history. |

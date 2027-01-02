@@ -4,7 +4,7 @@
 
 ## Mission and hard scope
 
-Build `BentoCard.tsx` and six self-contained, inspectable sandboxes under
+Build `BentoCard.tsx` and four self-contained, inspectable sandboxes under
 `components/patterns/` and `components/bento/`. Deliver realistic interactions
 that remain usable with keyboard, screen reader, touch, reduced motion, and no
 animation support.
@@ -23,8 +23,6 @@ animation support.
 - `components/patterns/MultiFilterCombobox.tsx`
 - `components/patterns/TactileStateMachine.tsx`
 - `components/patterns/DirectionalStepper.tsx`
-- `components/bento/TokenInspector.tsx`
-- `components/bento/DensitySwitcher.tsx`
 - `components/bento/ScrollDataOverlay.tsx`
 - Local CSS module(s) only when component-local styling is needed.
 
@@ -38,7 +36,7 @@ animation support.
 
 ## Bento cards and route transition contract
 
-- Arrange six cells in one column on mobile and two columns on tablet and
+- Arrange four cells in one column on mobile and two columns on tablet and
   desktop.
 - Each card has a concise title, problem statement, demo, and real link to its canonical `/patterns/[slug]` route.
 - Nested controls inside a card must have independent, usable hit targets.
@@ -52,8 +50,7 @@ animation support.
   teardown stage. Add `app/template.tsx` wrapping route transitions with
   `<ViewTransition default="none">`, keyed by pathname.
 - Coordinate the exact slug/name mapping with the route integration owner. Do not add `view-transition-name` broadly to every card, causing duplicate names.
-- Coordinate the `token-inspector`, `density-switcher`, and
-  `scroll-data-overlay` slugs with the route owner.
+- Coordinate the `scroll-data-overlay` slug with the route owner.
 
 ## Sandbox behavior
 
@@ -96,44 +93,7 @@ animation support.
   the status in a documented, predictable way.
 - Motion may animate the rail/check, but the state must be visible and correct with reduced motion.
 
-### 4. `TokenInspector`
-
-- Show swatches for the live `--background`, `--foreground`, `--border`,
-  `--muted`, and `--ring` tokens in a card-scoped Light/Dark preview. Read the
-  actual Gibbens theme values; do not duplicate or invent palette values.
-  Switching the preview must not change the site's global theme.
-- Accept an initial preview theme as a prop; keep subsequent preview and copy
-  feedback state local to the card. Coordinate with the token owner if scoped
-  access to both themes requires changes outside this spec's file ownership.
-- Display the computed WCAG contrast ratio for `--foreground` against
-  `--background` and label normal-text results AAA (at least 7:1), AA (at
-  least 4.5:1), or Fail. Apply thresholds before rounding the displayed ratio.
-  Account for the source tokens' `oklch()` colors when computing relative
-  luminance; if a value cannot be resolved, report that rather than a guessed
-  ratio or conformance label.
-- Make each variable name a keyboard-operable copy button. On success, show
-  `Copied` and announce the copied name via `aria-live="polite"`. If clipboard
-  access is unavailable or fails, show and announce an actionable error; keep
-  the variable name selectable.
-- Label the preview control and expose its selected state; preserve visible focus
-  and normal Tab navigation.
-
-### 5. `DensitySwitcher`
-
-- Render one fictional candidate record with a labeled Compact / Default /
-  Comfortable segmented control. Accept an initial density as a prop; keep
-  subsequent selection state local to the card.
-- Use `--row-py` and `--text-scale` to control spacing and typography, including
-  line-height and secondary metadata visibility. Keep essential record content
-  available in every mode.
-- Use native radio-group keyboard behavior: Tab enters or leaves the group;
-  arrow keys change the selected mode. Expose the selected state, visible focus,
-  and accessible labels.
-- Reserve space for all density states so changing modes does not move the card
-  boundary or surrounding content at a fixed viewport. Do not clip content at
-  narrow widths or 200%/400% zoom.
-
-### 6. `ScrollDataOverlay`
+### 4. `ScrollDataOverlay`
 
 - Show deterministic mock rows in a keyboard-scrollable viewport labeled with
   `role="region"` and `aria-label`. Overlay a fictional campaign card with an
@@ -156,17 +116,13 @@ animation support.
 
 ## Acceptance criteria
 
-- [ ] Six cards are individually labeled and link to their approved route slugs.
+- [ ] Four cards are individually labeled and link to their approved route slugs.
 - [ ] Nested interactive controls have independent hit targets and do not
       trigger the card link; focus can enter and leave each card without a trap.
 - [ ] Combobox keyboard flows, pills, density mode, empty results, and announcement behavior pass manual keyboard/screen-reader checks.
 - [ ] Tactile state covers instant/pending/delayed/error/retry, prevents duplicate activation, and reports busy status.
 - [ ] Stepper validation, review/edit, mock success/error/retry, keyboard
       navigation, focus outcome, accessible state, and reduced motion are verified.
-- [ ] Token preview uses live theme values, reports the correct normal-text
-      contrast result, and supports copy success and failure with announcements.
-- [ ] Density selection works by keyboard and pointer; all modes preserve
-      content and leave the card boundary and surrounding content stationary.
 - [ ] Overlay sentinel, manual controls, keyboard access, stable layout, and
       reduced-motion behavior are verified.
 - [ ] Matching view-transition names are coordinated with the teardown stage; standard links work with motion disabled/unsupported.

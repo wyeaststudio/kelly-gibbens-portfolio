@@ -50,14 +50,13 @@ dependency exists because a later spec mentions it as an approved candidate.
 
 | Route              | Responsibility                                                                                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | One-page portfolio: telemetry HUD and CMYK hero; six interactive B2B patterns in a responsive Bento grid; filterable career timeline; two-group skills matrix; minimal footer. |
+| `/`                | One-page portfolio: telemetry HUD and CMYK hero; four interactive B2B patterns in a responsive Bento grid; filterable career timeline; two-group skills matrix; minimal footer. |
 | `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, typed pattern metadata and teardown copy, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link.              |
 
 ### Page-level invariants
 
 - The Bento grid contains the multi-filter combobox, tactile state machine,
-  directional stepper, token and contrast inspector, density switcher, and
-  scroll data overlay. Each card links to its matching `/patterns/[slug]`
+  directional stepper, and scroll data overlay. Each card links to its matching `/patterns/[slug]`
   teardown.
 - App Router only; use `app/` routes and Route Handlers. Do not create Pages
   Router files.
@@ -98,8 +97,6 @@ app/
   page.tsx
 components/
   bento/
-    TokenInspector.tsx
-    DensitySwitcher.tsx
     ScrollDataOverlay.tsx
   experience/ExperienceTimeline.tsx
   experience/SkillMatrix.tsx
@@ -115,8 +112,6 @@ content/
     combobox.md
     state-machine.md
     stepper.md
-    token-inspector.md
-    density-switcher.md
     scroll-data-overlay.md
 lib/
   validatePortfolio.ts
@@ -229,7 +224,7 @@ override it.
   Tailwind mapping, global styling, focus, and print.
 - [04 — Hero components agent](./04-agent-hero-components.md): live telemetry
   and pointer-driven CMYK plates.
-- [05 — Bento sandboxes agent](./05-agent-bento-sandboxes.md): cards, six
+- [05 — Bento sandboxes agent](./05-agent-bento-sandboxes.md): cards, four
   demos, keyboard behavior, and transition-name contract.
 - [06 — QA/accessibility agent](./06-agent-qa-accessibility.md): functional,
   assistive-tech, print, motion, and Lighthouse verification.

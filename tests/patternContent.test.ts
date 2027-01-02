@@ -15,4 +15,6 @@ test('each registered pattern resolves to its own narrative and keyboard guidanc
 test('unknown and path-like slugs do not resolve to a pattern', () => {
   assert.equal(findPattern('not-a-pattern'), undefined);
   assert.equal(findPattern('../package'), undefined);
+  assert.equal(findPattern('token-inspector'), undefined);
+  assert.equal(findPattern('density-switcher'), undefined);
 });

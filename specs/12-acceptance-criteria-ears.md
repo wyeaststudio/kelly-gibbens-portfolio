@@ -64,20 +64,6 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 - **STEP-08 — WHEN** mock Submit is activated on Review, **THE SYSTEM SHALL** show pending status, prevent duplicate submissions, and show the selected simulated success or recoverable error result without sending or storing account data.
 - **STEP-09 — WHEN** the simulated submission fails, **THE SYSTEM SHALL** preserve entered answers and offer a retry; submission status and errors SHALL be announced politely.
 
-### `TokenInspector`
-
-- **TOKEN-01 — WHEN** Light or Dark preview is selected, **THE SYSTEM SHALL** show the five live semantic token swatches for that theme without changing the global theme.
-- **TOKEN-02 — WHEN** the preview theme changes, **THE SYSTEM SHALL** report the computed `--foreground` on `--background` WCAG contrast ratio and normal-text AAA, AA, or Fail classification using unrounded thresholds.
-- **TOKEN-03 — WHEN** a token's copy control is activated by pointer or keyboard and copying succeeds, **THE SYSTEM SHALL** copy its CSS variable name, show `Copied`, and announce the name in an `aria-live="polite"` region.
-- **TOKEN-04 — IF** copying is unavailable or fails, **THEN THE SYSTEM SHALL** show and politely announce an actionable error and leave the variable name selectable.
-
-### `DensitySwitcher`
-
-- **DENSITY-01 — WHEN** Compact, Default, or Comfortable is selected by pointer or keyboard, **THE SYSTEM SHALL** update the record's spacing, typography, and secondary metadata visibility and expose the selected state.
-- **DENSITY-02 — WHEN** focus is in the segmented control, **THE SYSTEM SHALL** support arrow-key selection and normal Tab entry and exit.
-- **DENSITY-03 — WHEN** density changes at a fixed viewport, **THE SYSTEM SHALL** leave the card boundary and surrounding content at the same positions, including at narrow widths and 200%/400% zoom, without clipping record content.
-- **DENSITY-04 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** apply density and selected-state changes immediately.
-
 ### `ScrollDataOverlay`
 
 - **OVERLAY-01 — WHEN** the viewport's top sentinel leaves view on downward scroll, **THE SYSTEM SHALL** collapse the expanded campaign card using an `IntersectionObserver` rooted in that viewport, without a scroll listener.
@@ -105,8 +91,7 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 
 - **CONTENT-01 — WHEN** TypeScript checks the content modules, **THE SYSTEM
   SHALL** reject pattern metadata whose `componentKey` is not one of
-  `combobox`, `state-machine`, `stepper`, `token-inspector`,
-  `density-switcher`, or `scroll-data-overlay`.
+  `combobox`, `state-machine`, `stepper`, or `scroll-data-overlay`.
 - **CONTENT-02 — WHEN** the production build validates pattern records, **THE
   SYSTEM SHALL** fail with an actionable error if a required slug or teardown
   copy is missing or a slug/component key differs. The launch-readiness build

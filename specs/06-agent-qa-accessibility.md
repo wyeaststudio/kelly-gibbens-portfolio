@@ -58,8 +58,6 @@ Test and record the expected/actual key behavior for:
 - Combobox: `ArrowUp`/`ArrowDown`, `Enter`, Space for text entry, `Escape`, `Tab`, clear/remove pill actions.
 - Latency selector/action: native radio/select/button behavior, no duplicate execution while pending.
 - Stepper: `Back`, `Next`, completed-node activation, `ArrowLeft`/`ArrowRight` within component scope, and post-step focus destination.
-- Token inspector: theme preview, variable copy, and success/failure feedback.
-- Density switcher: segmented selection and stable card bounds.
 - Scroll data overlay: keyboard scrolling, collapse/expand, and visible focus.
 - Static PDF: direct activation of `/Kelly_Gibbens_Resume.pdf`.
 - Print trigger: `Cmd+P` / `Ctrl+P` clean print-only resume content.
