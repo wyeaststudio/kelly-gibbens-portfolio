@@ -36,27 +36,48 @@ These durations are upper bounds, not a requirement to animate every property. A
 - Use distinct but restrained depth multipliers for C/M/Y/K plates; no plate should travel more than `24px` at the largest supported hero size. Scale the maximum down on narrow viewports.
 - No inertia loop, accumulating drift, or extra spring library. The CSS easing is the spring-like settle; it must not change plate dimensions or move text.
 
-### `TactileStateMachine`
+### `MultiFilterCombobox`
 
-- Press-in: `translate3d(0, 2px, 0) scale(0.99)` over `120ms` with `--motion-ease-standard`.
-- Release: return exactly to rest over `220ms` with `--motion-ease-elastic`. Do not add a second overshoot or bounce.
-- Pending/success/error state changes use the `220ms` state token at most; communicate status immediately in text/ARIA rather than waiting for motion.
-- Keep focus ring visible and independent from the press transform.
+- Animate the filter popup with a short opacity and transform transition.
+  Closing removes it from interaction and the accessibility tree immediately.
+- Use restrained focus, option, selection, and pill feedback without delaying
+  search results or moving surrounding content through animation.
+- Filtered-out user rows fade over `250ms` before leaving the visual layout;
+  restored rows fade in over `250ms` using `@starting-style`.
+  Their result count and accessibility state update immediately. This
+  user-requested duration is an exception to the standard state timing.
+  Without discrete display transitions, remove rows immediately; do the same
+  when reduced motion is requested.
+- Each column header sorts ascending, descending, then restores the original
+  order. Rows slide to their new positions over `250ms` with a transform-only
+  Web Animations API animation, and the sort arrow rotates to match. Reorder
+  immediately when reduced motion is requested.
+- Row density changes ease the cell padding over `250ms`. This user-requested
+  transition is an exception to the rule against animating padding. Apply the
+  change immediately when reduced motion is requested.
 
-### `TokenInspector` and `DensitySwitcher`
+### `SelectCards`
 
-- Use the state timing token for restrained opacity/transform feedback on the
-  preview and selected-segment indicators; apply token colors and density
-  spacing/type changes immediately rather than animating layout properties.
-- Keep each card's boundary and surrounding content stationary during density
-  changes. Under reduced motion, apply all changes immediately.
+- Cards lift `2px` on hover and press to `scale(0.98)`. A picked control pops
+  once with `--motion-ease-elastic`.
+- Selecting a card draws a `2px` `--accent` outline around it over `400ms`, and
+  deselecting retracts it. The background doesn't change. This animates
+  `stroke-dashoffset`, an exception to the transform and opacity rule.
+- Changing card size opens or closes the icon and description over `250ms`.
+  This animates grid rows and padding, an exception to the transform and opacity
+  rule.
+- Reduced motion applies every change immediately.
 
 ### `ScrollDataOverlay`
 
-- Use `--motion-duration-state` and `--motion-ease-standard` for the
-  expanded-to-pill transition. Animate only `transform` and `opacity` in the
-  overlay layer; keep mock rows and surrounding layout stationary.
-- Under reduced motion, swap states immediately without slide or morph.
+- Take 250ms for the card-to-circle transition: the card clips down to the
+  bottom-right corner and fades while the `+` rotates and scales in. Dismissal
+  fades the card out over 250ms. Animate only `clip-path`, `transform`, and
+  `opacity`; keep mock rows and surrounding layout stationary.
+- Press the card in slightly while it is held. The X turns on hover, shrinks on
+  press, and spins down as the card fades.
+- Under reduced motion, swap states and dismiss immediately, with no press or
+  spin.
 
 ## Directionality
 
@@ -105,10 +126,9 @@ When `(prefers-reduced-motion: reduce)` matches, apply the fallback in this tabl
 | `TelemetryHud` | Metrics may update at a low, throttled cadence; no animated digits, ticker, or live-region announcements. |
 | `CmykPlates` | Render the static layered plates at neutral offsets. Disable pointer parallax, elastic settle, and transition interpolation. |
 | `MultiFilterCombobox` | Filtering and selection update immediately. No animated popup, pill travel, row fade, or count tween. |
-| `TactileStateMachine` | Apply press/release and state immediately with no scale, bounce, or transition; pending latency remains functional and text/ARIA status remains immediate. |
-| `DirectionalStepper` | Swap the step content immediately; update progress/check state without rail/check animation. Keep focus and announcements unchanged. |
-| `TokenInspector` | Switch preview and copy feedback immediately; preserve focus and announcements. |
-| `DensitySwitcher` | Apply density and selected state immediately; preserve keyboard behavior and card bounds. |
+| `ShowcaseCard` | Open and close without a height, chevron, or content transition. |
+| `SelectCards` | Apply selection and card size changes immediately with no lift, press, pop, or transition. |
+| `DirectionalStepper` | Swap the step content immediately; update progress/check state without rail/check animation; skip the invalid-field shake. Keep focus and announcements unchanged. |
 | `ScrollDataOverlay` | Swap expanded and collapsed states immediately; preserve focus and manual controls. |
 | Bento-to-pattern route | Use normal navigation or an instantaneous transition; do not delay or hide destination content. |
 | In-page section navigation | Move to the fragment destination immediately; preserve focus and browser history. |

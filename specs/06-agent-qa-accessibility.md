@@ -58,8 +58,6 @@ Test and record the expected/actual key behavior for:
 - Combobox: `ArrowUp`/`ArrowDown`, `Enter`, Space for text entry, `Escape`, `Tab`, clear/remove pill actions.
 - Latency selector/action: native radio/select/button behavior, no duplicate execution while pending.
 - Stepper: `Back`, `Next`, completed-node activation, `ArrowLeft`/`ArrowRight` within component scope, and post-step focus destination.
-- Token inspector: theme preview, variable copy, and success/failure feedback.
-- Density switcher: segmented selection and stable card bounds.
 - Scroll data overlay: keyboard scrolling, collapse/expand, and visible focus.
 - Static PDF: direct activation of `/Kelly_Gibbens_Resume.pdf`.
 - Print trigger: `Cmd+P` / `Ctrl+P` clean print-only resume content.
@@ -100,9 +98,9 @@ Attempt each task without coaching:
 
 1. From the opening screen, explain what Kelly does and what kind of work the portfolio presents.
 2. Use the filterable table to narrow its contents and change its density.
-3. Trigger the tactile control in delayed mode, then identify what happens in its error mode.
+3. Switch the select cards to multiple, pick two, then switch back to single and say which stayed.
 4. Advance the stepper and return to a completed step.
-5. Compare and copy a token, change the record density, and use the scroll data overlay.
+5. Scroll the sticky campaign card closed, reopen it, and dismiss it.
 6. Choose a Bento example, open its full teardown, understand its stated trade-off, and return to the home page.
 7. Find relevant career experience and skills, and explain why one item is relevant to a senior design-engineering role.
 8. Open the resume print view and confirm it presents the intended resume content.

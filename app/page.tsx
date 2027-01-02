@@ -1,8 +1,8 @@
 import CmykPlates from '../components/hero/CmykPlates';
 import TelemetryHud from '../components/hero/TelemetryHud';
-import BentoCard from '../components/patterns/BentoCard';
-import BentoGrid from '../components/patterns/BentoGrid';
+import MasonryGrid from '../components/patterns/MasonryGrid';
 import PatternDemo from '../components/patterns/PatternDemo';
+import ShowcaseCard from '../components/patterns/ShowcaseCard';
 import ExperienceTimeline from '../components/experience/ExperienceTimeline';
 import PortfolioFooter from '../components/experience/PortfolioFooter';
 import PrintResume from '../components/experience/PrintResume';
@@ -33,13 +33,13 @@ export default function HomePage() {
         </section>
         <section id="patterns" aria-labelledby="patterns-title" className="mx-auto max-w-7xl px-page py-section">
           <h2 id="patterns-title" className="mb-8 font-display text-h1 font-semibold">Interactive patterns</h2>
-          <BentoGrid>
+          <MasonryGrid>
             {[...patterns].sort((a, b) => a.order - b.order).map((pattern) => (
-              <BentoCard key={pattern.slug} pattern={pattern}>
+              <ShowcaseCard key={pattern.slug} pattern={pattern}>
                 <PatternDemo componentKey={pattern.componentKey} />
-              </BentoCard>
+              </ShowcaseCard>
             ))}
-          </BentoGrid>
+          </MasonryGrid>
         </section>
         <ExperienceTimeline />
         <SkillMatrix />

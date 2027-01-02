@@ -43,10 +43,8 @@ export interface ExperienceEntry {
 
 export type PatternComponentKey =
   | 'combobox'
-  | 'state-machine'
+  | 'select-cards'
   | 'stepper'
-  | 'token-inspector'
-  | 'density-switcher'
   | 'scroll-data-overlay';
 
 export interface PatternMetadata {
@@ -232,35 +230,74 @@ export const patterns = [
     order: 1,
     title: 'Filter a list of users',
     eyebrow: '',
-    shortSummary: 'Search users by name and filter by role or online status.',
-    interactionPrompt: 'Search by name, then add role or online status filters.',
+    shortSummary: 'Search, filter, and sort a list of users.',
+    interactionPrompt: 'Search by name, add role or status filters, or sort a column.',
     tags: ['Filtering', 'Keyboard'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['Name search and selected filters need to work together.'],
-      decisions: ['Match any selection within a filter group and combine the role and status groups.'],
-      tradeoffs: ['The small, local dataset does not demonstrate server-side filtering or large result sets.'],
+      constraints: [
+        'Search, filters, and sorting have to work together. Clearing filters leaves the sort alone.',
+        'A filtered-out row can still be fading, but it can’t be clicked, focused, or read by a screen reader.',
+      ],
+      decisions: [
+        'Filters match any selection within a group. Role and status then narrow each other.',
+        'A column header goes ascending, descending, then back to the original order.',
+        'Rows stay in the page when filtered out, so they can fade both ways.',
+        'CSS handles the fades and the browser’s Web Animations API slides sorted rows. There’s no animation library.',
+      ],
+      tradeoffs: [
+        'A fading row holds its space until it’s gone, then the rows below jump up.',
+        'Easing row density animates padding, so the table lays out again on each frame.',
+        'Keeping every row in the page is fine for eight sample users. It isn’t a plan for thousands.',
+        'You can sort one column at a time.',
+        'Everything runs locally, so this doesn’t show server-side filtering or sorting.',
+      ],
     },
-    accessibilityNotes: ['Use the arrow keys and Enter to choose filters; Escape closes the list.'],
+    accessibilityNotes: [
+      'Use the arrow keys and Enter to choose filters; Escape closes the list.',
+      'Column headers are buttons. The current sort is set on the column and announced with the user count.',
+      'With reduced motion on, rows filter, sort, and change density without animating.',
+    ],
     componentKey: 'combobox',
   },
   {
-    slug: 'state-machine',
+    slug: 'select-cards',
     category: 'systems',
     order: 2,
-    title: 'Save states and recovery',
+    title: 'Select cards',
     eyebrow: '',
-    shortSummary: 'A simulated save with immediate, delayed, and error responses.',
-    interactionPrompt: 'Choose a response, then run the save simulation.',
-    tags: ['Feedback', 'Interaction'],
+    shortSummary: 'Pick one add-on or several, with full or condensed cards.',
+    interactionPrompt: 'Choose a selection mode and card size, then pick your add-ons.',
+    tags: ['Selection', 'Forms'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['A pending save must not start a second simulation.'],
-      decisions: ['Keep status messages separate from the button animation.'],
-      tradeoffs: ['The response is simulated; no request is sent and no data is saved.'],
+      constraints: [
+        'Single and multiple selection have to share one set of cards.',
+        'The whole card is the target, and it still has to behave like a form control.',
+      ],
+      decisions: [
+        'Each card wraps a native radio or checkbox, with its own Tab stop and Enter added to pick it.',
+        'Switching from multiple to single keeps your most recent pick.',
+        'Condensed cards keep the control and title. Full cards add an icon and description.',
+        'Selection draws an outline in the accent color instead of filling the card.',
+        'The radio or checkbox updates right away. The outline catches up over 0.4 seconds.',
+      ],
+      tradeoffs: [
+        'Going to single drops the other picks. Switching back doesn’t restore them.',
+        'A native radio group is one Tab stop with arrow keys. Here, every card is a stop, so tabbing past takes longer.',
+        'Condensed cards hide the description, so the title has to carry the choice.',
+        'Opening and closing cards animates layout, which costs more than a transform.',
+        'An outline is quieter than a filled card, so the checked control still has work to do.',
+        'Tracing the outline repaints the card edge while it runs. A fade would be cheaper.',
+        'The add-ons are made up, and nothing is saved.',
+      ],
     },
-    accessibilityNotes: ['Status changes use a live region, and reduced motion removes the press animation.'],
-    componentKey: 'state-machine',
+    accessibilityNotes: [
+      'Single mode uses radio buttons and multiple mode uses checkboxes. The selected state doesn’t rely on color alone.',
+      'Keyboard focus gets its own ring outside the card, separate from the selection outline.',
+      'With reduced motion on, cards change size and selection without animating.',
+    ],
+    componentKey: 'select-cards',
   },
   {
     slug: 'stepper',
@@ -274,64 +311,59 @@ export const patterns = [
     provenance: 'original',
     specAndTradeoffs: {
       constraints: ['Required fields must be valid before moving forward.'],
-      decisions: ['Return focus to the step heading after navigation or to the field that needs attention.'],
-      tradeoffs: ['The submission is simulated; the form does not create an account.'],
+      decisions: [
+        'Return focus to the step heading after navigation or to the field that needs attention.',
+        'Fade the steps you haven’t reached instead of labeling them Current or Upcoming.',
+        'Mark an invalid field with a red border, a message, and a short shake.',
+        'Use a lighter red for error text in dark mode, where the original was too faint to read comfortably.',
+        'Put the spinner inside Submit and report the result in a message that clears after five seconds.',
+      ],
+      tradeoffs: [
+        'Faded steps are quieter, and harder to read until you reach them.',
+        'The failure instructions leave with the message. Only the Retry submission label stays on screen.',
+        'Dark mode needs its own error text color alongside the border color.',
+        'The submission is simulated; the form does not create an account.',
+      ],
     },
-    accessibilityNotes: ['Step controls support arrow keys; form fields keep their normal keyboard behavior.'],
+    accessibilityNotes: [
+      'Step controls support arrow keys; form fields keep their normal keyboard behavior.',
+      'Screen readers get the current step and the submission result without relying on the fade or the corner message.',
+      'With reduced motion on, fields don’t shake and buttons don’t move. The spinner and corner message hold still.',
+    ],
     componentKey: 'stepper',
-  },
-  {
-    slug: 'token-inspector',
-    category: 'systems',
-    order: 4,
-    title: 'Theme tokens and text contrast',
-    eyebrow: '',
-    shortSummary: 'Preview light and dark colors, check text contrast, and copy token names.',
-    interactionPrompt: 'Switch the preview between light and dark, or copy a token name.',
-    tags: ['Color', 'Design tokens'],
-    provenance: 'original',
-    specAndTradeoffs: {
-      constraints: ['The preview must not change the site-wide theme.'],
-      decisions: ['Read the preview colors from the theme variables before calculating contrast.'],
-      tradeoffs: ['The contrast check covers foreground on background, not every color combination.'],
-    },
-    accessibilityNotes: ['Copy and contrast feedback use live regions; token names can be selected if copying fails.'],
-    componentKey: 'token-inspector',
-  },
-  {
-    slug: 'density-switcher',
-    category: 'interaction',
-    order: 5,
-    title: 'Record density',
-    eyebrow: '',
-    shortSummary: 'Compare compact, default, and comfortable layouts for a sample candidate.',
-    interactionPrompt: 'Switch between compact, default, and comfortable.',
-    tags: ['Layout', 'Density'],
-    provenance: 'original',
-    specAndTradeoffs: {
-      constraints: ['Changing density should not move the surrounding card.'],
-      decisions: ['Reserve space for all three versions of the record.'],
-      tradeoffs: ['The reserved space stays in place even when the compact record needs less room.'],
-    },
-    accessibilityNotes: ['Native radio controls support keyboard selection; only the chosen record is exposed.'],
-    componentKey: 'density-switcher',
   },
   {
     slug: 'scroll-data-overlay',
     category: 'interaction',
-    order: 6,
+    order: 4,
     title: 'Sticky campaign card',
     eyebrow: '',
     shortSummary: 'A sample campaign card collapses as you scroll through a feed.',
-    interactionPrompt: 'Scroll the feed or use the campaign control to collapse the card.',
+    interactionPrompt: 'Scroll the feed or select the card to collapse it. The X dismisses it.',
     tags: ['Scrolling', 'Interaction'],
     provenance: 'original',
     specAndTradeoffs: {
-      constraints: ['The overlay must not move the feed or hide a focused link when it changes.'],
-      decisions: ['Watch a sentinel at the top of the feed and keep a manual toggle available.'],
-      tradeoffs: ['Without IntersectionObserver, the card only changes through the manual control.'],
+      constraints: ['The card must not move the feed rows or hide a focused control when it changes.'],
+      decisions: [
+        'Watch a marker at the top of the feed to collapse and expand the card.',
+        'Make the whole card the toggle and drop the separate collapse button.',
+        'Shrink the card into a + circle over 250ms.',
+        'Keep the card inside the feed as a sticky element, so scrolling works over it.',
+        'Add an X that fades the card out.',
+        'Press the card in while it’s held and spin the X on dismissal.',
+      ],
+      tradeoffs: [
+        'A dismissed card only returns after Reset demo or a reload. The home page preview has no reset button.',
+        'The card text can’t be selected with a pointer because clicks go to the toggle.',
+        'Without IntersectionObserver, the card only changes when you select it.',
+      ],
     },
-    accessibilityNotes: ['The feed can be scrolled with a keyboard; automatic collapse waits while its link has focus.'],
+    accessibilityNotes: [
+      'The feed, card, link, and X all work from a keyboard.',
+      'Automatic collapse waits while focus is on the link or the X.',
+      'Dismissing the card moves focus to the feed and announces that it’s gone.',
+      'With reduced motion on, the card changes without shrinking, pressing, or spinning.',
+    ],
     componentKey: 'scroll-data-overlay',
   },
 ] satisfies readonly PatternMetadata[];
@@ -341,26 +373,21 @@ export const patternKeyboardShortcuts = {
     { keys: 'Up / Down', action: 'Move through the filter options.' },
     { keys: 'Enter', action: 'Select or remove the highlighted filter.' },
     { keys: 'Escape', action: 'Close the filter list without clearing the search.' },
+    { keys: 'Enter / Space', action: 'Change the sort when a column header has focus.' },
   ],
-  'state-machine': [
-    { keys: 'Arrow keys', action: 'Choose a simulated response in the radio group.' },
-    { keys: 'Enter / Space', action: 'Run or retry the simulation.' },
+  'select-cards': [
+    { keys: 'Tab / Shift + Tab', action: 'Move between the toggle groups and from card to card.' },
+    { keys: 'Enter / Space', action: 'Pick the focused card. In multiple mode, press again to remove it.' },
+    { keys: 'Arrow keys', action: 'Change the selection mode or card size when a toggle has focus.' },
   ],
   stepper: [
     { keys: 'Left / Right', action: 'Move between steps from the step navigation; forward movement requires valid fields.' },
     { keys: 'Enter / Space', action: 'Activate a step or form action.' },
   ],
-  'token-inspector': [
-    { keys: 'Arrow keys', action: 'Choose a preview theme in the radio group.' },
-    { keys: 'Enter / Space', action: 'Copy the selected token name.' },
-  ],
-  'density-switcher': [
-    { keys: 'Arrow keys', action: 'Choose a density in the radio group.' },
-    { keys: 'Tab', action: 'Enter or leave the density control.' },
-  ],
   'scroll-data-overlay': [
     { keys: 'Arrow keys / Page Up / Page Down', action: 'Scroll when the sample feed has focus.' },
-    { keys: 'Enter / Space', action: 'Expand or collapse the campaign with its control.' },
+    { keys: 'Tab / Shift + Tab', action: 'Move between the card, its link, and the dismiss button.' },
+    { keys: 'Enter / Space', action: 'Collapse or expand the card, or dismiss it with the X.' },
     { keys: 'Enter', action: 'Open the campaign details link.' },
   ],
 } satisfies Record<PatternComponentKey, readonly { keys: string; action: string }[]>;

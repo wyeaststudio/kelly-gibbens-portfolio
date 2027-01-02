@@ -35,6 +35,12 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 
 ## Bento sandboxes
 
+### `ShowcaseCard`
+
+- **CARD-01 — WHEN** the home page loads, **THE SYSTEM SHALL** show every card collapsed, with its title, summary, disclosure, and a labeled icon link to its teardown.
+- **CARD-02 — WHEN** a closed card or its disclosure is activated, **THE SYSTEM SHALL** show that card’s instructions and demo; **WHEN** the disclosure of an open card is activated, **THE SYSTEM SHALL** hide them.
+- **CARD-03 — IF** reduced motion is requested or the animation is unsupported, **THEN THE SYSTEM SHALL** open and close the card immediately.
+
 ### `MultiFilterCombobox`
 
 - **FILTER-01 — WHEN** text is entered, **THE SYSTEM SHALL** filter the local mock rows/options and expose the current result count in a concise polite announcement.
@@ -44,13 +50,15 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 - **FILTER-05 — WHEN** Comfortable or Compact density is selected, **THE SYSTEM SHALL** update row spacing while preserving the same semantic table content and keyboard access.
 - **FILTER-06 — IF** no rows match, **THEN THE SYSTEM SHALL** show a clear empty result state and retain access to clear or revise filters.
 
-### `TactileStateMachine`
+### `SelectCards`
 
-- **TACTILE-01 — WHEN** the action is activated in Instant mode, **THE SYSTEM SHALL** transition to a visible success state without artificial delay.
-- **TACTILE-02 — WHEN** the action is activated in 800ms mode, **THE SYSTEM SHALL** expose pending state immediately, set `aria-busy="true"` on the affected region, and expose a concise polite status.
-- **TACTILE-03 — WHILE** an action is pending, **THE SYSTEM SHALL** prevent duplicate activation.
-- **TACTILE-04 — WHEN** the action is activated in Error mode, **THE SYSTEM SHALL** expose a recoverable error and a clearly labeled retry/reset path.
-- **TACTILE-05 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** apply press/release and state changes immediately while retaining all pending, success, error, and ARIA behavior.
+- **SELECT-01 — WHEN** single mode is active and a card is picked, **THE SYSTEM SHALL** replace any earlier pick.
+- **SELECT-02 — WHEN** multiple mode is active and a card is activated, **THE SYSTEM SHALL** add or remove that card from the selection.
+- **SELECT-03 — WHEN** the mode changes from multiple to single, **THE SYSTEM SHALL** keep only the most recent pick.
+- **SELECT-04 — WHEN** the card size changes, **THE SYSTEM SHALL** preserve the selection.
+- **SELECT-05 — WHEN** the selection changes, **THE SYSTEM SHALL** report it in a polite status.
+- **SELECT-06 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** apply selection and size changes immediately.
+- **SELECT-07 — WHEN** `Tab` or `Shift+Tab` is pressed, **THE SYSTEM SHALL** move focus one card at a time; **WHEN** `Enter` or `Space` is pressed on a card, **THE SYSTEM SHALL** pick it.
 
 ### `DirectionalStepper`
 
@@ -64,28 +72,15 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 - **STEP-08 — WHEN** mock Submit is activated on Review, **THE SYSTEM SHALL** show pending status, prevent duplicate submissions, and show the selected simulated success or recoverable error result without sending or storing account data.
 - **STEP-09 — WHEN** the simulated submission fails, **THE SYSTEM SHALL** preserve entered answers and offer a retry; submission status and errors SHALL be announced politely.
 
-### `TokenInspector`
-
-- **TOKEN-01 — WHEN** Light or Dark preview is selected, **THE SYSTEM SHALL** show the five live semantic token swatches for that theme without changing the global theme.
-- **TOKEN-02 — WHEN** the preview theme changes, **THE SYSTEM SHALL** report the computed `--foreground` on `--background` WCAG contrast ratio and normal-text AAA, AA, or Fail classification using unrounded thresholds.
-- **TOKEN-03 — WHEN** a token's copy control is activated by pointer or keyboard and copying succeeds, **THE SYSTEM SHALL** copy its CSS variable name, show `Copied`, and announce the name in an `aria-live="polite"` region.
-- **TOKEN-04 — IF** copying is unavailable or fails, **THEN THE SYSTEM SHALL** show and politely announce an actionable error and leave the variable name selectable.
-
-### `DensitySwitcher`
-
-- **DENSITY-01 — WHEN** Compact, Default, or Comfortable is selected by pointer or keyboard, **THE SYSTEM SHALL** update the record's spacing, typography, and secondary metadata visibility and expose the selected state.
-- **DENSITY-02 — WHEN** focus is in the segmented control, **THE SYSTEM SHALL** support arrow-key selection and normal Tab entry and exit.
-- **DENSITY-03 — WHEN** density changes at a fixed viewport, **THE SYSTEM SHALL** leave the card boundary and surrounding content at the same positions, including at narrow widths and 200%/400% zoom, without clipping record content.
-- **DENSITY-04 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** apply density and selected-state changes immediately.
-
 ### `ScrollDataOverlay`
 
 - **OVERLAY-01 — WHEN** the viewport's top sentinel leaves view on downward scroll, **THE SYSTEM SHALL** collapse the expanded campaign card using an `IntersectionObserver` rooted in that viewport, without a scroll listener.
-- **OVERLAY-02 — WHEN** the top sentinel returns into view, **THE SYSTEM SHALL** expand the campaign card; activating the card's collapse control or the collapsed pill SHALL also change its state.
+- **OVERLAY-02 — WHEN** the top sentinel returns into view, **THE SYSTEM SHALL** expand the campaign card; selecting the expanded card or the collapsed `+` circle SHALL also change its state.
 - **OVERLAY-03 — WHEN** the overlay changes state at a fixed viewport and scroll position, **THE SYSTEM SHALL** leave mock-row positions, card bounds, and surrounding content unchanged.
 - **OVERLAY-04 — WHEN** a keyboard user enters the labeled scroll region or operates either overlay state, **THE SYSTEM SHALL** allow keyboard scrolling and activation, show visible focus, and avoid hiding or stranding the focused control.
-- **OVERLAY-05 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** swap overlay states immediately without slide or morph; otherwise, transition only `transform` and `opacity`.
+- **OVERLAY-05 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** swap overlay states and dismiss immediately; otherwise, transition only `clip-path`, `transform`, and `opacity` over 250ms.
 - **OVERLAY-06 — IF** `IntersectionObserver` is unavailable, **THEN THE SYSTEM SHALL** start expanded, explain that automatic collapse is unavailable, and retain manual controls.
+- **OVERLAY-07 — WHEN** the user activates the dismiss (X) button, **THE SYSTEM SHALL** fade the card out, move focus to the feed, announce the dismissal, and keep the card dismissed until the demo is reset or the page reloads.
 
 ## Routes and View Transitions
 
@@ -105,8 +100,7 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 
 - **CONTENT-01 — WHEN** TypeScript checks the content modules, **THE SYSTEM
   SHALL** reject pattern metadata whose `componentKey` is not one of
-  `combobox`, `state-machine`, `stepper`, `token-inspector`,
-  `density-switcher`, or `scroll-data-overlay`.
+  `combobox`, `select-cards`, `stepper`, or `scroll-data-overlay`.
 - **CONTENT-02 — WHEN** the production build validates pattern records, **THE
   SYSTEM SHALL** fail with an actionable error if a required slug or teardown
   copy is missing or a slug/component key differs. The launch-readiness build

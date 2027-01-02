@@ -21,10 +21,8 @@ content/
   data/portfolio.ts
   patterns/
     combobox.md
-    state-machine.md
+    select-cards.md
     stepper.md
-    token-inspector.md
-    density-switcher.md
     scroll-data-overlay.md
 lib/
   validatePortfolio.ts
@@ -84,8 +82,8 @@ component key. Each record conforms to the typed contract:
 
 ```ts
 interface PatternMetadata {
-  slug: 'combobox' | 'state-machine' | 'stepper'
-    | 'token-inspector' | 'density-switcher' | 'scroll-data-overlay'
+  slug: 'combobox' | 'select-cards' | 'stepper'
+    | 'scroll-data-overlay'
   category: 'interaction' | 'systems' | 'architecture'
   order: number
   title: string
@@ -113,7 +111,7 @@ In addition, each record contains:
   context.
 - `shortSummary` is verified and concise; `interactionPrompt` is a specific
   instruction for the Bento interaction.
-- `tags` are approved strings. All six demos are original implementations.
+- `tags` are approved strings. All four demos are original implementations.
 - `specAndTradeoffs` contains documented constraints, decisions, and
   trade-offs; `accessibilityNotes` describe verified behavior.
 - `componentKey` is a code-owned registry key, never a path or imported module
@@ -124,10 +122,8 @@ The component registry key union is exactly:
 ```ts
 type PatternComponentKey =
   | 'combobox'
-  | 'state-machine'
+  | 'select-cards'
   | 'stepper'
-  | 'token-inspector'
-  | 'density-switcher'
   | 'scroll-data-overlay'
 ```
 
@@ -136,10 +132,8 @@ Require the metadata slug and component key to correspond:
 | `slug` | `componentKey` | Local content record |
 | --- | --- | --- |
 | `combobox` | `combobox` | `content/data/portfolio.ts` |
-| `state-machine` | `state-machine` | `content/data/portfolio.ts` |
+| `select-cards` | `select-cards` | `content/data/portfolio.ts` |
 | `stepper` | `stepper` | `content/data/portfolio.ts` |
-| `token-inspector` | `token-inspector` | `content/data/portfolio.ts` |
-| `density-switcher` | `density-switcher` | `content/data/portfolio.ts` |
 | `scroll-data-overlay` | `scroll-data-overlay` | `content/data/portfolio.ts` |
 
 Use `[TODO: ...]` for unverified metadata. Do not invent specifications,
@@ -183,7 +177,7 @@ outcomes, or accessibility behavior.
 - [ ] The experience set includes Wy'east, Nike, Lithia/Driveway, CloudBolt,
       and the compact Earlier Experience 2015–2019 group; KDG Online is absent.
 - [ ] Pattern metadata has all required fields and a type-checked
-      `componentKey` from the exact six-key registry and original provenance.
+      `componentKey` from the exact four-key registry and original provenance.
 - [ ] Each pattern has one paired teardown in `content/patterns/*.md`.
 - [ ] Missing/duplicate slugs, mismatched component keys, invalid provenance,
       and missing/orphaned Markdown bodies fail the production build.

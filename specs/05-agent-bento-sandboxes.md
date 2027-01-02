@@ -4,7 +4,7 @@
 
 ## Mission and hard scope
 
-Build `BentoCard.tsx` and six self-contained, inspectable sandboxes under
+Build `ShowcaseCard.tsx` and four self-contained, inspectable sandboxes under
 `components/patterns/` and `components/bento/`. Deliver realistic interactions
 that remain usable with keyboard, screen reader, touch, reduced motion, and no
 animation support.
@@ -19,12 +19,11 @@ animation support.
 
 ## Files in scope
 
-- `components/patterns/BentoCard.tsx`
+- `components/patterns/ShowcaseCard.tsx`
+- `components/patterns/MasonryGrid.tsx`
 - `components/patterns/MultiFilterCombobox.tsx`
-- `components/patterns/TactileStateMachine.tsx`
+- `components/patterns/SelectCards.tsx`
 - `components/patterns/DirectionalStepper.tsx`
-- `components/bento/TokenInspector.tsx`
-- `components/bento/DensitySwitcher.tsx`
 - `components/bento/ScrollDataOverlay.tsx`
 - Local CSS module(s) only when component-local styling is needed.
 
@@ -36,11 +35,15 @@ animation support.
 - No React state updates from pointer/scroll/RAF loops.
 - Use CSS-only `transform`/`opacity` motion; honor `prefers-reduced-motion`. Motion is never required for state comprehension or task completion.
 
-## Bento cards and route transition contract
+## Showcase cards and route transition contract
 
-- Arrange six cells in one column on mobile and two columns on tablet and
-  desktop.
-- Each card has a concise title, problem statement, demo, and real link to its canonical `/patterns/[slug]` route.
+- Arrange four cards in one column on mobile and two independent columns on
+  tablet and desktop, filled in order so focus order matches the layout.
+  Opening a card moves only the cards below it in the same column.
+- Each card starts collapsed, showing its title, problem statement, a
+  disclosure for the demo, and an icon link in the top corner to its canonical
+  `/patterns/[slug]` route. The disclosure is a native `<details>`; any number
+  can be open. While a card is closed, clicking anywhere on it opens it.
 - Nested controls inside a card must have independent, usable hit targets.
   Activating a child control must not unexpectedly activate the surrounding
   route link. Check pointer, touch, and keyboard behavior, and ensure the card
@@ -52,8 +55,7 @@ animation support.
   teardown stage. Add `app/template.tsx` wrapping route transitions with
   `<ViewTransition default="none">`, keyed by pathname.
 - Coordinate the exact slug/name mapping with the route integration owner. Do not add `view-transition-name` broadly to every card, causing duplicate names.
-- Coordinate the `token-inspector`, `density-switcher`, and
-  `scroll-data-overlay` slugs with the route owner.
+- Coordinate the `scroll-data-overlay` slug with the route owner.
 
 ## Sandbox behavior
 
@@ -67,11 +69,19 @@ animation support.
 - `ArrowUp`/`ArrowDown` navigate options; `Enter` selects; `Escape` closes without clearing the query unless explicitly requested; `Tab` follows normal document order. Space remains available for text entry. Do not trap focus or steal browser shortcuts.
 - Announce only meaningful result updates. Ensure no-results, selected, and clear-filter states are understandable without color.
 
-### 2. `TactileStateMachine`
+### 2. `SelectCards`
 
-- Demonstrate idle, pending, success, and recoverable error for an action. A labeled latency selector provides **Instant**, **800ms**, and **Error** modes.
-- Set `aria-busy="true"` on the affected region only while pending; provide a concise `aria-live="polite"` status. Disable duplicate requests while pending and provide an explicit retry/reset path.
-- Use a CSS spring-press effect on the button/card via transform, with reduced-motion behavior and no dependency.
+- Offer four fictional workspace add-ons as selectable cards, with a **Single /
+  Multiple** selection toggle and a **Full / Condensed** card size toggle.
+- Use native radio inputs in single mode and checkboxes in multiple mode, with
+  the whole card as the label. Switching to single keeps the most recent pick.
+- Every card is its own `Tab` stop, and `Enter` or `Space` picks it. Card radios
+  share no `name`, so they expose their position with `aria-posinset` and
+  `aria-setsize`.
+- Full cards show an icon, title, and description. Condensed cards stack and
+  show only the control and title.
+- Announce the current selection politely. Selected state must not depend on
+  color alone.
 
 ### 3. `DirectionalStepper`
 
@@ -87,53 +97,25 @@ animation support.
   duplicate submissions while pending and preserve answers for retry. The demo
   must not send, store, or require real account data.
 - Implement **Back**/**Next**, clickable completed nodes, current/completed/upcoming semantics, a `scaleX` rail, and SVG checkmark state.
+- Center each step's number and label. Upcoming steps are faded to 50% until
+  they become active; do not print "Current" or "Upcoming" labels.
 - Support `ArrowLeft`/`ArrowRight` on step navigation controls without
   overriding arrow keys in form fields or segmented controls. Forward keyboard
   navigation must pass the same validation as Next. Preserve normal `Tab`
   sequence.
 - Focus the new step heading on step changes; focus the invalid field when validation blocks progress. Keep focus on Submit during submission status changes.
+- An invalid required field gets a `--destructive` border, error copy in
+  `--destructive-text`, and a short horizontal shake (300ms) on each failed
+  attempt. With reduced motion, there is no shake.
+- Back, Next, and Submit lift on hover and press in on click. While submitting,
+  a spinner replaces the Submit label. Success and failure each show a toast
+  that clears after 5 seconds; the failure toast uses `--destructive` for its
+  border and `--destructive-text` for its text. The retry label stays.
 - Announce submission status and errors politely; retain focus or move it to
   the status in a documented, predictable way.
 - Motion may animate the rail/check, but the state must be visible and correct with reduced motion.
 
-### 4. `TokenInspector`
-
-- Show swatches for the live `--background`, `--foreground`, `--border`,
-  `--muted`, and `--ring` tokens in a card-scoped Light/Dark preview. Read the
-  actual Gibbens theme values; do not duplicate or invent palette values.
-  Switching the preview must not change the site's global theme.
-- Accept an initial preview theme as a prop; keep subsequent preview and copy
-  feedback state local to the card. Coordinate with the token owner if scoped
-  access to both themes requires changes outside this spec's file ownership.
-- Display the computed WCAG contrast ratio for `--foreground` against
-  `--background` and label normal-text results AAA (at least 7:1), AA (at
-  least 4.5:1), or Fail. Apply thresholds before rounding the displayed ratio.
-  Account for the source tokens' `oklch()` colors when computing relative
-  luminance; if a value cannot be resolved, report that rather than a guessed
-  ratio or conformance label.
-- Make each variable name a keyboard-operable copy button. On success, show
-  `Copied` and announce the copied name via `aria-live="polite"`. If clipboard
-  access is unavailable or fails, show and announce an actionable error; keep
-  the variable name selectable.
-- Label the preview control and expose its selected state; preserve visible focus
-  and normal Tab navigation.
-
-### 5. `DensitySwitcher`
-
-- Render one fictional candidate record with a labeled Compact / Default /
-  Comfortable segmented control. Accept an initial density as a prop; keep
-  subsequent selection state local to the card.
-- Use `--row-py` and `--text-scale` to control spacing and typography, including
-  line-height and secondary metadata visibility. Keep essential record content
-  available in every mode.
-- Use native radio-group keyboard behavior: Tab enters or leaves the group;
-  arrow keys change the selected mode. Expose the selected state, visible focus,
-  and accessible labels.
-- Reserve space for all density states so changing modes does not move the card
-  boundary or surrounding content at a fixed viewport. Do not clip content at
-  narrow widths or 200%/400% zoom.
-
-### 6. `ScrollDataOverlay`
+### 4. `ScrollDataOverlay`
 
 - Show deterministic mock rows in a keyboard-scrollable viewport labeled with
   `role="region"` and `aria-label`. Overlay a fictional campaign card with an
@@ -144,29 +126,31 @@ animation support.
   the viewport as its root. Collapse the expanded card when the sentinel leaves
   view as the user scrolls down; expand it when the sentinel returns at the top.
   Do not use a `scroll` listener to drive the effect.
-- Allow the user to collapse the expanded card and expand the collapsed pill by
-  pointer or keyboard. Keep manual state until the sentinel next crosses the
-  viewport boundary. Use labeled controls with visible focus; defer an automatic
-  collapse while focus remains inside the card content, and apply it when focus
-  leaves the overlay unless a later crossing or manual action supersedes it.
+- Allow the user to collapse the card by selecting anywhere on it and expand the
+  collapsed circle (a `+` only) by pointer or keyboard. The campaign link and a
+  labeled dismiss (X) button sit above that target. Keep manual state until the
+  sentinel next crosses the viewport boundary. Use visible focus; defer an
+  automatic collapse while focus remains inside the card content, and apply it
+  when focus leaves the overlay unless a later crossing or manual action
+  supersedes it.
+- Dismissing fades the card out and moves focus to the feed. It stays dismissed
+  until the demo is reset or the page reloads.
 - Keep mock rows and overlay actions usable without motion. Animate only
-  `transform` and `opacity`; switch immediately under reduced motion. If
-  `IntersectionObserver` is unavailable, keep the card expanded initially,
-  explain that automatic collapse is unavailable, and retain manual controls.
+  `clip-path`, `transform`, and `opacity`; switch immediately under reduced
+  motion. If `IntersectionObserver` is unavailable, keep the card expanded
+  initially, explain that automatic collapse is unavailable, and retain manual
+  controls.
 
 ## Acceptance criteria
 
-- [ ] Six cards are individually labeled and link to their approved route slugs.
+- [ ] Four cards are individually labeled and link to their approved route slugs.
 - [ ] Nested interactive controls have independent hit targets and do not
       trigger the card link; focus can enter and leave each card without a trap.
 - [ ] Combobox keyboard flows, pills, density mode, empty results, and announcement behavior pass manual keyboard/screen-reader checks.
-- [ ] Tactile state covers instant/pending/delayed/error/retry, prevents duplicate activation, and reports busy status.
+- [ ] Select cards cover single and multiple selection, the most-recent-pick
+      rule, both card sizes, keyboard use, and reduced motion.
 - [ ] Stepper validation, review/edit, mock success/error/retry, keyboard
       navigation, focus outcome, accessible state, and reduced motion are verified.
-- [ ] Token preview uses live theme values, reports the correct normal-text
-      contrast result, and supports copy success and failure with announcements.
-- [ ] Density selection works by keyboard and pointer; all modes preserve
-      content and leave the card boundary and surrounding content stationary.
 - [ ] Overlay sentinel, manual controls, keyboard access, stable layout, and
       reduced-motion behavior are verified.
 - [ ] Matching view-transition names are coordinated with the teardown stage; standard links work with motion disabled/unsupported.

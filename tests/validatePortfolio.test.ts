@@ -63,11 +63,11 @@ test('launch validation accepts completed metadata without AI replay fixtures', 
   assert.doesNotThrow(() => validatePortfolio(completedPortfolio, true));
 });
 
-test('structural checks require each new pattern', () => {
-  for (const slug of ['token-inspector', 'density-switcher', 'scroll-data-overlay']) {
+test('structural checks require each remaining pattern', () => {
+  for (const { slug } of patterns) {
     assert.throws(
       () => validatePortfolio({ ...portfolio, patterns: patterns.filter((pattern) => pattern.slug !== slug) }),
-      /exactly 6 records/,
+      /exactly 4 records/,
     );
   }
 });

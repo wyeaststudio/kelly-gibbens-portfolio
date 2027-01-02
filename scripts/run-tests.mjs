@@ -33,12 +33,10 @@ try {
   const compiled = run([
     require.resolve('typescript/bin/tsc'),
     'tests/validatePortfolio.test.ts',
-    'tests/bentoShell.test.tsx',
+    'tests/showcaseShell.test.tsx',
     'tests/multiFilterCombobox.test.tsx',
-    'tests/tactileState.test.ts',
+    'tests/selectCards.test.tsx',
     'tests/stepperData.test.ts',
-    'tests/tokenContrast.test.ts',
-    'tests/densitySwitcher.test.tsx',
     'tests/scrollDataOverlay.test.tsx',
     'tests/patternContent.test.ts',
     'tests/experienceIntegration.test.tsx',
@@ -53,8 +51,16 @@ try {
   ]);
   if (compiled) {
     copyFileSync(
-      path.join(root, 'components', 'bento', 'DensitySwitcher.module.css'),
-      path.join(output, 'components', 'bento', 'DensitySwitcher.module.css'),
+      path.join(root, 'components', 'patterns', 'MultiFilterCombobox.module.css'),
+      path.join(output, 'components', 'patterns', 'MultiFilterCombobox.module.css'),
+    );
+    copyFileSync(
+      path.join(root, 'components', 'patterns', 'SelectCards.module.css'),
+      path.join(output, 'components', 'patterns', 'SelectCards.module.css'),
+    );
+    copyFileSync(
+      path.join(root, 'components', 'patterns', 'ShowcaseCard.module.css'),
+      path.join(output, 'components', 'patterns', 'ShowcaseCard.module.css'),
     );
     copyFileSync(
       path.join(root, 'components', 'bento', 'ScrollDataOverlay.module.css'),
@@ -63,12 +69,10 @@ try {
     run([
       '--test',
       path.join(output, 'tests', 'validatePortfolio.test.js'),
-      path.join(output, 'tests', 'bentoShell.test.js'),
+      path.join(output, 'tests', 'showcaseShell.test.js'),
       path.join(output, 'tests', 'multiFilterCombobox.test.js'),
-      path.join(output, 'tests', 'tactileState.test.js'),
+      path.join(output, 'tests', 'selectCards.test.js'),
       path.join(output, 'tests', 'stepperData.test.js'),
-      path.join(output, 'tests', 'tokenContrast.test.js'),
-      path.join(output, 'tests', 'densitySwitcher.test.js'),
       path.join(output, 'tests', 'scrollDataOverlay.test.js'),
       path.join(output, 'tests', 'patternContent.test.js'),
       path.join(output, 'tests', 'experienceIntegration.test.js'),

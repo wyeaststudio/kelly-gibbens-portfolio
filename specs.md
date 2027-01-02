@@ -45,7 +45,7 @@ restrained visual emphasis.
 
 | Route              | Purpose                                                                                                                                               |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | Single-page portfolio: telemetry HUD and CMYK hero, six playable B2B Bento cells, filterable career timeline, competencies matrix, and minimal footer. |
+| `/`                | Single-page portfolio: telemetry HUD and CMYK hero, four playable B2B Bento cells, filterable career timeline, competencies matrix, and minimal footer. |
 | `/patterns/[slug]` | Full-screen teardown of one pattern, including a live interactive stage and implementation/design rationale.                                          |
 
 Use the App Router. Prefer React Server Components for page shells, typed
@@ -60,7 +60,7 @@ a remote service or CMS at runtime.
 
 1. Skip-to-content link and site header/identity.
 2. Telemetry HUD and CMYK Hero.
-3. Six-cell Playable B2B Bento Grid.
+3. Four-cell Playable B2B Bento Grid.
 4. Filterable Career Pedigree Timeline.
 5. Two-group Core Competencies Matrix.
 6. Minimal footer with quiet secondary links.
@@ -144,7 +144,7 @@ move to the destination immediately.
 
 ### Playable B2B Bento Grid
 
-Use six clearly labeled, independently operable examples. Arrange them in one
+Use four clearly labeled, independently operable examples. Arrange them in one
 column on mobile and two on tablet and desktop. Each cell should
 include a short statement of the problem it demonstrates and a link to its full
 teardown. Controls must have visible focus, accessible names, and usable touch
@@ -166,19 +166,12 @@ targets.
 - Keep filtering local and deterministic. The example must still communicate its
   table data and current filters to screen readers.
 
-#### Cell 2 — `TactileStateMachine`
+#### Cell 2 — `SelectCards`
 
-- Provide an interactive button/card that demonstrates pending, success, and
-  failure states with a subtle spring-press response.
-- Latency selector: **Instant**, **800ms**, **Error**. Make the selected mode
-  available as a labeled control.
-- Expose the pending state with `aria-busy="true"` on the affected region and a
-  concise status message through `aria-live="polite"`. Do not announce every
-  visual animation frame.
-- Prevent duplicate activation while an operation is pending. Provide a clear
-  recovery/retry path for the error state.
-- Motion is CSS-only, transform/opacity-based, and disabled or reduced under
-  `prefers-reduced-motion`.
+- Present selectable cards with a toggle between single and multiple selection,
+  and another between full and condensed cards.
+- Follow the interaction and accessibility contracts in
+  [`specs/05-agent-bento-sandboxes.md`](./specs/05-agent-bento-sandboxes.md).
 
 #### Cell 3 — `DirectionalStepper`
 
@@ -203,12 +196,8 @@ targets.
 - Honor reduced motion; the progress state must be correct even when animation
   is removed.
 
-#### Cells 4–6 — Design system and scroll demos
+#### Cell 4 — Scroll demo
 
-- `TokenInspector` previews live Light/Dark tokens and contrast, with accessible
-  copy feedback.
-- `DensitySwitcher` changes a mock record's density without shifting content
-  outside the card.
 - `ScrollDataOverlay` collapses a fictional campaign card when its scroll
   viewport's top sentinel leaves view and expands it on return or manual activation.
 - Follow the interaction and accessibility contracts in
@@ -325,8 +314,7 @@ Experience records are Wy'east Digital Studio, Nike, Lithia Motors
 Communications. Omit KDG Online.
 
 The pattern component-key registry is restricted to `combobox`,
-`state-machine`, `stepper`, `token-inspector`, `density-switcher`, or
-`scroll-data-overlay`; each slug must match its component key. All six
+`select-cards`, `stepper`, or `scroll-data-overlay`; each slug must match its component key. All four
 implementations are original. Keep unverified copy marked `[TODO]`; do not publish unresolved
 required placeholders.
 
@@ -350,10 +338,10 @@ Prompt 1 additional requirement: show the shared, labeled **System / Light /
 Dark** theme selector in the site header. The default System state follows the
 operating-system preference.
 
-### Prompt 2 — Six-cell B2B Bento Grid
+### Prompt 2 — Four-cell B2B Bento Grid
 
 ```text
-Design a responsive six-cell “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio using the attached Figma Design System. Include a multi-filter combobox, tactile state machine, account setup stepper with review, token and contrast inspector, density switcher, and scroll data overlay. Each card links to its full pattern teardown. Show one column on mobile and two on tablet and desktop; annotate keyboard behavior, contrast, and reduced-motion alternatives.
+Design a responsive four-cell “Playable B2B Patterns” grid for Kelly Gibbens’s portfolio using the attached Figma Design System. Include a multi-filter combobox, select cards, account setup stepper with review, and scroll data overlay. Each card links to its full pattern teardown. Show one column on mobile and two on tablet and desktop; annotate keyboard behavior, contrast, and reduced-motion alternatives.
 ```
 
 ### Prompt 3 — Full-Screen `/patterns/[slug]` Teardown Route
@@ -384,8 +372,6 @@ Design the career timeline, two-group skills matrix, and minimal footer for Kell
 │   └── globals.css
 ├── components/
 │   ├── bento/
-│   │   ├── TokenInspector.tsx
-│   │   ├── DensitySwitcher.tsx
 │   │   └── ScrollDataOverlay.tsx
 │   ├── experience/
 │   │   ├── CareerTimeline.tsx
@@ -396,7 +382,7 @@ Design the career timeline, two-group skills matrix, and minimal footer for Kell
 │   ├── patterns/
 │   │   ├── DirectionalStepper.tsx
 │   │   ├── MultiFilterCombobox.tsx
-│   │   └── TactileStateMachine.tsx
+│   │   └── SelectCards.tsx
 │   ├── site/
 │   │   ├── Footer.tsx
 │   │   └── SkipLink.tsx
@@ -406,10 +392,8 @@ Design the career timeline, two-group skills matrix, and minimal footer for Kell
 │   │   └── portfolio.ts
 │   └── patterns/
 │       ├── combobox.md
-│       ├── state-machine.md
+│       ├── select-cards.md
 │       ├── stepper.md
-│       ├── token-inspector.md
-│       ├── density-switcher.md
 │       └── scroll-data-overlay.md
 ├── lib/
 │   └── validatePortfolio.ts

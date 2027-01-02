@@ -1,7 +1,23 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import { filterUsers, options, users, type Filter, type FilterId } from './multiFilterData';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  filterUsers,
+  options,
+  sortUsers,
+  users,
+  type Filter,
+  type FilterId,
+  type Sort,
+  type SortColumn,
+} from './multiFilterData';
+import styles from './MultiFilterCombobox.module.css';
+
+const columns: readonly { key: SortColumn; label: string; width: string }[] = [
+  { key: 'name', label: 'Name', width: 'w-[38%]' },
+  { key: 'role', label: 'Role', width: 'w-[34%]' },
+  { key: 'status', label: 'Status', width: 'w-[28%]' },
+];
 
 export default function MultiFilterCombobox() {
   const id = useId();
@@ -13,12 +29,16 @@ export default function MultiFilterCombobox() {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [density, setDensity] = useState<'comfortable' | 'compact'>('comfortable');
+  const [sort, setSort] = useState<Sort>(null);
+  const tableBodyRef = useRef<HTMLTableSectionElement>(null);
+  const previousRowTops = useRef(new Map<string, number>());
 
   const listboxId = `${id}-options`;
   const visibleOptions = options.filter((option) =>
     `${option.group} ${option.value}`.toLowerCase().includes(filterQuery.trim().toLowerCase()),
   );
   const visibleUsers = filterUsers(users, nameQuery, selected);
+  const visibleUserIds = new Set(visibleUsers.map((user) => user.id));
   const activeOption = open ? visibleOptions[activeIndex] : undefined;
   const optionId = (option: Filter) => `${id}-${option.id}`;
 
@@ -31,6 +51,40 @@ export default function MultiFilterCombobox() {
       });
     }
   }, [activeOption, id]);
+
+  // Slide rows from where they were before the sort to their new positions.
+  useLayoutEffect(() => {
+    const rows = tableBodyRef.current?.querySelectorAll<HTMLTableRowElement>('tr[data-user-id]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    rows?.forEach((row) => {
+      const previousTop = previousRowTops.current.get(row.dataset.userId ?? '');
+      if (previousTop === undefined || reduceMotion) return;
+
+      // Moving a row in the DOM can restart its fade-in, so settle that first.
+      row.getAnimations().forEach((animation) => animation.finish());
+      const offset = previousTop - row.getBoundingClientRect().top;
+      if (offset !== 0) {
+        row.animate(
+          [{ transform: `translateY(${offset}px)` }, { transform: 'translateY(0)' }],
+          { duration: 250, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
+        );
+      }
+    });
+    previousRowTops.current.clear();
+  }, [sort]);
+
+  function toggleSort(column: SortColumn) {
+    tableBodyRef.current
+      ?.querySelectorAll<HTMLTableRowElement>('tr[data-user-id]:not([hidden])')
+      .forEach((row) => {
+        previousRowTops.current.set(row.dataset.userId ?? '', row.getBoundingClientRect().top);
+      });
+    setSort((current) => {
+      if (current?.column !== column) return { column, direction: 'ascending' };
+      return current.direction === 'ascending' ? { column, direction: 'descending' } : null;
+    });
+  }
 
   function toggleFilter(filterId: FilterId) {
     setSelected((current) =>
@@ -83,15 +137,21 @@ export default function MultiFilterCombobox() {
       <div className="grid gap-3">
         <div className="flex flex-col gap-1">
           <label htmlFor={`${id}-search`} className="font-medium">Search sample users</label>
-          <input
-            ref={searchRef}
-            id={`${id}-search`}
-            type="search"
-            value={nameQuery}
-            onChange={(event) => setNameQuery(event.target.value)}
-            placeholder="Search by name"
-            className="min-h-11 min-w-0 rounded-md border border-foreground bg-background px-3 text-foreground"
-          />
+          <div className={`relative flex ${styles.searchField}`}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className={styles.searchIcon}>
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m15.5 15.5 4 4" strokeLinecap="round" />
+            </svg>
+            <input
+              ref={searchRef}
+              id={`${id}-search`}
+              type="search"
+              value={nameQuery}
+              onChange={(event) => setNameQuery(event.target.value)}
+              placeholder="Search by name"
+              className="min-h-11 min-w-0 w-full rounded-md border border-foreground bg-background py-0 pl-10 pr-3 text-foreground"
+            />
+          </div>
         </div>
         {(selected.length > 0 || nameQuery || filterQuery) && (
           <div className="flex flex-wrap items-center gap-2">
@@ -106,7 +166,7 @@ export default function MultiFilterCombobox() {
                       toggleFilter(option.id);
                       filterRef.current?.focus();
                     }}
-                    className="min-h-11 rounded-full border border-foreground px-3 text-left"
+                    className={`min-h-11 rounded-full border border-foreground px-3 text-left ${styles.filterPill}`}
                   >
                     {option.value} <span aria-hidden="true">×</span>
                   </button>
@@ -120,31 +180,36 @@ export default function MultiFilterCombobox() {
         )}
         <div className="relative flex flex-col gap-1">
           <label htmlFor={`${id}-filter`} className="font-medium">Filter by role or status</label>
-          <input
-            ref={filterRef}
-            id={`${id}-filter`}
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={open}
-            aria-controls={open ? listboxId : undefined}
-            aria-activedescendant={activeOption ? optionId(activeOption) : undefined}
-            aria-describedby={`${id}-instructions`}
-            value={filterQuery}
-            onChange={(event) => {
-              setFilterQuery(event.target.value);
-              setOpen(true);
-              setActiveIndex(-1);
-            }}
-            onFocus={() => setOpen(true)}
-            onClick={() => setOpen(true)}
-            onBlur={() => {
-              setOpen(false);
-              setActiveIndex(-1);
-            }}
-            onKeyDown={handleFilterKeyDown}
-            placeholder="Find filters"
-            className="min-h-11 min-w-0 rounded-md border border-foreground bg-background px-3 text-foreground"
-          />
+          <div className="relative flex">
+            <input
+              ref={filterRef}
+              id={`${id}-filter`}
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={open}
+              aria-controls={open ? listboxId : undefined}
+              aria-activedescendant={activeOption ? optionId(activeOption) : undefined}
+              aria-describedby={`${id}-instructions`}
+              value={filterQuery}
+              onChange={(event) => {
+                setFilterQuery(event.target.value);
+                setOpen(true);
+                setActiveIndex(-1);
+              }}
+              onFocus={() => setOpen(true)}
+              onClick={() => setOpen(true)}
+              onBlur={() => {
+                setOpen(false);
+                setActiveIndex(-1);
+              }}
+              onKeyDown={handleFilterKeyDown}
+              placeholder="Find filters"
+              className="min-h-11 min-w-0 w-full rounded-md border border-foreground bg-background pl-3 pr-10 text-foreground"
+            />
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" data-open={open} className={styles.chevron}>
+              <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
           <p id={`${id}-instructions`} className="text-label text-ink-muted">
             Use arrow keys and Enter to select filters. Space types a space.
           </p>
@@ -153,45 +218,49 @@ export default function MultiFilterCombobox() {
               ? 'No matching filters.'
               : `${visibleOptions.length} filter options available.`)}
           </span>
-          {open && (
-            <div className="absolute inset-x-0 top-full z-10 rounded-md border border-foreground bg-popover p-1 text-popover-foreground shadow-lg">
-              <ul
-                id={listboxId}
-                role="listbox"
-                aria-label="Available role and status filters"
-                aria-multiselectable="true"
-                className="max-h-80 overflow-y-auto"
-              >
-                {visibleOptions.map((option, index) => (
-                  <li
-                    key={option.id}
-                    id={optionId(option)}
-                    role="option"
-                    aria-label={`${option.group}: ${option.value}`}
-                    aria-selected={selected.includes(option.id)}
-                    onPointerDown={(event) => event.preventDefault()}
-                    onClick={() => {
-                      setActiveIndex(index);
-                      toggleFilter(option.id);
-                    }}
-                    className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-sm px-3 ${
-                      index === activeIndex
-                        ? 'bg-accent text-accent-foreground'
-                        : 'hover:bg-muted'
-                    }`}
-                  >
-                    <span>{option.value} <span className="text-label">({option.group})</span></span>
-                    <span aria-hidden="true">{selected.includes(option.id) ? '✓' : ''}</span>
-                  </li>
-                ))}
-                {visibleOptions.length === 0 && (
-                  <li role="option" aria-disabled="true" aria-selected="false" className="px-3 py-2">
-                    No matching filters.
-                  </li>
-                )}
-              </ul>
-            </div>
-          )}
+          <div
+            aria-hidden={!open}
+            inert={!open}
+            data-open={open}
+            className={`absolute inset-x-0 top-full z-10 rounded-md border border-foreground bg-popover p-1 text-popover-foreground shadow-lg ${styles.dropdown}`}
+          >
+            <ul
+              id={listboxId}
+              role="listbox"
+              aria-label="Available role and status filters"
+              aria-multiselectable="true"
+              className="max-h-80 overflow-y-auto"
+            >
+              {visibleOptions.map((option, index) => (
+                <li
+                  key={option.id}
+                  id={optionId(option)}
+                  role="option"
+                  data-active={index === activeIndex}
+                  aria-label={`${option.group}: ${option.value}`}
+                  aria-selected={selected.includes(option.id)}
+                  onPointerDown={(event) => event.preventDefault()}
+                  onClick={() => {
+                    setActiveIndex(index);
+                    toggleFilter(option.id);
+                  }}
+                  className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-sm px-3 ${
+                    index === activeIndex
+                      ? 'bg-accent text-accent-foreground'
+                      : 'hover:bg-muted'
+                  }`}
+                >
+                  <span className={styles.optionText}>{option.value} <span className="text-label">({option.group})</span></span>
+                  <span aria-hidden="true" className={styles.checkmark}>✓</span>
+                </li>
+              ))}
+              {visibleOptions.length === 0 && (
+                <li role="option" aria-disabled="true" aria-selected="false" className="px-3 py-2">
+                  No matching filters.
+                </li>
+              )}
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -218,6 +287,7 @@ export default function MultiFilterCombobox() {
       <p role="status" aria-live="polite">
         {visibleUsers.length} {visibleUsers.length === 1 ? 'user' : 'users'}
         {selected.length > 0 && ` · ${selected.length} ${selected.length === 1 ? 'filter' : 'filters'} selected`}
+        {sort && ` · sorted by ${sort.column}, ${sort.direction}`}
       </p>
       <div
         role="region"
@@ -229,14 +299,33 @@ export default function MultiFilterCombobox() {
           <caption className="pb-2 text-left font-medium">Sample users</caption>
           <thead>
             <tr className="border-b border-foreground">
-              <th scope="col" className="w-[38%] px-1 py-2">Name</th>
-              <th scope="col" className="w-[34%] px-1 py-2">Role</th>
-              <th scope="col" className="w-[28%] px-1 py-2">Status</th>
+              {columns.map(({ key, label, width }) => {
+                const direction = sort?.column === key ? sort.direction : undefined;
+                return (
+                  <th key={key} scope="col" aria-sort={direction} className={`${width} px-1`}>
+                    <button
+                      type="button"
+                      onClick={() => toggleSort(key)}
+                      className={`flex min-h-11 w-full items-center gap-1 text-left ${styles.sortButton}`}
+                    >
+                      {label}
+                      <span aria-hidden="true" data-direction={direction} className={styles.sortArrow}>↑</span>
+                    </button>
+                  </th>
+                );
+              })}
             </tr>
           </thead>
-          <tbody>
-            {visibleUsers.map((user) => (
-              <tr key={user.id} className="border-b border-border">
+          <tbody ref={tableBodyRef}>
+            {sortUsers(users, sort).map((user) => (
+              <tr
+                key={user.id}
+                data-user-id={user.id}
+                hidden={!visibleUserIds.has(user.id)}
+                inert={!visibleUserIds.has(user.id)}
+                aria-hidden={!visibleUserIds.has(user.id)}
+                className={`border-b border-border ${styles.userRow}`}
+              >
                 <th scope="row" className={`px-1 font-medium ${density === 'compact' ? 'py-1' : 'py-3'}`}>
                   {user.name}
                 </th>
