@@ -1,0 +1,88 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.toggle::-webkit-details-marker {
+  display: none;
+}
+
+/* While closed, the summary's hit area stretches over the whole card. */
+.disclosure:not([open]) > .toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Sits above the stretched hit area so it still navigates. */
+.pageLink {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.5rem -0.5rem 0 0;
+  border-radius: 0.5rem;
+}
+
+.chevron {
+  width: 1rem;
+  height: 1rem;
+}
+
+.disclosure[open] .chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chevron {
+    transition: transform 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  }
+
+  .body {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    transition: opacity 250ms linear,
+      transform 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  }
+
+  .disclosure[open] .body {
+    opacity: 1;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-0.75rem);
+    }
+  }
+
+  /* Browsers without ::details-content or interpolate-size open instantly. */
+  .disclosure {
+    interpolate-size: allow-keywords;
+  }
+
+  .disclosure::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+      content-visibility 250ms allow-discrete;
+  }
+
+  /* Clipping lifts once open so dropdowns and focus rings can extend past the card body. */
+  .disclosure[open]::details-content {
+    block-size: auto;
+    overflow: visible;
+    transition: block-size 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+      content-visibility 250ms allow-discrete,
+      overflow 0s 250ms allow-discrete;
+  }
+}

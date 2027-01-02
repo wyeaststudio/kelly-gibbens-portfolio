@@ -57,7 +57,8 @@ export default function ScrollDataOverlay() {
     let previous: boolean | null = null;
     const observer = new IntersectionObserver((changes) => {
       for (const change of changes) {
-        if (change.target !== sentinel) continue;
+        // A closed showcase card hides the feed, which is not the same as scrolling away.
+        if (change.target !== sentinel || viewport.checkVisibility?.() === false) continue;
         const visible = change.isIntersecting;
         if (previous === null) {
           previous = visible;

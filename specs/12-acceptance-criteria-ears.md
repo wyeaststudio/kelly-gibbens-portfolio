@@ -35,6 +35,12 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 
 ## Bento sandboxes
 
+### `ShowcaseCard`
+
+- **CARD-01 — WHEN** the home page loads, **THE SYSTEM SHALL** show every card collapsed, with its title, summary, disclosure, and a labeled icon link to its teardown.
+- **CARD-02 — WHEN** a closed card or its disclosure is activated, **THE SYSTEM SHALL** show that card’s instructions and demo; **WHEN** the disclosure of an open card is activated, **THE SYSTEM SHALL** hide them.
+- **CARD-03 — IF** reduced motion is requested or the animation is unsupported, **THEN THE SYSTEM SHALL** open and close the card immediately.
+
 ### `MultiFilterCombobox`
 
 - **FILTER-01 — WHEN** text is entered, **THE SYSTEM SHALL** filter the local mock rows/options and expose the current result count in a concise polite announcement.

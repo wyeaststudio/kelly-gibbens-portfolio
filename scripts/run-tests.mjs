@@ -33,7 +33,7 @@ try {
   const compiled = run([
     require.resolve('typescript/bin/tsc'),
     'tests/validatePortfolio.test.ts',
-    'tests/bentoShell.test.tsx',
+    'tests/showcaseShell.test.tsx',
     'tests/multiFilterCombobox.test.tsx',
     'tests/selectCards.test.tsx',
     'tests/stepperData.test.ts',
@@ -59,13 +59,17 @@ try {
       path.join(output, 'components', 'patterns', 'SelectCards.module.css'),
     );
     copyFileSync(
+      path.join(root, 'components', 'patterns', 'ShowcaseCard.module.css'),
+      path.join(output, 'components', 'patterns', 'ShowcaseCard.module.css'),
+    );
+    copyFileSync(
       path.join(root, 'components', 'bento', 'ScrollDataOverlay.module.css'),
       path.join(output, 'components', 'bento', 'ScrollDataOverlay.module.css'),
     );
     run([
       '--test',
       path.join(output, 'tests', 'validatePortfolio.test.js'),
-      path.join(output, 'tests', 'bentoShell.test.js'),
+      path.join(output, 'tests', 'showcaseShell.test.js'),
       path.join(output, 'tests', 'multiFilterCombobox.test.js'),
       path.join(output, 'tests', 'selectCards.test.js'),
       path.join(output, 'tests', 'stepperData.test.js'),

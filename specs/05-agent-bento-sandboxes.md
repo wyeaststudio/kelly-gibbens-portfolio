@@ -4,7 +4,7 @@
 
 ## Mission and hard scope
 
-Build `BentoCard.tsx` and four self-contained, inspectable sandboxes under
+Build `ShowcaseCard.tsx` and four self-contained, inspectable sandboxes under
 `components/patterns/` and `components/bento/`. Deliver realistic interactions
 that remain usable with keyboard, screen reader, touch, reduced motion, and no
 animation support.
@@ -19,7 +19,8 @@ animation support.
 
 ## Files in scope
 
-- `components/patterns/BentoCard.tsx`
+- `components/patterns/ShowcaseCard.tsx`
+- `components/patterns/MasonryGrid.tsx`
 - `components/patterns/MultiFilterCombobox.tsx`
 - `components/patterns/SelectCards.tsx`
 - `components/patterns/DirectionalStepper.tsx`
@@ -34,11 +35,15 @@ animation support.
 - No React state updates from pointer/scroll/RAF loops.
 - Use CSS-only `transform`/`opacity` motion; honor `prefers-reduced-motion`. Motion is never required for state comprehension or task completion.
 
-## Bento cards and route transition contract
+## Showcase cards and route transition contract
 
-- Arrange four cells in one column on mobile and two columns on tablet and
-  desktop.
-- Each card has a concise title, problem statement, demo, and real link to its canonical `/patterns/[slug]` route.
+- Arrange four cards in one column on mobile and two independent columns on
+  tablet and desktop, filled in order so focus order matches the layout.
+  Opening a card moves only the cards below it in the same column.
+- Each card starts collapsed, showing its title, problem statement, a
+  disclosure for the demo, and an icon link in the top corner to its canonical
+  `/patterns/[slug]` route. The disclosure is a native `<details>`; any number
+  can be open. While a card is closed, clicking anywhere on it opens it.
 - Nested controls inside a card must have independent, usable hit targets.
   Activating a child control must not unexpectedly activate the surrounding
   route link. Check pointer, touch, and keyboard behavior, and ensure the card

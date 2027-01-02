@@ -50,12 +50,12 @@ dependency exists because a later spec mentions it as an approved candidate.
 
 | Route              | Responsibility                                                                                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | One-page portfolio: telemetry HUD and CMYK hero; four interactive B2B patterns in a responsive Bento grid; filterable career timeline; two-group skills matrix; minimal footer. |
+| `/`                | One-page portfolio: telemetry HUD and CMYK hero; four interactive B2B patterns in collapsible masonry cards; filterable career timeline; two-group skills matrix; minimal footer. |
 | `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, typed pattern metadata and teardown copy, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link.              |
 
 ### Page-level invariants
 
-- The Bento grid contains the multi-filter combobox, select cards,
+- The masonry grid contains the multi-filter combobox, select cards,
   directional stepper, and scroll data overlay. Each card links to its matching `/patterns/[slug]`
   teardown.
 - App Router only; use `app/` routes and Route Handlers. Do not create Pages
@@ -102,7 +102,8 @@ components/
   experience/SkillMatrix.tsx
   hero/TelemetryHud.tsx
   hero/CmykPlates.tsx
-  patterns/BentoCard.tsx
+  patterns/ShowcaseCard.tsx
+  patterns/MasonryGrid.tsx
   patterns/MultiFilterCombobox.tsx
   patterns/SelectCards.tsx
   patterns/DirectionalStepper.tsx

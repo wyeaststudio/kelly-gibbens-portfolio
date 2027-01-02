@@ -122,6 +122,7 @@ When `(prefers-reduced-motion: reduce)` matches, apply the fallback in this tabl
 | `TelemetryHud` | Metrics may update at a low, throttled cadence; no animated digits, ticker, or live-region announcements. |
 | `CmykPlates` | Render the static layered plates at neutral offsets. Disable pointer parallax, elastic settle, and transition interpolation. |
 | `MultiFilterCombobox` | Filtering and selection update immediately. No animated popup, pill travel, row fade, or count tween. |
+| `ShowcaseCard` | Open and close without a height, chevron, or content transition. |
 | `SelectCards` | Apply selection and card size changes immediately with no lift, press, pop, or transition. |
 | `DirectionalStepper` | Swap the step content immediately; update progress/check state without rail/check animation. Keep focus and announcements unchanged. |
 | `ScrollDataOverlay` | Swap expanded and collapsed states immediately; preserve focus and manual controls. |
