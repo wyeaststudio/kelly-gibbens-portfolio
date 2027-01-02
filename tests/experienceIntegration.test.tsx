@@ -7,6 +7,7 @@ import SkillMatrix from '../components/experience/SkillMatrix';
 import {
   experienceFilters,
   formatExperienceDates,
+  formatExperienceStatus,
   getExperienceGroups,
 } from '../components/experience/experienceData';
 import { experience } from '../content/data/portfolio';
@@ -36,10 +37,31 @@ test('experience dates use month precision and label a current role as present',
   assert.equal(formatExperienceDates(experience[0]), 'Jun 2026–Present');
 });
 
+test('filter status distinguishes disciplines with the same result count', () => {
+  const interactionCount = getExperienceGroups('Interaction & Micro-UX')
+    .reduce((count, group) => count + group.entries.length, 0);
+  const architectureCount = getExperienceGroups('Architecture')
+    .reduce((count, group) => count + group.entries.length, 0);
+
+  assert.equal(interactionCount, 4);
+  assert.equal(architectureCount, 4);
+  assert.notEqual(
+    formatExperienceStatus('Interaction & Micro-UX', interactionCount),
+    formatExperienceStatus('Architecture', architectureCount),
+  );
+});
+
 test('timeline exposes discipline filters and links to the supplied PDF', () => {
   const html = renderToStaticMarkup(<ExperienceTimeline />);
 
-  assert.match(html, /aria-pressed="true"[^>]*>All<\/button>/);
+  assert.match(
+    html,
+    /aria-pressed="true"[^>]*>All<span aria-hidden="true">✓<\/span><\/button>/,
+  );
+  assert.match(
+    html,
+    /role="status" aria-live="polite">All disciplines: 7 roles shown\.<\/p>/,
+  );
   assert.match(html, /Interaction &amp; Micro-UX/);
   assert.match(html, /href="\/Kelly_Gibbens_Resume\.pdf" download/);
   assert.match(html, /Wy&#x27;?e?ast|Wy['’]east/);

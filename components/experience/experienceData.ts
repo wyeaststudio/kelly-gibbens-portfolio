@@ -64,3 +64,13 @@ export function formatExperienceDates(entry: ExperienceEntry): string {
 
   return `${start}–${end}`;
 }
+
+export function formatExperienceStatus(
+  filter: ExperienceFilter,
+  count: number,
+): string {
+  const discipline = filter === 'All' ? 'All disciplines' : filter;
+  const roleLabel = count === 1 ? 'role' : 'roles';
+
+  return `${discipline}: ${count} ${roleLabel} shown.`;
+}

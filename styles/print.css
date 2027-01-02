@@ -148,6 +148,7 @@
 
   .resume-print__entry ul,
   .resume-print__skills ul {
+    list-style: disc;
     padding-inline-start: 0.9rem;
   }
 

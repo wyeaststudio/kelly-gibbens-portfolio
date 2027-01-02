@@ -5,6 +5,7 @@ import type { ExperienceEntry } from '../../content/data/portfolio';
 import {
   experienceFilters,
   formatExperienceMonth,
+  formatExperienceStatus,
   getExperienceGroups,
   type ExperienceFilter,
 } from './experienceData';
@@ -94,13 +95,16 @@ export default function ExperienceTimeline() {
               }`}
             >
               {option}
+              {filter === option && (
+                <span aria-hidden="true">✓</span>
+              )}
             </button>
           ))}
         </div>
       </fieldset>
 
       <p className="sr-only" role="status" aria-live="polite">
-        {visibleCount} {visibleCount === 1 ? 'role' : 'roles'} shown.
+        {formatExperienceStatus(filter, visibleCount)}
       </p>
 
       {visibleCount === 0 ? (
