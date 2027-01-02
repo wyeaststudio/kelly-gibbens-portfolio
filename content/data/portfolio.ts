@@ -339,15 +339,15 @@ export const patterns = [
     title: 'Sticky campaign card',
     eyebrow: '',
     shortSummary: 'A sample campaign card collapses as you scroll through a feed.',
-    interactionPrompt: 'Scroll the feed or use the campaign control to collapse the card.',
+    interactionPrompt: 'Scroll the feed or select the card to collapse it. The X dismisses it.',
     tags: ['Scrolling', 'Interaction'],
     provenance: 'original',
     specAndTradeoffs: {
       constraints: ['The overlay must not move the feed or hide a focused link when it changes.'],
-      decisions: ['Watch a sentinel at the top of the feed and keep a manual toggle available.'],
-      tradeoffs: ['Without IntersectionObserver, the card only changes through the manual control.'],
+      decisions: ['Watch a sentinel at the top of the feed and make the whole card the manual toggle.'],
+      tradeoffs: ['Without IntersectionObserver, the card only changes when you select it.'],
     },
-    accessibilityNotes: ['The feed can be scrolled with a keyboard; automatic collapse waits while its link has focus.'],
+    accessibilityNotes: ['The feed can be scrolled with a keyboard; automatic collapse waits while focus is on the link or the dismiss button.'],
     componentKey: 'scroll-data-overlay',
   },
 ] satisfies readonly PatternMetadata[];
@@ -370,7 +370,8 @@ export const patternKeyboardShortcuts = {
   ],
   'scroll-data-overlay': [
     { keys: 'Arrow keys / Page Up / Page Down', action: 'Scroll when the sample feed has focus.' },
-    { keys: 'Enter / Space', action: 'Expand or collapse the campaign with its control.' },
+    { keys: 'Tab / Shift + Tab', action: 'Move between the card, its link, and the dismiss button.' },
+    { keys: 'Enter / Space', action: 'Collapse or expand the card, or dismiss it with the X.' },
     { keys: 'Enter', action: 'Open the campaign details link.' },
   ],
 } satisfies Record<PatternComponentKey, readonly { keys: string; action: string }[]>;

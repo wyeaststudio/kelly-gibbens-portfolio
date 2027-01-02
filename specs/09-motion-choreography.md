@@ -70,10 +70,14 @@ These durations are upper bounds, not a requirement to animate every property. A
 
 ### `ScrollDataOverlay`
 
-- Use `--motion-duration-state` and `--motion-ease-standard` for the
-  expanded-to-pill transition. Animate only `transform` and `opacity` in the
-  overlay layer; keep mock rows and surrounding layout stationary.
-- Under reduced motion, swap states immediately without slide or morph.
+- Take 250ms for the card-to-circle transition: the card clips down to the
+  bottom-right corner and fades while the `+` rotates and scales in. Dismissal
+  fades the card out over 250ms. Animate only `clip-path`, `transform`, and
+  `opacity`; keep mock rows and surrounding layout stationary.
+- Press the card in slightly while it is held. The X turns on hover, shrinks on
+  press, and spins down as the card fades.
+- Under reduced motion, swap states and dismiss immediately, with no press or
+  spin.
 
 ## Directionality
 

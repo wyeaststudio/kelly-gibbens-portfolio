@@ -75,11 +75,12 @@ Each criterion is one observable pass/fail requirement. Use it for manual QA or 
 ### `ScrollDataOverlay`
 
 - **OVERLAY-01 — WHEN** the viewport's top sentinel leaves view on downward scroll, **THE SYSTEM SHALL** collapse the expanded campaign card using an `IntersectionObserver` rooted in that viewport, without a scroll listener.
-- **OVERLAY-02 — WHEN** the top sentinel returns into view, **THE SYSTEM SHALL** expand the campaign card; activating the card's collapse control or the collapsed pill SHALL also change its state.
+- **OVERLAY-02 — WHEN** the top sentinel returns into view, **THE SYSTEM SHALL** expand the campaign card; selecting the expanded card or the collapsed `+` circle SHALL also change its state.
 - **OVERLAY-03 — WHEN** the overlay changes state at a fixed viewport and scroll position, **THE SYSTEM SHALL** leave mock-row positions, card bounds, and surrounding content unchanged.
 - **OVERLAY-04 — WHEN** a keyboard user enters the labeled scroll region or operates either overlay state, **THE SYSTEM SHALL** allow keyboard scrolling and activation, show visible focus, and avoid hiding or stranding the focused control.
-- **OVERLAY-05 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** swap overlay states immediately without slide or morph; otherwise, transition only `transform` and `opacity`.
+- **OVERLAY-05 — IF** reduced motion is requested, **THEN THE SYSTEM SHALL** swap overlay states and dismiss immediately; otherwise, transition only `clip-path`, `transform`, and `opacity` over 250ms.
 - **OVERLAY-06 — IF** `IntersectionObserver` is unavailable, **THEN THE SYSTEM SHALL** start expanded, explain that automatic collapse is unavailable, and retain manual controls.
+- **OVERLAY-07 — WHEN** the user activates the dismiss (X) button, **THE SYSTEM SHALL** fade the card out, move focus to the feed, announce the dismissal, and keep the card dismissed until the demo is reset or the page reloads.
 
 ## Routes and View Transitions
 

@@ -16,26 +16,6 @@ const subscribeToSupport = () => () => {};
 const observerSupported = () => typeof window.IntersectionObserver === 'function';
 const serverSupport = () => true;
 
-function CampaignContent({ detailsId, hidden }: { detailsId: string; hidden?: boolean }) {
-  return (
-    <>
-      <svg className={styles.artwork} viewBox="0 0 96 96" aria-hidden="true" focusable="false">
-        <rect width="96" height="96" fill="var(--secondary)" />
-        <circle cx="67" cy="27" r="11" fill="var(--background)" />
-        <path d="M0 72 26 42 46 63 60 49 96 85V96H0Z" fill="var(--accent)" />
-        <path d="M0 87 27 62 44 79 55 69 84 96H0Z" fill="var(--primary)" />
-      </svg>
-      <div className={styles.campaignCopy}>
-        <p className="font-semibold">Field Notes</p>
-        <p>A sample trail journal campaign.</p>
-        <a href={`#${detailsId}`} tabIndex={hidden ? -1 : undefined} className={styles.campaignLink}>
-          View campaign
-        </a>
-      </div>
-    </>
-  );
-}
-
 export default function ScrollDataOverlay() {
   const id = useId();
   const detailsId = `${id}-campaign-details`;
@@ -47,6 +27,7 @@ export default function ScrollDataOverlay() {
   const deferred = useRef<boolean | null>(null);
   const manuallyChanged = useRef(false);
   const [expanded, setExpanded] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
   const supported = useSyncExternalStore(subscribeToSupport, observerSupported, serverSupport);
 
   useEffect(() => {
@@ -91,6 +72,12 @@ export default function ScrollDataOverlay() {
     setExpanded((current) => !current);
   }
 
+  function dismiss() {
+    // The dismissed card becomes inert, so focus has to leave it first.
+    viewportRef.current?.focus({ preventScroll: true });
+    setDismissed(true);
+  }
+
   function handleOverlayBlur(event: FocusEvent<HTMLDivElement>) {
     if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
     if (deferred.current !== null) {
@@ -101,8 +88,11 @@ export default function ScrollDataOverlay() {
 
   return (
     <div className="flex min-w-0 flex-col gap-3 text-body">
-      <p>Scroll the sample feed to collapse the campaign card.</p>
-      {!supported && <p role="status">Automatic collapse is unavailable. Use the campaign control.</p>}
+      <p>Scroll the sample feed or select the card to collapse it.</p>
+      {!supported && <p role="status">Automatic collapse is unavailable. Select the card instead.</p>}
+      <p role="status" className="sr-only">
+        {dismissed ? 'Campaign card dismissed until the demo is reset or the page reloads.' : ''}
+      </p>
       <div className={styles.frame}>
         <div ref={viewportRef} role="region" aria-label="Sample campaign feed" tabIndex={0} className={styles.viewport}>
           <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
@@ -118,21 +108,32 @@ export default function ScrollDataOverlay() {
             <h4 className="font-semibold">Campaign details</h4>
             <p>This sample stays in the demo; no campaign data is sent.</p>
           </section>
-          <div aria-hidden="true" inert className={`${styles.campaign} ${styles.spacer}`}>
-            <CampaignContent detailsId={detailsId} hidden />
-          </div>
-        </div>
-
-        <div className={styles.overlay} data-expanded={expanded} onBlur={handleOverlayBlur}>
-          <button ref={toggleRef} type="button" aria-expanded={expanded} aria-controls={panelId}
-            aria-label={expanded ? 'Collapse campaign' : 'Expand campaign'}
-            onClick={toggle} className={styles.toggle}>
-            {!expanded && <span>Campaign</span>}
-            <span aria-hidden="true">{expanded ? '−' : '+'}</span>
-          </button>
-          <div ref={panelRef} id={panelId} aria-hidden={!expanded} inert={!expanded}
-            className={`${styles.campaign} ${styles.panel}`}>
-            <CampaignContent detailsId={detailsId} hidden={!expanded} />
+          <div className={styles.overlay} data-expanded={expanded} data-dismissed={dismissed}
+            inert={dismissed} onBlur={handleOverlayBlur}>
+            <button ref={toggleRef} type="button" aria-expanded={expanded} aria-controls={panelId}
+              aria-label={expanded ? 'Collapse campaign' : 'Expand campaign'}
+              onClick={toggle} className={styles.toggle}>
+              <span aria-hidden="true" className={styles.plus}>+</span>
+            </button>
+            <div ref={panelRef} id={panelId} aria-hidden={!expanded} inert={!expanded}
+              className={styles.panel}>
+              <svg className={styles.artwork} viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                <rect width="96" height="96" fill="var(--secondary)" />
+                <circle cx="67" cy="27" r="11" fill="var(--background)" />
+                <path d="M0 72 26 42 46 63 60 49 96 85V96H0Z" fill="var(--accent)" />
+                <path d="M0 87 27 62 44 79 55 69 84 96H0Z" fill="var(--primary)" />
+              </svg>
+              <div className={styles.campaignCopy}>
+                <p className="font-semibold">Field Notes</p>
+                <p>A sample trail journal campaign.</p>
+                <a href={`#${detailsId}`} className={styles.campaignLink}>View campaign</a>
+              </div>
+              <button type="button" aria-label="Dismiss campaign" onClick={dismiss} className={styles.dismiss}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="size-4">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>

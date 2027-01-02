@@ -126,15 +126,20 @@ animation support.
   the viewport as its root. Collapse the expanded card when the sentinel leaves
   view as the user scrolls down; expand it when the sentinel returns at the top.
   Do not use a `scroll` listener to drive the effect.
-- Allow the user to collapse the expanded card and expand the collapsed pill by
-  pointer or keyboard. Keep manual state until the sentinel next crosses the
-  viewport boundary. Use labeled controls with visible focus; defer an automatic
-  collapse while focus remains inside the card content, and apply it when focus
-  leaves the overlay unless a later crossing or manual action supersedes it.
+- Allow the user to collapse the card by selecting anywhere on it and expand the
+  collapsed circle (a `+` only) by pointer or keyboard. The campaign link and a
+  labeled dismiss (X) button sit above that target. Keep manual state until the
+  sentinel next crosses the viewport boundary. Use visible focus; defer an
+  automatic collapse while focus remains inside the card content, and apply it
+  when focus leaves the overlay unless a later crossing or manual action
+  supersedes it.
+- Dismissing fades the card out and moves focus to the feed. It stays dismissed
+  until the demo is reset or the page reloads.
 - Keep mock rows and overlay actions usable without motion. Animate only
-  `transform` and `opacity`; switch immediately under reduced motion. If
-  `IntersectionObserver` is unavailable, keep the card expanded initially,
-  explain that automatic collapse is unavailable, and retain manual controls.
+  `clip-path`, `transform`, and `opacity`; switch immediately under reduced
+  motion. If `IntersectionObserver` is unavailable, keep the card expanded
+  initially, explain that automatic collapse is unavailable, and retain manual
+  controls.
 
 ## Acceptance criteria
 

@@ -35,33 +35,28 @@
   overflow-wrap: anywhere;
 }
 
+/* Sticky inside the feed, so wheel and touch scrolling still work over the card. */
 .overlay {
-  position: relative;
+  position: sticky;
+  bottom: var(--space-3);
   z-index: 1;
-  grid-area: 1 / 1;
-  align-self: end;
-  justify-self: end;
-  width: calc(100% - var(--space-6));
   margin: var(--space-3);
   pointer-events: none;
 }
 
-.campaign {
+.panel {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
   min-width: 0;
-  padding: var(--space-3) var(--space-16) var(--space-3) var(--space-3);
+  padding: var(--space-3) var(--space-12) var(--space-3) var(--space-3);
   border: 1px solid var(--foreground);
   border-radius: var(--shape-radius-md);
   background: var(--card);
   color: var(--card-foreground);
-}
-
-.spacer {
-  width: calc(100% - var(--space-6));
-  margin: var(--space-3);
-  visibility: hidden;
+  clip-path: inset(0 round var(--shape-radius-md));
 }
 
 .artwork {
@@ -87,53 +82,132 @@
   pointer-events: auto;
 }
 
-.panel {
-  transform-origin: bottom right;
-  transition: transform var(--motion-duration-state, 220ms)
-      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
-    opacity var(--motion-duration-state, 220ms)
-      var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
-}
-
-.overlay[data-expanded="false"] .panel {
-  opacity: 0;
-  transform: translateY(8px) scale(0.98);
-}
-
-.overlay[data-expanded="false"] .campaignLink {
-  pointer-events: none;
-}
-
-.toggle {
+.dismiss {
   position: absolute;
-  z-index: 1;
-  right: var(--space-2);
-  bottom: var(--space-2);
+  top: var(--space-1);
+  right: var(--space-1);
   display: inline-flex;
-  min-width: 44px;
-  min-height: 44px;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--foreground);
   border-radius: var(--shape-radius-full);
-  background: var(--card);
-  color: var(--card-foreground);
+  cursor: pointer;
   pointer-events: auto;
 }
 
-.overlay[data-expanded="false"] .toggle {
-  background: var(--accent);
-  color: var(--accent-foreground);
+.dismiss:hover {
+  background: var(--secondary);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .panel {
-    transition: none;
+/* Covers the whole card while expanded, then shrinks to the circle. */
+.toggle {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--shape-radius-md);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.toggle:hover ~ .panel {
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggle:active ~ .panel {
+    transform: scale(0.97);
   }
 
-  .overlay[data-expanded="false"] .panel {
-    transform: none;
+  .dismiss:active {
+    transform: scale(0.85);
+  }
+
+  .dismiss:hover svg {
+    transform: rotate(90deg);
+  }
+
+  /* Keyed to the state, so keyboard dismissal spins the X too. */
+  .overlay[data-dismissed="true"] .dismiss svg {
+    transform: rotate(180deg) scale(0.6);
+  }
+}
+
+.plus {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid var(--foreground);
+  border-radius: var(--shape-radius-full);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 1.75rem;
+  line-height: 1;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.overlay[data-expanded="false"] .toggle {
+  inset: auto 0 0 auto;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--shape-radius-full);
+}
+
+.overlay[data-expanded="false"] .plus {
+  opacity: 1;
+  transform: none;
+}
+
+.overlay[data-expanded="false"] .toggle:hover .plus {
+  transform: scale(1.08);
+}
+
+.overlay[data-expanded="false"] .toggle:active .plus {
+  transform: scale(0.94);
+}
+
+.overlay[data-expanded="false"] .panel {
+  clip-path: inset(calc(100% - 3.5rem) 0 0 calc(100% - 3.5rem) round 1.75rem);
+  opacity: 0;
+}
+
+.overlay[data-expanded="false"] .campaignLink,
+.overlay[data-expanded="false"] .dismiss {
+  pointer-events: none;
+}
+
+.overlay[data-dismissed="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay {
+    transition: opacity 250ms linear, visibility 250ms;
+  }
+
+  .panel {
+    transition: clip-path 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+      opacity 250ms cubic-bezier(0.4, 0, 1, 1),
+      transform 120ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+      border-color 150ms linear;
+  }
+
+  .dismiss {
+    transition: transform 120ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+      background-color 150ms linear;
+  }
+
+  .dismiss svg {
+    transition: transform 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  }
+
+  .plus {
+    transition: transform 250ms var(--motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+      opacity 250ms linear;
   }
 }
