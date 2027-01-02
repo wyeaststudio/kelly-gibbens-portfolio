@@ -100,7 +100,7 @@ Attempt each task without coaching:
 2. Use the filterable table to narrow its contents and change its density.
 3. Switch the select cards to multiple, pick two, then switch back to single and say which stayed.
 4. Advance the stepper and return to a completed step.
-5. Compare and copy a token, change the record density, and use the scroll data overlay.
+5. Scroll the sticky campaign card closed, reopen it, and dismiss it.
 6. Choose a Bento example, open its full teardown, understand its stated trade-off, and return to the home page.
 7. Find relevant career experience and skills, and explain why one item is relevant to a senior design-engineering role.
 8. Open the resume print view and confirm it presents the intended resume content.
