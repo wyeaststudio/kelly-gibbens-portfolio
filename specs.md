@@ -62,7 +62,7 @@ a remote service or CMS at runtime.
 2. Telemetry HUD and CMYK Hero.
 3. Six-cell Playable B2B Bento Grid.
 4. Filterable Career Pedigree Timeline.
-5. Three-column Core Competencies Matrix.
+5. Two-group Core Competencies Matrix.
 6. Minimal footer with quiet secondary links.
 
 The page is a single scrolling document with one descriptive `<h1>`. Use
@@ -248,9 +248,10 @@ targets.
 
 #### Core Competencies Matrix
 
-- Render a three-column skills matrix from the grouped records in
-  `content/data/portfolio.ts`. Collapse
-  responsively to one column on small screens.
+- Render one column per verified group in `skillGroups` from
+  `content/data/portfolio.ts`. The current two groups form a two-column matrix;
+  collapse responsively to one column on small screens. Do not invent a third
+  group to fill the previous three-column layout.
 - Keep labels and descriptions available to assistive technology. Do not use
   visual meters or percentages as unsupported claims of proficiency.
 
@@ -364,7 +365,7 @@ Design the full-screen pattern teardown template for /patterns/[slug], consisten
 ### Prompt 4 — Experience Timeline & Footer
 
 ```text
-Design the career timeline, three-column competencies matrix, and minimal footer for Kelly Gibbens’s portfolio using the attached Figma Design System. Timeline records are Wy'east Digital Studio, Nike, Lithia Motors (Driveway.com), CloudBolt Software, and the compact Earlier Experience (2015–2019) group for NWEA, VML, and Redfuse Communications. Omit KDG Online. Include All, Interaction & Micro-UX, Systems & A11y, and Architecture filters, plus a direct Download PDF link to `/Kelly_Gibbens_Resume.pdf` and a print-view Easter egg. Create a three-column skills matrix that collapses on narrow screens and uses no unsupported proficiency meters. Keep the footer minimal and show `indexoblique.studio` and `wyeast.studio` only as quiet secondary links. Include desktop/mobile, empty/filter-result, focus-visible, dark/light, and print-oriented annotations with WCAG AA contrast.
+Design the career timeline, two-group skills matrix, and minimal footer for Kelly Gibbens’s portfolio using the attached Figma Design System. Timeline records are Wy'east Digital Studio, Nike, Lithia Motors (Driveway.com), CloudBolt Software, and the compact Earlier Experience (2015–2019) group for NWEA, VML, and Redfuse Communications. Omit KDG Online. Include All, Interaction & Micro-UX, Systems & A11y, and Architecture filters, plus a direct Download PDF link to `/Kelly_Gibbens_Resume.pdf` and a print-view Easter egg. Render the two verified skill groups as two columns on wider screens and one column on narrow screens; use no unsupported proficiency meters. Keep the footer minimal and show `indexoblique.studio` and `wyeast.studio` only as quiet secondary links. Include desktop/mobile, empty/filter-result, focus-visible, dark/light, and print-oriented annotations with WCAG AA contrast.
 ```
 
 ## 5. Dev environment & project structure
