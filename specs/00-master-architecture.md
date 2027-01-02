@@ -50,7 +50,7 @@ dependency exists because a later spec mentions it as an approved candidate.
 
 | Route              | Responsibility                                                                                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                | One-page portfolio: telemetry HUD and CMYK hero; six interactive B2B patterns in a responsive Bento grid; filterable career timeline; three-column competency matrix; minimal footer. |
+| `/`                | One-page portfolio: telemetry HUD and CMYK hero; six interactive B2B patterns in a responsive Bento grid; filterable career timeline; two-group skills matrix; minimal footer. |
 | `/patterns/[slug]` | Full-screen pattern teardown: live stage, toolbar, typed pattern metadata and teardown copy, “Spec & Trade-Offs” card, keyboard/accessibility shortcut table, and return link.              |
 
 ### Page-level invariants

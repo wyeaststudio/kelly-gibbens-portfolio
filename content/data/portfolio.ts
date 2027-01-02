@@ -76,6 +76,7 @@ export const siteSettings: SiteSettings = {
   heroTitle: 'Design Engineer & Creative Technologist',
   heroSummary:
     'I design and build digital products, from UX architecture through production front-end code.',
+  contactEmail: 'gibbenskd@gmail.com',
   links: [
     { label: 'indexoblique.studio', url: 'https://indexoblique.studio', placement: 'footer' },
     { label: 'wyeast.studio', url: 'https://wyeast.studio', placement: 'footer' },

@@ -41,6 +41,7 @@ try {
     'tests/densitySwitcher.test.tsx',
     'tests/scrollDataOverlay.test.tsx',
     'tests/patternContent.test.ts',
+    'tests/experienceIntegration.test.tsx',
     '--module', 'commonjs',
     '--target', 'es2022',
     '--types', 'node,next',
@@ -70,6 +71,7 @@ try {
       path.join(output, 'tests', 'densitySwitcher.test.js'),
       path.join(output, 'tests', 'scrollDataOverlay.test.js'),
       path.join(output, 'tests', 'patternContent.test.js'),
+      path.join(output, 'tests', 'experienceIntegration.test.js'),
     ]);
   }
 } finally {
