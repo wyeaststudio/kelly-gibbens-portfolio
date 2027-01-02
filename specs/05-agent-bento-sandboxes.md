@@ -97,11 +97,20 @@ animation support.
   duplicate submissions while pending and preserve answers for retry. The demo
   must not send, store, or require real account data.
 - Implement **Back**/**Next**, clickable completed nodes, current/completed/upcoming semantics, a `scaleX` rail, and SVG checkmark state.
+- Center each step's number and label. Upcoming steps are faded to 50% until
+  they become active; do not print "Current" or "Upcoming" labels.
 - Support `ArrowLeft`/`ArrowRight` on step navigation controls without
   overriding arrow keys in form fields or segmented controls. Forward keyboard
   navigation must pass the same validation as Next. Preserve normal `Tab`
   sequence.
 - Focus the new step heading on step changes; focus the invalid field when validation blocks progress. Keep focus on Submit during submission status changes.
+- An invalid required field gets a `--destructive` border, error copy in
+  `--destructive-text`, and a short horizontal shake (300ms) on each failed
+  attempt. With reduced motion, there is no shake.
+- Back, Next, and Submit lift on hover and press in on click. While submitting,
+  a spinner replaces the Submit label. Success and failure each show a toast
+  that clears after 5 seconds; the failure toast uses `--destructive` for its
+  border and `--destructive-text` for its text. The retry label stays.
 - Announce submission status and errors politely; retain focus or move it to
   the status in a documented, predictable way.
 - Motion may animate the rail/check, but the state must be visible and correct with reduced motion.

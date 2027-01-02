@@ -37,7 +37,41 @@
   to { opacity: 0; transform: translateX(12px); }
 }
 
+.button {
+  transition: translate 150ms ease-out, scale 100ms ease-out, box-shadow 150ms ease-out;
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled, [aria-disabled='true']) {
+    translate: 0 -2px;
+    box-shadow: 0 6px 12px rgb(0 0 0 / 0.18);
+  }
+}
+
+.button:active:not(:disabled, [aria-disabled='true']) {
+  translate: 0 0;
+  scale: 0.95;
+  box-shadow: none;
+}
+
+.toast {
+  animation:
+    toastIn 250ms ease-out both,
+    toastOut 250ms ease-in 4750ms forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; translate: 0 12px; }
+}
+
+@keyframes toastOut {
+  to { opacity: 0; translate: 0 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button:hover, .button:active { translate: none !important; scale: none !important; }
+  .toast { animation: none; }
   .rail { transition: none; }
   .enterForward, .enterBackward { animation: none; }
   .outgoing { display: none; }

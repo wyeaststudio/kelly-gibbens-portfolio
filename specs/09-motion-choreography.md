@@ -124,7 +124,7 @@ When `(prefers-reduced-motion: reduce)` matches, apply the fallback in this tabl
 | `MultiFilterCombobox` | Filtering and selection update immediately. No animated popup, pill travel, row fade, or count tween. |
 | `ShowcaseCard` | Open and close without a height, chevron, or content transition. |
 | `SelectCards` | Apply selection and card size changes immediately with no lift, press, pop, or transition. |
-| `DirectionalStepper` | Swap the step content immediately; update progress/check state without rail/check animation. Keep focus and announcements unchanged. |
+| `DirectionalStepper` | Swap the step content immediately; update progress/check state without rail/check animation; skip the invalid-field shake. Keep focus and announcements unchanged. |
 | `ScrollDataOverlay` | Swap expanded and collapsed states immediately; preserve focus and manual controls. |
 | Bento-to-pattern route | Use normal navigation or an instantaneous transition; do not delay or hide destination content. |
 | In-page section navigation | Move to the fragment destination immediately; preserve focus and browser history. |

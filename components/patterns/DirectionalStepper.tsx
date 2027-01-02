@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { validateAllSteps, validateStep, type StepperError, type StepperField, type StepperValues } from './stepperData';
 import styles from './DirectionalStepper.module.css';
 
@@ -16,6 +17,7 @@ export default function DirectionalStepper() {
   const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
   const [result, setResult] = useState<'success' | 'error'>('success');
   const [submission, setSubmission] = useState<SubmissionStatus>('idle');
+  const [toastCleared, setToastCleared] = useState(false);
   const focusTarget = useRef<'heading' | StepperField | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const displayNameRef = useRef<HTMLInputElement>(null);
@@ -23,14 +25,22 @@ export default function DirectionalStepper() {
   const densityRef = useRef<HTMLInputElement>(null);
   const submissionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pending = submission === 'pending';
+  const outcome = submission === 'success' || submission === 'error' ? submission : null;
 
   useEffect(() => {
     const target = focusTarget.current;
     focusTarget.current = null;
     if (target === 'heading') headingRef.current?.focus();
-    if (target === 'displayName') displayNameRef.current?.focus();
-    if (target === 'organization') organizationRef.current?.focus();
-    if (target === 'density') densityRef.current?.focus();
+    if (!target || target === 'heading') return;
+    const input = { displayName: displayNameRef, organization: organizationRef, density: densityRef }[target].current;
+    input?.focus();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // A radio group shakes as one box. Each failed attempt replays the shake.
+    const field = target === 'density' ? input?.closest('[data-radio-group]') : input;
+    field?.animate(
+      { transform: ['0', '-6px', '5px', '-3px', '2px', '0'].map((x) => `translateX(${x})`) },
+      { duration: 300, easing: 'ease-out' },
+    );
   }, [step, error]);
 
   useEffect(() => {
@@ -38,6 +48,13 @@ export default function DirectionalStepper() {
     const timer = setTimeout(() => setPrevious(null), 220);
     return () => clearTimeout(timer);
   }, [previous]);
+
+  useEffect(() => {
+    if (!outcome) return;
+    // Matches the toast's exit animation. A failed submission keeps its retry label.
+    const timer = setTimeout(() => setToastCleared(true), 5000);
+    return () => clearTimeout(timer);
+  }, [outcome]);
 
   useEffect(() => () => {
     if (submissionTimer.current !== null) clearTimeout(submissionTimer.current);
@@ -101,6 +118,7 @@ export default function DirectionalStepper() {
       return;
     }
     setError(null);
+    setToastCleared(false);
     setSubmission('pending');
     submissionTimer.current = setTimeout(() => {
       submissionTimer.current = null;
@@ -111,7 +129,8 @@ export default function DirectionalStepper() {
   function renderPanel(panelStep: number, snapshot = false) {
     const panelId = snapshot ? `${id}-outgoing` : id;
     const fieldError = (field: StepperField) => !snapshot && error?.field === field ? error.message : null;
-    const inputClass = 'min-h-11 w-full rounded-md border border-foreground bg-background px-3 text-foreground';
+    const inputClass = 'min-h-11 w-full rounded-md border border-foreground bg-background px-3 text-foreground aria-invalid:border-destructive';
+    const errorClass = 'text-destructive-text';
 
     return (
       <>
@@ -126,7 +145,7 @@ export default function DirectionalStepper() {
               required aria-invalid={Boolean(fieldError('displayName'))}
               aria-describedby={fieldError('displayName') ? `${panelId}-displayName-error` : undefined}
               autoComplete="off" className={inputClass} />
-            {fieldError('displayName') && <p id={`${panelId}-displayName-error`}>{fieldError('displayName')}</p>}
+            {fieldError('displayName') && <p id={`${panelId}-displayName-error`} className={errorClass}>{fieldError('displayName')}</p>}
           </div>
         )}
         {panelStep === 1 && (
@@ -137,13 +156,13 @@ export default function DirectionalStepper() {
               required aria-invalid={Boolean(fieldError('organization'))}
               aria-describedby={fieldError('organization') ? `${panelId}-organization-error` : undefined}
               autoComplete="off" className={inputClass} />
-            {fieldError('organization') && <p id={`${panelId}-organization-error`}>{fieldError('organization')}</p>}
+            {fieldError('organization') && <p id={`${panelId}-organization-error`} className={errorClass}>{fieldError('organization')}</p>}
           </div>
         )}
         {panelStep === 2 && (
           <fieldset aria-describedby={fieldError('density') ? `${panelId}-density-error` : undefined}>
             <legend className="font-medium">Interface density (required)</legend>
-            <div className="flex flex-wrap gap-x-4">
+            <div data-radio-group className={`flex flex-wrap gap-x-4 rounded-md border px-3 ${fieldError('density') ? 'border-destructive' : 'border-transparent'}`}>
               {(['Compact', 'Comfortable'] as const).map((density, index) => (
                 <label key={density} className="flex min-h-11 items-center gap-2">
                   <input ref={!snapshot && index === 0 ? densityRef : undefined} type="radio"
@@ -155,7 +174,7 @@ export default function DirectionalStepper() {
                 </label>
               ))}
             </div>
-            {fieldError('density') && <p id={`${panelId}-density-error`}>{fieldError('density')}</p>}
+            {fieldError('density') && <p id={`${panelId}-density-error`} className={errorClass}>{fieldError('density')}</p>}
           </fieldset>
         )}
         {panelStep === 3 && (
@@ -188,18 +207,17 @@ export default function DirectionalStepper() {
       <nav aria-label="Account setup steps">
         <ol className="grid grid-cols-4 gap-1">
           {steps.map((label, index) => {
-            const state = index < step ? 'Completed' : index === step ? 'Current' : 'Upcoming';
             return (
               <li key={label} className="min-w-0">
                 <button type="button" disabled={pending || index > step} aria-current={index === step ? 'step' : undefined}
                   onClick={() => { setError(null); changeStep(index); }}
                   onKeyDown={(event) => handleNavigationKey(event, index)}
-                  className="flex min-h-11 w-full flex-col items-start gap-1 rounded-sm text-left disabled:cursor-not-allowed">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-foreground" aria-hidden="true">
+                  className={`flex min-h-11 w-full flex-col items-center gap-1 rounded-sm text-center motion-safe:transition-opacity motion-safe:duration-250 disabled:cursor-not-allowed ${index > step ? 'opacity-50' : ''}`}>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-current" aria-hidden="true">
                     {index < step ? <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"><path d="m3 8 3 3 7-7" /></svg> : index + 1}
                   </span>
                   <span className="break-words text-label">{label}</span>
-                  <span className="text-label text-ink-muted">{state}</span>
+                  {index < step && <span className="text-label text-ink-muted">Completed</span>}
                 </button>
               </li>
             );
@@ -222,17 +240,30 @@ export default function DirectionalStepper() {
           </div>
         </div>
         <div className="flex flex-wrap gap-3" aria-busy={pending}>
-          {step > 0 && <button type="button" disabled={pending} onClick={() => { setError(null); changeStep(step - 1); }} className="min-h-11 rounded-md border border-foreground px-4">Back</button>}
+          {step > 0 && <button type="button" disabled={pending} onClick={() => { setError(null); changeStep(step - 1); }} className={`${styles.button} min-h-11 rounded-md border border-foreground px-4`}>Back</button>}
           {step < 3
-            ? <button key="next" type="button" onClick={(event) => { event.preventDefault(); moveForward(); }} className="min-h-11 rounded-md bg-accent px-4 text-accent-foreground">Next</button>
-            : <button key="submit" type="submit" aria-disabled={pending} className="min-h-11 rounded-md bg-accent px-4 text-accent-foreground">{submission === 'error' ? 'Retry submission' : 'Submit simulation'}</button>}
+            ? <button key="next" type="button" onClick={(event) => { event.preventDefault(); moveForward(); }} className={`${styles.button} min-h-11 rounded-md bg-accent px-4 text-accent-foreground`}>Next</button>
+            : (
+              <button key="submit" type="submit" aria-disabled={pending} className={`${styles.button} relative min-h-11 rounded-md bg-accent px-4 text-accent-foreground`}>
+                <span className={pending ? 'opacity-0' : undefined}>{submission === 'error' ? 'Retry submission' : 'Submit'}</span>
+                {pending && <span aria-hidden="true" className="absolute inset-0 m-auto size-4 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin" />}
+              </button>
+            )}
         </div>
-        <p role="status" aria-live="polite">
-          {submission === 'pending' && 'Submitting simulation...'}
-          {submission === 'success' && 'Simulation complete. Nothing was sent or saved.'}
-          {submission === 'error' && 'Simulated submission failed. Choose Success and retry, or go back to edit.'}
+        <p role="status" aria-live="polite" className="sr-only">
+          {submission === 'pending' && 'Submitting'}
+          {submission === 'success' && 'Success. Nothing was sent or saved.'}
+          {submission === 'error' && 'Submission failed. Choose Success and retry, or go back to edit.'}
         </p>
       </form>
+      {/* On the body so a transformed ancestor can't trap it. The status above announces it. */}
+      {outcome && !toastCleared && createPortal(
+        <div aria-hidden="true" className={`${styles.toast} fixed right-4 bottom-4 z-50 max-w-[calc(100vw-2rem)] rounded-md border bg-card px-4 py-3 text-body shadow-lg ${outcome === 'error' ? 'border-destructive text-destructive-text' : 'border-foreground text-card-foreground'}`}>
+          <p className="font-semibold">{outcome === 'error' ? 'Submission failed' : 'Success'}</p>
+          <p>{outcome === 'error' ? 'Choose Success and retry, or go back to edit.' : 'Nothing was sent or saved.'}</p>
+        </div>,
+        document.body,
+      )}
     </div>
   );
 }

@@ -24,6 +24,7 @@
     --accent-foreground: oklch(1 0 0);
     --destructive: oklch(0 0 0);
     --destructive-foreground: oklch(1 0 0);
+    --destructive-text: oklch(0 0 0);
     --muted: oklch(1 0 0);
     --muted-foreground: oklch(0.321093 0 0);
     --border: oklch(0 0 0);

@@ -22,6 +22,7 @@
   --accent-foreground: oklch(0.967717 0.002653 286.35);
   --destructive: oklch(0.50109 0.124272 30.246);
   --destructive-foreground: oklch(0.967717 0.002653 286.35);
+  --destructive-text: var(--destructive);
   --muted: var(--palette-light-muted);
   --muted-foreground: oklch(0.465738 0.00799 286.085);
   --border: var(--palette-light-border);
@@ -44,6 +45,8 @@
   --palette-dark-accent-foreground: oklch(0.943742 0.008622 247.917);
   --palette-dark-destructive: oklch(0.595993 0.139212 30.433);
   --palette-dark-destructive-foreground: oklch(0.932143 0.005359 286.295);
+  /* Lighter than the Figma destructive color so error text passes AA. */
+  --palette-dark-destructive-text: oklch(0.7 0.139212 30.433);
   --palette-dark-muted: oklch(0.286608 0.007229 285.935);
   --palette-dark-muted-foreground: oklch(0.687463 0.005787 286.247);
   --palette-dark-border: oklch(0.349958 0.006869 286.039);
@@ -110,6 +113,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-text: var(--destructive-text);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -167,6 +171,7 @@
     --accent-foreground: var(--palette-dark-accent-foreground);
     --destructive: var(--palette-dark-destructive);
     --destructive-foreground: var(--palette-dark-destructive-foreground);
+    --destructive-text: var(--palette-dark-destructive-text);
     --muted: var(--palette-dark-muted);
     --muted-foreground: var(--palette-dark-muted-foreground);
     --border: var(--palette-dark-border);
@@ -191,6 +196,7 @@
   --accent-foreground: var(--palette-dark-accent-foreground);
   --destructive: var(--palette-dark-destructive);
   --destructive-foreground: var(--palette-dark-destructive-foreground);
+  --destructive-text: var(--palette-dark-destructive-text);
   --muted: var(--palette-dark-muted);
   --muted-foreground: var(--palette-dark-muted-foreground);
   --border: var(--palette-dark-border);

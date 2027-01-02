@@ -55,6 +55,7 @@ Do not edit `app/layout.tsx` or component markup. Coordinate any required root-l
 ## Known source-token contrast exceptions
 
 - The Figma dark destructive foreground/background pair measures `3.50:1`, below `4.5:1` for normal-size text. Preserve the source values; do not use this pair for normal-size text until the operator approves an accessible semantic alternative.
+- `--destructive` used as text on the dark card measures `3.34:1`. The operator approved `--destructive-text` for error copy: the same value as `--destructive` in light (`6.09:1` on the card) and a lighter dark value (`5.05:1`). Keep `--destructive` for borders.
 - The Figma `--input` boundary token measures approximately `1.2–1.5:1` against its relevant surfaces. Do not use `border-input` as the sole cue for a control boundary. No current UI control uses this token; before one does, use an approved higher-contrast semantic alternative or another clearly perceivable boundary treatment.
 - These are known exceptions, not passing contrast results. Recheck ratios if source values or surfaces change, and report the measured pairs in QA.
 
